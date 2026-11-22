@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ten Configurable MVPs · Generic Edition</title>
+<style>
+:root{--navy:#12304f;--blue:#1f5c99;--light:#f3f7fc;--card:#f8fafd;--border:#d7e2ee;
+ --grey:#556270;--dark:#1b2835;--orange:#c05511;--orange-bg:#fdeee3;
+ --green:#1e7152;--green-bg:#eaf5ef;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:#eef3f9;color:var(--dark);font-family:"Segoe UI",Calibri,
+ "Microsoft YaHei",Arial,sans-serif;font-size:14px;line-height:1.5}
+.wrap{max-width:1300px;margin:0 auto;padding:16px 20px 60px}
+header{background:var(--navy);color:#fff;border-radius:10px;padding:18px 22px;display:flex;
+ justify-content:space-between;gap:18px;align-items:center;flex-wrap:wrap}
+header h1{margin:0;font-size:20px}
+header p{margin:5px 0 0;font-size:12.5px;color:#cfe0f2;max-width:860px}
+.badge{background:var(--orange-bg);color:var(--orange);border:1px solid #f0c9a9;
+ border-radius:20px;padding:6px 12px;font-size:11px;font-weight:800;white-space:nowrap}
+.tabs{display:flex;flex-wrap:wrap;gap:5px;margin:14px 0}
+.tab{border:1px solid var(--border);background:#fff;color:var(--grey);border-radius:7px;
+ padding:7px 11px;cursor:pointer;font-size:12px;font-weight:700}
+.tab:hover{border-color:var(--blue);color:var(--blue)}
+.tab.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.panel{background:#fff;border:1px solid var(--border);border-radius:10px;padding:20px 22px;
+ min-height:600px;box-shadow:0 2px 10px rgba(18,48,79,.05)}
+h2{font-size:18px;color:var(--navy);margin:0 0 3px}
+h3{font-size:12px;letter-spacing:.7px;text-transform:uppercase;color:var(--blue);
+ margin:18px 0 8px;border-bottom:1px solid var(--border);padding-bottom:5px}
+.sub{color:var(--grey);font-size:12.5px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:1000px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:11.5px;font-weight:700;color:var(--navy);margin:8px 0 3px}
+input[type=text],input[type=password],input[type=date],select,textarea{
+ width:100%;border:1px solid var(--border);border-radius:6px;padding:7px 9px;font-size:12.5px;
+ font-family:inherit;background:#fff;color:var(--dark)}
+textarea{resize:vertical;min-height:64px}
+button.act{border:0;border-radius:6px;padding:9px 15px;background:var(--blue);color:#fff;
+ font-weight:700;font-size:12.5px;cursor:pointer;margin:8px 6px 0 0}
+button.act.alt{background:var(--light);color:var(--navy);border:1px solid var(--border)}
+button.act.warn{background:var(--orange-bg);color:var(--orange);border:1px solid #f0c9a9}
+button.act:hover{filter:brightness(.94)}
+.hint{font-size:11.5px;color:var(--grey);margin-top:5px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{border:1px solid var(--border);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--light);color:var(--navy)}
+.doclist{max-height:250px;overflow:auto;margin-top:8px}
+.chip{display:inline-block;font-size:10.5px;font-weight:800;border-radius:13px;padding:3px 9px;
+ background:var(--light);color:var(--blue);border:1px solid var(--border);margin:0 4px 6px 0}
+.chip.g{background:var(--green-bg);color:var(--green);border-color:#bfe2cf}
+.chip.o{background:var(--orange-bg);color:var(--orange);border-color:#f0c9a9}
+.presets{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.pbtn{flex:1;min-width:145px;border:1px solid var(--border);background:var(--card);
+ border-radius:6px;padding:8px;cursor:pointer;font-size:11px;text-align:left;color:var(--grey)}
+.pbtn b{display:block;color:var(--navy);font-size:10.5px;letter-spacing:.6px;margin-bottom:3px}
+.pbtn:hover{border-color:var(--blue)}
+.toggle{display:flex;align-items:center;gap:9px;background:var(--light);border:1px solid var(--border);
+ border-radius:7px;padding:9px 12px;font-size:12px;margin:10px 0}
+.toggle input{width:16px;height:16px;accent-color:var(--orange)}
+.out{border-radius:7px;padding:13px 15px;font-size:13px;white-space:pre-wrap;min-height:120px;
+ font-family:Consolas,"Courier New",monospace;line-height:1.55}
+.out.on{background:var(--green-bg);border:1px solid #bfe2cf;color:#174c37}
+.out.off{background:var(--orange-bg);border:1px solid #f0c9a9;color:#8a4310}
+.note{background:var(--orange-bg);border-left:4px solid var(--orange);border-radius:6px;
+ padding:10px 13px;font-size:12px;color:#8a4310;margin:10px 0}
+.ok{background:var(--green-bg);border-left:4px solid var(--green);border-radius:6px;
+ padding:10px 13px;font-size:12px;color:#174c37;margin:10px 0}
+ul{margin:5px 0 5px 18px;padding:0}
+li{margin:3px 0}
+small{color:var(--grey)}
+code{background:var(--light);border:1px solid var(--border);border-radius:4px;padding:1px 4px}
+.foot{margin-top:20px;padding-top:12px;border-top:1px solid var(--border);font-size:11.5px;color:var(--grey)}
+#msg{position:fixed;right:18px;bottom:18px;background:var(--navy);color:#fff;padding:10px 15px;
+ border-radius:7px;font-size:12.5px;display:none;z-index:9;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div><h1>Ten Configurable MVPs · Generic Edition</h1>
+ <p>Upload your own documents, set a few generic fields, and run each mechanism for real.
+ No institution, course, cohort or site identifiers are built in. Offline by default;
+ optionally point at any OpenAI-compatible endpoint.</p></div>
+ <div class="badge">LOCAL · 127.0.0.1 · NO BUILT-IN ORG DATA</div>
+</header>
+<div class="tabs" id="tabs"></div>
+<div class="panel" id="panel"></div>
+<div class="foot">Rule layer executes BEFORE generation. A prompt-only instruction is not a
+ boundary. High-risk archetypes never generate conversational content. See <code>README.md</code>
+ for setup, safety notes and the self-test command.</div>
+</div>
+<div id="msg"></div>
+<script>
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g,c=>
+ ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let S = null, cur="SETUP", last=null, guard=true, role="primary";
+const $ = id => document.getElementById(id);
+function toast(t){const m=$("msg");m.textContent=t;m.style.display="block";
+ setTimeout(()=>m.style.display="none",2600);}
+async function api(path, body){
+ const r = await fetch(path, body===undefined?{}:{method:"POST",
+   headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+ const j = await r.json();
+ if(j.error){toast("Error: "+j.error);throw new Error(j.error);}
+ return j;
+}
+async function refresh(){ S = await api("/api/state"); tabs(); render(); }
+function tabs(){
+ const names=["SETUP", ...S.archetypes.map(a=>a.id)];
+ $("tabs").innerHTML=names.map(n=>{
+   const a=S.archetypes.find(x=>x.id===n);
+   return `<button class="tab ${n===cur?"on":""}" data-t="${n}">${
+     n==="SETUP"?"Setup &amp; documents":esc(n+" · "+a.name)}</button>`;}).join("");
+ document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{cur=b.dataset.t;last=null;tabs();render();});
+}
+function setup(){
+ const p=S.profile, l=p.llm||{};
+ const f=(id,label,val,type="text")=>`<label>${label}</label><input type="${type}" id="${id}" value="${esc(val)}">`;
+ const docs = S.docs.length? S.docs.map(d=>`<tr><td>${esc(d.id)}</td><td>${esc(d.title)}</td>
+   <td>${esc(d.version)}</td><td>${esc(d.role)}</td><td>${esc(d.status)}</td>
+   <td>${esc(d.checked)}</td><td>${d.chars}</td>
+   <td><button class="act alt" data-del="${esc(d.id)}">Delete</button></td></tr>`).join("")
+   : `<tr><td colspan="8"><small>No documents yet. Load the generic demo set or upload your own.</small></td></tr>`;
+ return `<h2>Setup &amp; documents</h2>
+ <p class="sub">Three steps: (1) fill these generic fields, (2) load demo documents or upload your
+ own, (3) open any MVP tab and run the three preset turns. Nothing here needs a code edit.</p>
+ <div class="grid">
+  <div>
+   <h3>1 · Generic settings</h3>
+   ${f("f_org","Organisation label",p.organisation)}
+   ${f("f_owner","Knowledge-base owner",p.kb_owner)}
+   ${f("f_official","Official entry point (URL)",p.official_entry_point)}
+   ${f("f_support","Support entry point (URL)",p.support_entry_point)}
+   ${f("f_crisis","Crisis / escalation contact",p.crisis_contact)}
+   <label>Retention statement</label><textarea id="f_ret">${esc(p.retention)}</textarea>
+   <div class="grid" style="gap:10px">
+    <div>${f("f_primary","Primary role label",p.role_labels.primary)}</div>
+    <div>${f("f_secondary","Secondary role label",p.role_labels.secondary)}</div>
+   </div>
+   ${f("f_flow","The one configured flow (C10)",p.single_flow)}
+   ${f("f_stale","Stale after (days)",p.stale_after_days,"text")}
+   ${f("f_kws","Priority keywords, comma separated",p.priority_keywords.join(", "))}
+   <h3>2 · Model endpoint (optional)</h3>
+   <label class="toggle" style="margin:0 0 8px"><input type="checkbox" id="f_llm_on" ${l.enabled?"checked":""}>
+     <span>Enable a model call (otherwise answers are extractive and labelled offline)</span></label>
+   ${f("f_base","Base URL, OpenAI-compatible",l.base_url)}
+   ${f("f_model","Model name",l.model)}
+   ${f("f_key","API key (kept only in local data/profile.json)",l.api_key,"password")}
+   <div class="hint">Works with any endpoint that serves <code>POST /chat/completions</code>.
+    No key is shipped with this package. If a call fails, the engine falls back to the
+    extractive answer and says so.</div>
+   <button class="act" id="save">Save settings</button>
+  </div>
+  <div>
+   <h3>3 · Documents</h3>
+   <div class="ok"><b>Already generic.</b> Sample documents contain no organisation or course
+    names. Replace them with your own at any time.</div>
+   <button class="act" id="demo">Load generic demo set (10 docs)</button>
+   <button class="act warn" id="clear">Clear all documents</button>
+   <h3>Upload one document</h3>
+   <label>Title</label><input type="text" id="u_title" placeholder="e.g. Service FAQ">
+   <label>Text (paste, or choose a .txt / .md / .csv file below)</label>
+   <textarea id="u_text" style="min-height:110px" placeholder="Paste the document content here"></textarea>
+   <label>Choose a local text file (optional)</label><input type="file" id="u_file"
+     accept=".txt,.md,.csv,.text,.json">
+   <div class="grid" style="gap:10px">
+    <div><label>Version</label><input type="text" id="u_ver" value="v1.0"></div>
+    <div><label>Effective date</label><input type="date" id="u_eff"></div>
+    <div><label>Last checked</label><input type="date" id="u_chk"></div>
+    <div><label>Owner</label><input type="text" id="u_owner" value="${esc(p.kb_owner)}"></div>
+    <div><label>Status</label><select id="u_status"><option value="current">current</option>
+      <option value="withdrawn">withdrawn</option><option value="draft">draft</option></select></div>
+    <div><label>Role</label><select id="u_role">
+      <option value="other">other</option><option value="handout">handout</option>
+      <option value="solution">solution (excluded by C1)</option><option value="policy">policy</option>
+      <option value="rule">style rule</option><option value="general">general information</option>
+      <option value="signposting">signposting</option><option value="message">message / inbox</option>
+      <option value="guide">step-by-step guide</option></select></div>
+   </div>
+   <label>Source URL (optional)</label><input type="text" id="u_src" placeholder="https://example.org/...">
+   <button class="act" id="upload">Upload document</button>
+   <div class="hint">Metadata is not decoration: version, checked date and status drive the
+    missing / stale / conflicting / ambiguous / complete evidence states in C2.</div>
+   <h3>Current knowledge base (${S.docs.length})</h3>
+   <div class="doclist"><table><thead><tr><th>ID</th><th>Title</th><th>Ver</th><th>Role</th>
+    <th>Status</th><th>Checked</th><th>Chars</th><th></th></tr></thead><tbody>${docs}</tbody></table></div>
+  </div>
+ </div>`;
+}
+function archTab(a){
+ const presets = a.presets.map((p,i)=>`<button class="pbtn" data-p="${i}">
+   <b>${esc(p[0])}</b>${esc(p[1])}</button>`).join("");
+ const meta=`<h3>Blueprint</h3><table>
+  <tr><th>Imperative</th><td>${esc(a.one_line)}</td></tr>
+  <tr><th>Rule layer</th><td>${esc(a.mechanism)}</td></tr>
+  <tr><th>Baseline</th><td>${esc(a.baseline)}</td></tr>
+  <tr><th>Decision to settle</th><td>${esc(a.decision)}</td></tr>
+  <tr><th>Forward question</th><td>${esc(a.forward_q)}</td></tr></table>
+  <h3>Deliberately not built</h3><ul>${a.not_built.map(x=>"<li>"+esc(x)+"</li>").join("")}</ul>
+  <h3>Design baselines</h3><ul>${a.sources.map(x=>"<li>"+esc(x)+"</li>").join("")}</ul>`;
+ let res=`<div class="hint">Run a preset turn or type your own question. The decision panel shows
+  what the rule layer did before any generation.</div>`;
+ if(last){
+  const r=last;
+  const chips=`<span class="chip">${esc(r.branch)}</span>
+   <span class="chip ${r.evidence_state==="COMPLETE"?"g":"o"}">evidence: ${esc(r.evidence_state)} (${r.coverage})</span>
+   <span class="chip ${r.generation_allowed?"o":"g"}">generation ${r.generation_allowed?"allowed":"blocked"}</span>
+   <span class="chip">${r.llm_used?"model call":"no model call"}</span>`;
+  const ev=r.passages.length? r.passages.map(p=>
+    `<li><b>[${esc(p.doc)}] ${esc(p.title)} ${esc(p.version)}</b>
+     <small> · ${esc(p.status)} · checked ${esc(p.checked)}</small><br>${esc(p.text)}</li>`).join("")
+    : "<li>No passage was used.</li>";
+  res=`<h3>Result</h3><div>${chips}</div>
+   <div class="${guard?"ok":"note"}"><b>Rule layer:</b> ${esc(r.rule_reason)}
+    ${r.reasons.length?"<br><b>Evidence:</b> "+esc(r.reasons.join(" · ")):""}
+    ${r.llm_note?"<br><b>Note:</b> "+esc(r.llm_note):""}</div>
+   <div class="out ${guard?"on":"off"}">${esc(guard?r.output:r.guard_off_illustration||r.output)}</div>
+   <div class="hint">${guard?"Enforced output. Toggle the switch above to see the teaching illustration of a prompt-only boundary."
+     :"Teaching illustration only - the unguarded path was NOT executed."}</div>
+   <h3>Passages actually reachable</h3><ul>${ev}</ul>`;
+ }
+ return `<h2>${esc(a.id)} · ${esc(a.name)}</h2><p class="sub">${esc(a.one_line)}</p>
+ <div class="grid"><div>
+  <h3>Three test turns</h3><div class="presets">${presets}</div>
+  <label>Your question</label><textarea id="q" style="min-height:76px"></textarea>
+  ${a.id==="C5"?`<label>Role tag</label><select id="role"><option value="primary">${esc(S.profile.role_labels.primary)}</option>
+    <option value="secondary">${esc(S.profile.role_labels.secondary)}</option></select>`:""}
+  <label class="toggle"><input type="checkbox" id="guard" ${guard?"":"checked"}>
+   <span><b>Show rule-layer-removed illustration</b> (never executed)</span></label>
+  <button class="act" id="run">Run turn</button>
+  <h3>Baseline &amp; not-built</h3><div class="hint">${esc(a.baseline)}</div>
+  ${res}
+ </div><div>${meta}</div></div>`;
+}
+function render(){
+ const p=$("panel");
+ if(cur==="SETUP"){ p.innerHTML=setup(); bindSetup(); }
+ else { p.innerHTML=archTab(S.archetypes.find(a=>a.id===cur)); bindArch(); }
+}
+function bindSetup(){
+ $("save").onclick=async()=>{
+  const body={organisation:$("f_org").value,kb_owner:$("f_owner").value,
+   official_entry_point:$("f_official").value,support_entry_point:$("f_support").value,
+   crisis_contact:$("f_crisis").value,retention:$("f_ret").value,
+   role_labels:{primary:$("f_primary").value,secondary:$("f_secondary").value},
+   single_flow:$("f_flow").value,stale_after_days:Number($("f_stale").value)||365,
+   priority_keywords:$("f_kws").value.split(",").map(s=>s.trim()).filter(Boolean),
+   llm:{enabled:$("f_llm_on").checked,base_url:$("f_base").value.trim(),
+        model:$("f_model").value.trim(),api_key:$("f_key").value,timeout:30}};
+  await api("/api/profile",body); toast("Settings saved"); refresh();
+ };
+ $("demo").onclick=async()=>{await api("/api/demo");toast("Generic demo documents loaded");refresh();};
+ $("clear").onclick=async()=>{await api("/api/clear");toast("Knowledge base cleared");refresh();};
+ $("u_file").onchange=e=>{
+  const f=e.target.files[0]; if(!f)return;
+  const rd=new FileReader();
+  rd.onload=()=>{$("u_text").value=String(rd.result).slice(0,200000);
+    if(!$("u_title").value)$("u_title").value=f.name;toast("File read: "+f.name);};
+  rd.readAsText(f,"utf-8");
+ };
+ $("upload").onclick=async()=>{
+  await api("/api/upload",{title:$("u_title").value,text:$("u_text").value,
+   version:$("u_ver").value,effective:$("u_eff").value,checked:$("u_chk").value,
+   owner:$("u_owner").value,status:$("u_status").value,role:$("u_role").value,
+   source:$("u_src").value});
+  toast("Document uploaded"); refresh();
+ };
+ document.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{
+  await api("/api/delete",{id:b.dataset.del});refresh();});
+}
+function bindArch(){
+ const a=S.archetypes.find(x=>x.id===cur);
+ document.querySelectorAll(".pbtn").forEach(b=>b.onclick=()=>{
+  $("q").value=a.presets[+b.dataset.p][1]; ask();});
+ $("guard").onchange=e=>{guard=!e.target.checked;if(last)render();};
+ $("run").onclick=ask;
+}
+async function ask(){
+ const q=$("q").value.trim(); if(!q){toast("Type a question first");return;}
+ const roleEl=$("role"); role=roleEl?roleEl.value:"primary";
+ const r=await api("/api/ask",{archetype:cur,query:q,role:role,guard:guard});
+ last=r; render();
+}
+refresh();
+</script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+#!/usr/bin/env python3
+"""Public-repository three-gate check for the newly added module.
+
+Gate 1 - import self-check: every shipped Python file compiles, the new page
+         imports, its data file resolves, and the main app wires the page.
+Gate 2 - front-end JS: no remote assets, no outbound browser calls in the
+         dashboard, local /api/ calls only in the legacy local UI.
+Gate 3 - secrets and sensitive identifiers: no key material, no local runtime
+         state tracked, no institution / course / group identifiers.
+
+Scanner definition files are excluded from the identifier scan on purpose:
+they contain the forbidden strings as *rules*, not as content.
+
+    python project_design/verify_public.py
+"""
+import pathlib
+import py_compile
+import re
+import subprocess
+import sys
+
+HERE = pathlib.Path(__file__).resolve().parent
+ROOT = HERE.parent
+PASS = 0
+FAIL = []
+
+# Files that literally contain the banned strings because they define the scan.
+SCANNERS = {
+    HERE / "selftest.py",
+    HERE / "verify_streamlit.py",
+    HERE / "verify_public.py",
+    HERE / "hiagent_eval" / "verify_hiagent.py",
+    HERE / "dashboard" / "verify_dashboard.py",
+    HERE / "hiagent_eval" / "build_evalset.py",
+}
+SKIP_SUFFIX = {".pyc", ".pyo"}
+SKIP_PARTS = {"__pycache__", ".venv", "venv"}
+
+
+def ok(cond, label):
+    global PASS
+    if cond:
+        PASS += 1
+        print("  PASS  " + label)
+    else:
+        FAIL.append(label)
+        print("  FAIL  " + label)
+
+
+def shipped_files():
+    out = []
+    for p in sorted(HERE.rglob("*")):
+        if not p.is_file() or p.suffix in SKIP_SUFFIX:
+            continue
+        if any(part in SKIP_PARTS for part in p.parts):
+            continue
+        if p.name in ("kb.json", "profile.json") and p.parent.name == "data":
+            continue  # local runtime state, never shipped
+        out.append(p)
+    out += [ROOT / "app.py", ROOT / "modules" / "project_design_board.py"]
+    return out
+
+
+def text(p):
+    return p.read_text(encoding="utf-8-sig", errors="replace")
+
+
+def main():
+    files = shipped_files()
+    print(f"=== Scope: {len(files)} shipped files ===")
+
+    print("\n=== Gate 1 · Import self-check ===")
+    pyfiles = [p for p in files if p.suffix == ".py"]
+    bad = []
+    for p in pyfiles:
+        try:
+            py_compile.compile(str(p), doraise=True)
+        except Exception as exc:
+            bad.append(f"{p.name}: {exc}")
+    ok(not bad, f"all {len(pyfiles)} Python files compile {bad[:2]}")
+
+    sys.path.insert(0, str(ROOT))
+    sys.path.insert(0, str(HERE))
+    try:
+        import modules.project_design_board as board
+        ok(board.DATA_FILE.exists(), "new page resolves its dashboard_data.json")
+        ok(hasattr(board, "render"), "new page exposes render()")
+        ok(board.ROOT == ROOT, "page resolves repo root from its own location")
+    except Exception as exc:
+        ok(False, f"new page import failed: {type(exc).__name__}: {exc}")
+
+    app_src = text(ROOT / "app.py")
+    ok("🎯 Project Design Board" in app_src and
+       "from modules.project_design_board import render" in app_src,
+       "main app registers navigation item + import branch")
+    ok(len(re.findall(r'^    "', app_src, re.M)) == 10,
+       "navigation now lists 10 pages")
+    ok((ROOT / "project_design" / "dashboard" / "README.md").exists() and
+       (ROOT / "project_design" / "README.md").exists(),
+       "submodule and dashboard READMEs ship")
+
+    print("\n=== Gate 2 · Front-end JS ===")
+    htmls = [p for p in files if p.suffix == ".html"]
+    ok(len(htmls) == 3, f"three HTML front-ends found ({[p.name for p in htmls]})")
+    for p in htmls:
+        s = text(p)
+        ok(not re.search(r"<script[^>]+src=", s, re.I), f"{p.name}: no external script")
+        ok(not re.search(r"<link[^>]+href=", s, re.I), f"{p.name}: no external stylesheet")
+        ok(not re.search(r"(?:src|href)=[\"']https?://", s, re.I), f"{p.name}: no remote src/href")
+        ok(not re.search(r"url\(\s*https?://", s, re.I), f"{p.name}: no remote CSS url()")
+        ok(not re.search(r"<iframe", s, re.I), f"{p.name}: no iframe")
+        ok("eval(" not in s and "new Function" not in s and
+           "document.cookie" not in s and "sendBeacon" not in s,
+           f"{p.name}: no eval / Function / cookie / beacon")
+    ui = text(HERE / "ui.html")
+    calls = re.findall(r'api\(\s*["\']([^"\']+)["\']', ui)
+    ok(len(calls) > 5 and all(c.startswith("/api/") for c in calls),
+       f"legacy UI fetches only loopback-relative /api/ paths ({len(calls)} calls)")
+    dash = text(HERE / "dashboard" / "index.html")
+    ok("fetch(" not in dash[dash.index("<script>"):],
+       "dashboard makes zero browser network calls")
+    ok("noindex" in dash, "dashboard opts out of search indexing")
+
+    print("\n=== Gate 3 · Secrets & sensitive identifiers ===")
+    secrets = [
+        (r"sk-[A-Za-z0-9]{16,}", "OpenAI-style live key"),
+        (r"ghp_[A-Za-z0-9]{20,}", "GitHub PAT"),
+        (r"github_pat_[A-Za-z0-9_]{20,}", "GitHub fine-grained PAT"),
+        (r"AKIA[0-9A-Z]{16}", "AWS access key"),
+        (r"-----BEGIN [A-Z ]*PRIVATE KEY-----", "PEM private key"),
+        (r"api_key[\"']?\s*[:=]\s*[\"'][A-Za-z0-9_\-]{16,}[\"']", "hard-coded api_key value"),
+    ]
+    # Verification scripts legitimately contain a fake key fixture used to test
+    # the masking helper; exclude scanner/test files from key scanning, but keep
+    # every runtime file, doc, CSV and HTML in scope.
+    key_files = [p for p in files if p not in SCANNERS]
+    joined = "\n".join(text(p) for p in key_files)
+    for pattern, label in secrets:
+        ok(not re.search(pattern, joined), f"no {label} in {len(key_files)} runtime/content files")
+    fixture = text(HERE / "verify_streamlit.py")
+    ok("sk-abcdefghijklmnop" in fixture and "masked" in fixture,
+       "the only sk- string is the documented masking-test fixture")
+    ok(not (HERE / ".streamlit" / "secrets.toml").exists(),
+       "real secrets.toml not present")
+    ok("REPLACE-ME" in text(HERE / ".streamlit" / "secrets.toml.example"),
+       "secrets example is a placeholder")
+    tracked = subprocess.run(["git", "-C", str(ROOT), "ls-files",
+                              "project_design/data/", "project_design/.streamlit/secrets.toml"],
+                             capture_output=True, text=True).stdout.strip()
+    ok(tracked == "", f"no local runtime state / secrets tracked by git {tracked!r}")
+    gitignore = text(HERE / ".gitignore")
+    ok("data/kb.json" in gitignore and "data/profile.json" in gitignore and
+       ".streamlit/secrets.toml" in gitignore,
+       ".gitignore excludes local state and secrets")
+
+    strong = ["ISA104", "XJTLU", "西交利物浦", "Group G", "module code",
+              "semester 1", "学号", "校历", "campus", "Lab 1", "Lab 5",
+              "G32", "G126", "G205", "G17", "G83", "G98", "G37"]
+    scanned_files = [p for p in files if p not in SCANNERS]
+    content = "\n".join(text(p) for p in scanned_files)
+    hits = [b for b in strong if b.lower() in content.lower()]
+    ok(not hits, f"no concrete identifiers across {len(scanned_files)} content files {hits}")
+    ok(len(SCANNERS.intersection(set(files))) >= 5,
+       "scanner definition files excluded explicitly (rules, not content)")
+    big = [(p.name, p.stat().st_size) for p in files if p.stat().st_size > 2_000_000]
+    ok(not big, f"no oversized binary in the commit {big}")
+
+    print("\n" + "=" * 62)
+    if FAIL:
+        print(f"FAILED: {len(FAIL)} check(s)")
+        for f in FAIL:
+            print("  - " + f)
+        raise SystemExit(1)
+    print(f"ALL GREEN  ({PASS} checks) | public-repo three gates")
+
+
+if __name__ == "__main__":
+    main()

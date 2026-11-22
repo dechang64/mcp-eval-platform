@@ -17,6 +17,17 @@ in Streamlit Cloud Secrets; the key is never displayed in the UI.
 import os
 import streamlit as st
 
+# One model gateway for the whole repository. project_design/ can also run as a
+# standalone package; when this app is the entry point, point its adapter at the
+# repository's single AMAX Token Router client (core/llm_client.py) so there is
+# no second key source or provider-specific request. Best effort: the standalone
+# package keeps its own fallback, and offline mode still works without a key.
+try:
+    from project_design import llm_router as _project_design_router
+    _project_design_router.use_repo_gateway()
+except Exception:
+    pass
+
 DEMO_READONLY = os.environ.get("MCP_EVAL_DEMO_READONLY", "").strip().lower() in (
     "1", "true", "yes", "on")
 
@@ -46,15 +57,19 @@ ALL_PAGES = [
     "📐 Spec Conformance",
     "📝 Reports",
     "🔄 Comparison",
+    "🎯 Project Design Board",
 ]
 # Pages that only read already-stored results. Everything that can register a
 # server, start a subprocess, call an LLM or write to the database is hidden.
+# The Project Design Board is read-only by construction: it renders a checked-in
+# JSON file and makes no model call, no network request and no database write.
 READONLY_PAGES = [
     "📚 ISA104 Course",
     "📊 Dashboard",
     "📐 Spec Conformance",
     "📝 Reports",
     "🔄 Comparison",
+    "🎯 Project Design Board",
 ]
 PAGES = READONLY_PAGES if DEMO_READONLY else ALL_PAGES
 page = st.sidebar.radio("Navigation", PAGES)
@@ -100,5 +115,7 @@ elif page == "📝 Reports":
     from modules.reports import render
 elif page == "🔄 Comparison":
     from modules.compare import render
+elif page == "🎯 Project Design Board":
+    from modules.project_design_board import render
 
 render()

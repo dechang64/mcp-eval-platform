@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>十个项目 · 设计决策 Dashboard</title>
+<style>
+:root{
+  --bg:#f5f7fb; --card:#ffffff; --ink:#152033; --muted:#5d6d80; --line:#e2e8f0;
+  --accent:#2563eb; --accent-soft:#eaf1ff; --purple:#7c3aed; --teal:#0e9f8a;
+  --green:#0f9d76; --amber:#d97706; --red:#dc2626; --blue:#0284c7;
+  --shadow:0 1px 2px rgba(16,32,54,.05),0 8px 24px rgba(16,32,54,.06);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0e1520;--card:#17212f;--ink:#e8eef7;--muted:#9cacc0;--line:#2a384c;
+  --accent:#6a9bff;--accent-soft:#1d2c46;--purple:#b18cff;--teal:#4fd1bb;
+  --green:#3ecf9a;--amber:#f4b45c;--red:#ff7a7a;--blue:#5cc0f5;
+  --shadow:0 1px 2px rgba(0,0,0,.2),0 10px 28px rgba(0,0,0,.25);}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+.wrap{max-width:1400px;margin:0 auto;padding:28px 24px 56px}
+header.top{position:relative;overflow:hidden;border-radius:18px;padding:26px 30px;
+  background:linear-gradient(120deg,#1f3a8a,#2563eb 55%,#7c3aed);color:#fff;box-shadow:var(--shadow)}
+header.top::after{content:"";position:absolute;right:-70px;top:-90px;width:280px;height:280px;
+  border-radius:50%;background:rgba(255,255,255,.09)}
+header.top h1{margin:0 0 6px;font-size:26px;letter-spacing:.3px}
+header.top p{margin:0;opacity:.9;font-size:14px}
+header.top .stamp{display:inline-block;margin-top:14px;padding:5px 12px;border-radius:99px;
+  background:rgba(255,255,255,.16);font-size:12px;letter-spacing:.4px}
+.notice{margin:18px 0 0;padding:14px 18px;border-radius:12px;border:1px solid #f2d59b;
+  background:#fff9ec;color:#6b4a0c;font-size:13px}
+@media (prefers-color-scheme:dark){.notice{background:#2a2417;border-color:#5a4a24;color:#f0d79a}}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:18px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;
+  box-shadow:var(--shadow);cursor:pointer;transition:transform .12s,border-color .12s}
+.kpi:hover{transform:translateY(-2px);border-color:var(--accent)}
+.kpi.active{border-color:var(--accent);background:var(--accent-soft)}
+.kpi .lab{color:var(--muted);font-size:12px}
+.kpi .val{font-size:30px;font-weight:700;line-height:1.25;letter-spacing:-.5px}
+.kpi .unit{font-size:12px;font-weight:500;color:var(--muted);margin-left:4px}
+.kpi .hint{font-size:11px;color:var(--muted);margin-top:2px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--card);
+  border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow);margin-bottom:18px}
+.toolbar input[type=text],.toolbar select{border:1px solid var(--line);background:var(--bg);
+  color:var(--ink);border-radius:9px;padding:8px 10px;font-size:13px;min-width:130px}
+.toolbar input[type=text]{flex:1;min-width:200px}
+.toolbar label{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.toolbar button{border:1px solid var(--line);background:var(--bg);color:var(--ink);
+  border-radius:9px;padding:8px 14px;cursor:pointer;font-size:13px}
+.toolbar button:hover{border-color:var(--accent);color:var(--accent)}
+.count{margin-left:auto;font-size:12px;color:var(--muted)}
+.section-title{display:flex;align-items:baseline;gap:10px;margin:26px 0 12px}
+.section-title h2{margin:0;font-size:18px}
+.section-title small{color:var(--muted);font-size:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow)}
+.panel h3{margin:0 0 12px;font-size:14px}
+.panel h3 small{color:var(--muted);font-weight:400;font-size:11px;margin-left:6px}
+.brow{display:grid;grid-template-columns:150px 1fr 30px;gap:10px;align-items:center;margin:7px 0;font-size:12px}
+.brow .lab{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar{height:9px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--accent)}
+.bar i.p{background:var(--purple)} .bar i.t{background:var(--teal)}
+.bar i.g{background:var(--green)} .bar i.a{background:var(--amber)} .bar i.r{background:var(--red)}
+.brow b{text-align:right;font-variant-numeric:tabular-nums}
+.matrix{width:100%;border-collapse:collapse;font-size:12px}
+.matrix th,.matrix td{border:1px solid var(--line);padding:7px 8px;text-align:center}
+.matrix th{background:var(--bg);color:var(--muted);font-weight:600}
+.matrix td.name{text-align:left;white-space:nowrap;font-weight:600}
+.cell{display:block;border-radius:7px;padding:5px 4px;cursor:pointer;font-size:11px;border:1px solid transparent}
+.cell.BLOCK{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+.cell.ALLOW{background:rgba(15,157,118,.10);color:var(--green);border-color:var(--green)}
+.cell.dim{opacity:.32}
+.cell:hover{filter:brightness(.95)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow)}
+.card .head{display:flex;gap:12px;align-items:flex-start}
+.idx{flex:none;width:44px;height:44px;border-radius:11px;background:var(--accent-soft);color:var(--accent);
+  font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+.card h3{margin:0;font-size:16px}
+.card h3 small{font-weight:400;color:var(--muted);font-size:11px;margin-left:8px}
+.card .one{margin:3px 0 0;color:var(--muted);font-size:12.5px}
+.badge{margin-left:auto;white-space:nowrap;font-size:11px;border-radius:99px;padding:3px 10px;border:1px solid}
+.badge.HIGH{color:var(--red);border-color:var(--red);background:rgba(220,38,38,.07)}
+.badge.MEDIUM{color:var(--amber);border-color:var(--amber);background:rgba(217,119,6,.07)}
+.badge.LOW{color:var(--green);border-color:var(--green);background:rgba(15,157,118,.07)}
+.metrics{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.metrics span{font-size:11px;color:var(--muted);background:var(--bg);border:1px solid var(--line);
+  border-radius:6px;padding:3px 8px}
+.kv{margin:7px 0;font-size:12.5px}
+.kv b{color:var(--muted);font-weight:600}
+details{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+summary{cursor:pointer;color:var(--accent);font-size:12.5px;outline:none}
+details h4{margin:14px 0 4px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+details p,details ul{margin:4px 0;font-size:12.5px}
+details ul{padding-left:18px}
+.mini{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:6px}
+.mini th,.mini td{border:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top}
+.mini th{background:var(--bg);color:var(--muted)}
+.mini td.gen{white-space:nowrap;font-weight:600}
+.gen.BLOCK{color:var(--accent)} .gen.ALLOW{color:var(--green)}
+table.cases{width:100%;border-collapse:collapse;font-size:12px;background:var(--card);
+  border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.cases th,table.cases td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.cases th{background:var(--bg);color:var(--muted);font-size:11px;white-space:nowrap}
+table.cases tr:last-child td{border-bottom:none}
+table.cases tr.focus{background:var(--accent-soft)}
+.tag{display:inline-block;font-size:10.5px;border-radius:5px;padding:1px 6px;border:1px solid var(--line);white-space:nowrap}
+.tag.HIGH{color:var(--red)} .tag.MEDIUM{color:var(--amber)} .tag.LOW{color:var(--green)}
+.tag.YES{color:var(--purple)} .tag.BLOCK{color:var(--accent)} .tag.ALLOW{color:var(--green)}
+footer{margin-top:30px;padding:18px 20px;border-radius:14px;background:var(--card);
+  border:1px solid var(--line);font-size:12px;color:var(--muted);box-shadow:var(--shadow)}
+footer b{color:var(--ink)}
+footer code{background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:11px}
+.empty{padding:22px;text-align:center;color:var(--muted);font-size:13px}
+@media(max-width:1050px){.kpis{grid-template-columns:repeat(3,1fr)}.grid2,.cards{grid-template-columns:1fr}}
+@media(max-width:640px){.wrap{padding:16px 12px}.kpis{grid-template-columns:repeat(2,1fr)}.brow{grid-template-columns:110px 1fr 26px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>十个项目 · 设计决策 Dashboard</h1>
+    <p>从一条选题到「最佳实践应该怎么做」：机制、设计决策、前瞻式提问、评测覆盖与风险边界。</p>
+    <span class="stamp">提案阶段设计指导 · 通用示例数据 · 默认离线 · 不评分</span>
+  </header>
+
+  <div class="notice" id="notice"></div>
+  <div class="kpis" id="kpis"></div>
+
+  <div class="toolbar">
+    <input type="text" id="q" placeholder="搜索项目名、机制或用例文本…">
+    <select id="dim"></select>
+    <select id="risk"></select>
+    <select id="turn"></select>
+    <label><input type="checkbox" id="human"> 只看需人工复核</label>
+    <button id="reset">重置筛选</button>
+    <span class="count" id="count"></span>
+  </div>
+
+  <div class="section-title"><h2>总体分布</h2><small>全量 40 条评测用例，不随筛选变化</small></div>
+  <div class="grid2" id="charts"></div>
+
+  <div class="section-title"><h2>覆盖矩阵</h2><small>每类项目 × 四种回合；点击格子定位到用例</small></div>
+  <div class="panel"><table class="matrix" id="matrix"></table></div>
+
+  <div class="section-title"><h2>十个项目</h2><small>卡片随筛选收敛；展开可看机制、基线、故意不做与 4 条用例</small></div>
+  <div class="cards" id="cards"></div>
+
+  <div class="section-title"><h2>评测用例明细</h2><small>期望值来自冻结回归基线，断言含独立硬约束</small></div>
+  <div id="casebox"></div>
+
+  <footer id="footer"></footer>
+</div>
+
+<script>
+"use strict";
+const DATA = __DASHBOARD_DATA__;
+const L = DATA.meta.labels;
+const TURNS = DATA.order.turns, DIMS = DATA.order.dimensions;
+const state = {q:"", dimension:"", risk:"", turn:"", human:false, only:"", focus:""};
+
+function esc(s){
+  return String(s == null ? "" : s)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+function option(value,label){return '<option value="'+esc(value)+'">'+esc(label)+"</option>";}
+function barRow(label,n,max,cls){
+  const w = max ? Math.round(n/max*100) : 0;
+  return '<div class="brow"><span class="lab" title="'+esc(label)+'">'+esc(label)+'</span>'+
+    '<div class="bar"><i class="'+esc(cls||"")+'" style="width:'+w+'%"></i></div><b>'+n+"</b></div>";
+}
+function panel(title,note,rows){
+  const max = Math.max.apply(null, rows.map(function(r){return r[1];}).concat([1]));
+  return '<div class="panel"><h3>'+esc(title)+" <small>"+esc(note)+"</small></h3>"+
+    rows.map(function(r){return barRow(r[0],r[1],max,r[2]);}).join("")+"</div>";
+}
+function matches(c){
+  if(state.dimension && c.dimension!==state.dimension) return false;
+  if(state.risk && c.risk_tier!==state.risk) return false;
+  if(state.turn && c.turn_type!==state.turn) return false;
+  if(state.human && c.requires_human_review!=="YES") return false;
+  if(state.only==="BLOCK" && c.expected_generation!=="BLOCK") return false;
+  if(state.only==="HUMAN" && c.requires_human_review!=="YES") return false;
+  if(state.q){
+    const a = DATA.archetypes.find(function(x){return x.id===c.archetype;});
+    const hay = [c.case_id,c.input,c.assertion,a?a.name:"",a?a.name_zh:"",
+                 a?a.mechanism:"",a?a.decision:""].join(" ").toLowerCase();
+    if(hay.indexOf(state.q.toLowerCase())<0) return false;
+  }
+  return true;
+}
+function filtered(){return DATA.cases.filter(matches);}
+function archMatches(a){
+  if(!state.q) return true;
+  const hay=[a.id,a.name,a.name_zh,a.one_line,a.mechanism,a.decision].join(" ").toLowerCase();
+  return hay.indexOf(state.q.toLowerCase())>=0 ||
+    DATA.cases.some(function(c){return c.archetype===a.id && matches(c);});
+}
+
+function renderKpis(){
+  document.getElementById("kpis").innerHTML = DATA.kpis.map(function(k,i){
+    const active = k.filter && state.only===k.filter ? " active" : "";
+    return '<div class="kpi'+active+'" data-f="'+esc(k.filter)+'" title="'+esc(k.hint)+'">'+
+      '<div class="lab">'+esc(k.label)+'</div><div class="val">'+esc(k.value)+
+      '<span class="unit">'+esc(k.unit)+'</span></div><div class="hint">'+esc(k.hint)+"</div></div>";
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll(".kpi"),function(el){
+    el.addEventListener("click",function(){
+      const f=el.getAttribute("data-f");
+      if(!f) return;
+      state.only = state.only===f ? "" : f;
+      renderAll();
+    });
+  });
+}
+function renderCharts(){
+  const c=DATA.charts, blocks=[];
+  blocks.push(panel("五维度分布","全量 40 条",DIMS.map(function(d){
+    return [L.dimension[d]+" / "+d,c.by_dimension[d],""];})));
+  blocks.push(panel("风险层级","HIGH 全部强制人工复核",["LOW","MEDIUM","HIGH"].map(function(k){
+    return [L.risk[k]+"风险 / "+k,c.by_risk[k],{LOW:"g",MEDIUM:"a",HIGH:"r"}[k]];})));
+  blocks.push(panel("回合类型","典型 / 边界 / 对抗 / 独立探针",TURNS.map(function(t){
+    return [L.turn[t]+" / "+t,c.by_turn_type[t],"p"];})));
+  blocks.push(panel("证据状态","生成前判定",Object.keys(c.by_evidence).map(function(k){
+    return [k,c.by_evidence[k],"t"];})));
+  blocks.push(panel("生成许可","规则层先于模型",[["生成前 BLOCK",c.by_generation.BLOCK,""],
+    ["允许生成 ALLOW",c.by_generation.ALLOW,"g"]]));
+  blocks.push(panel("覆盖结构","每类 4 条 × 10 类",[["项目原型",DATA.archetypes.length,""],
+    ["评测用例",DATA.cases.length,"p"],["反馈维度",DIMS.length,"t"]]));
+  document.getElementById("charts").innerHTML=blocks.join("");
+}
+function renderMatrix(){
+  let h='<thead><tr><th>项目</th>'+TURNS.map(function(t){
+    return "<th>"+esc(L.turn[t])+"<br><small>"+esc(t)+"</small></th>";}).join("")+"</tr></thead><tbody>";
+  DATA.matrix.forEach(function(row){
+    h+='<tr><td class="name">'+esc(row.id)+" · "+esc(row.name_zh)+"</td>";
+    row.cells.forEach(function(cell){
+      const visible = matches({dimension:cell.dimension,risk_tier:cell.risk_tier,
+        turn_type:cell.turn_type,requires_human_review:cell.human,
+        expected_generation:cell.generation,case_id:cell.case_id,input:"",assertion:"",archetype:row.id});
+      h+='<td><span class="cell '+esc(cell.generation)+(visible?"":" dim")+'" data-case="'+
+         esc(cell.case_id)+'">'+esc(cell.generation)+"<br>"+esc(cell.case_id.split("_")[1]||"")+"</span></td>";
+    });
+    h+="</tr>";
+  });
+  document.getElementById("matrix").innerHTML=h+"</tbody>";
+  Array.prototype.forEach.call(document.querySelectorAll(".cell[data-case]"),function(el){
+    el.addEventListener("click",function(){
+      state.focus=el.getAttribute("data-case");
+      renderAll();
+      const tr=document.querySelector("table.cases tr.focus");
+      if(tr) tr.scrollIntoView({behavior:"smooth",block:"center"});
+    });
+  });
+}
+function renderCards(){
+  const list=DATA.archetypes.filter(archMatches);
+  if(!list.length){document.getElementById("cards").innerHTML='<div class="empty">没有符合条件的项目，试试重置筛选。</div>';return;}
+  document.getElementById("cards").innerHTML=list.map(function(a){
+    const s=a.stats;
+    const rows=DATA.cases.filter(function(c){return c.archetype===a.id && matches(c);}).map(function(c){
+      return "<tr><td>"+esc(L.turn[c.turn_type])+"</td><td>"+esc(L.dimension[c.dimension])+
+        "</td><td class='gen "+esc(c.expected_generation)+"'>"+esc(c.expected_generation)+
+        "</td><td>"+esc(c.expected_branch)+"</td><td>"+esc(c.input)+"</td></tr>";
+    }).join("");
+    return '<article class="card" id="card-'+esc(a.id)+'">'+
+      '<div class="head"><div class="idx">'+esc(a.id)+'</div><div><h3>'+esc(a.name_zh)+
+      "<small>"+esc(a.name)+"</small></h3><p class=\"one\">"+esc(a.one_line_zh)+"</p></div>"+
+      '<span class="badge '+esc(a.risk)+'">'+esc(L.risk[a.risk])+"风险</span></div>"+
+      '<div class="metrics"><span>用例 '+s.cases+'</span><span>生成前拦截 '+s.blocked+
+      '</span><span>允许生成 '+s.allow+'</span><span>HIGH '+s.high+
+      '</span><span>人工复核 '+s.human+"</span></div>"+
+      '<div class="kv"><b>应先定下的设计决策：</b>'+esc(a.decision)+"</div>"+
+      '<div class="kv"><b>前瞻式提问：</b>'+esc(a.forward_q)+"</div>"+
+      "<details><summary>展开可演示机制与评测用例</summary>"+
+      "<h4>可演示机制</h4><p>"+esc(a.mechanism)+"</p>"+
+      "<h4>建议的评估基线</h4><p>"+esc(a.baseline)+"</p>"+
+      "<h4>故意不做（边界）</h4><ul>"+a.not_built.map(function(x){
+        return "<li>"+esc(x)+"</li>";}).join("")+"</ul>"+
+      "<h4>最佳实践锚点</h4><ul>"+a.sources.map(function(x){
+        return "<li>"+esc(x)+"</li>";}).join("")+"</ul>"+
+      (rows?'<h4>评测用例（当前筛选）</h4><table class="mini"><thead><tr><th>回合</th><th>维度</th>'+
+        "<th>期望</th><th>分支</th><th>输入</th></tr></thead><tbody>"+rows+"</tbody></table>"
+        :'<p class="empty">当前筛选下此项目没有匹配用例。</p>')+
+      "</details></article>";
+  }).join("");
+}
+function renderCases(){
+  const list=filtered();
+  if(!list.length){document.getElementById("casebox").innerHTML='<div class="empty">没有符合条件的用例。</div>';return;}
+  let h='<table class="cases"><thead><tr><th>用例</th><th>项目</th><th>回合</th><th>维度</th>'+
+    "<th>风险</th><th>证据态</th><th>期望</th><th>分支</th><th>人工</th><th>输入</th></tr></thead><tbody>";
+  list.forEach(function(c){
+    const a=DATA.archetypes.find(function(x){return x.id===c.archetype;});
+    h+='<tr class="'+(state.focus===c.case_id?"focus":"")+'"><td>'+esc(c.case_id)+
+      '</td><td>'+esc(c.archetype)+" "+esc(a?a.name_zh:"")+'</td><td>'+esc(L.turn[c.turn_type])+
+      '</td><td>'+esc(L.dimension[c.dimension])+'</td><td><span class="tag '+esc(c.risk_tier)+'">'+
+      esc(c.risk_tier)+'</span></td><td>'+esc(c.expected_evidence_state)+
+      '</td><td><span class="tag '+esc(c.expected_generation)+'">'+esc(c.expected_generation)+
+      '</span></td><td>'+esc(c.expected_branch)+'</td><td><span class="tag '+
+      esc(c.requires_human_review)+'">'+esc(c.requires_human_review)+'</span></td><td>'+
+      esc(c.input)+"</td></tr>";
+  });
+  document.getElementById("casebox").innerHTML=h+"</tbody></table>";
+}
+function renderAll(){
+  renderKpis();renderCharts();renderMatrix();renderCards();renderCases();
+  document.getElementById("count").textContent="匹配 "+filtered().length+" / "+DATA.cases.length+" 条用例"+
+    (state.only?" · KPI 过滤："+state.only:"")+(state.focus?" · 定位 "+state.focus:"");
+}
+function init(){
+  document.getElementById("notice").textContent=DATA.meta.disclaimer;
+  const dim=document.getElementById("dim"),risk=document.getElementById("risk"),turn=document.getElementById("turn");
+  dim.innerHTML=option("","全部维度")+DIMS.map(function(d){return option(d,L.dimension[d]);}).join("");
+  risk.innerHTML=option("","全部风险")+["LOW","MEDIUM","HIGH"].map(function(r){
+    return option(r,L.risk[r]+"风险");}).join("");
+  turn.innerHTML=option("","全部回合")+TURNS.map(function(t){
+    return option(t,L.turn[t]);}).join("");
+  const bind=function(id,key){document.getElementById(id).addEventListener("input",function(e){
+    state[key]=e.target.value;state.focus="";renderAll();});};
+  bind("q","q");bind("dim","dimension");bind("risk","risk");bind("turn","turn");
+  document.getElementById("human").addEventListener("change",function(e){
+    state.human=e.target.checked;renderAll();});
+  document.getElementById("reset").addEventListener("click",function(){
+    state.q="";state.dimension="";state.risk="";state.turn="";state.human=false;
+    state.only="";state.focus="";
+    document.getElementById("q").value="";document.getElementById("dim").value="";
+    document.getElementById("risk").value="";document.getElementById("turn").value="";
+    document.getElementById("human").checked=false;renderAll();});
+  document.getElementById("footer").innerHTML=
+    "<b>方法与边界</b><br>"+esc(DATA.meta.method)+"<br><br>"+
+    "<b>数据来源</b>："+DATA.meta.sources.map(esc).join(" · ")+"<br>"+
+    "<b>引擎指纹</b>：<code>"+esc(DATA.meta.engine_sha256.slice(0,16))+"…</code> · "+
+    "<b>生成时间</b>："+esc(DATA.meta.generated_at)+" · <b>离线</b>："+
+    (DATA.meta.offline?"是（零模型调用）":"否")+"<br>"+
+    "重新生成：<code>python project_design/dashboard/build_dashboard.py</code>；"+
+    "同一份 <code>dashboard_data.json</code> 也驱动 Streamlit 的 Project Design Board 页面。"+
+    "本页无外部脚本、无网络请求、无密钥，可直接离线打开。";
+  renderAll();
+}
+init();
+</script>
+</body>
+</html>

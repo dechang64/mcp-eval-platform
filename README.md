@@ -70,7 +70,7 @@ Official entry points: https://www.iso.org/standard/84127.html , https://www.iso
 
 ## Architecture
 
-- **Streamlit web UI** (9 pages) + Python evaluation engine, SQLite persistence
+- **Streamlit web UI** (11 pages) + Python evaluation engine, SQLite persistence
 - **Dual transport**: stdio (local subprocess) and SSE (remote HTTP) server connections
 - **LLM integration** via one OpenAI-compatible gateway (`core/llm_client.py`) to the AMAX Token Router, with 429/5xx backoff; no CLI subprocess, no vendor-specific code
 - **Protocol-version awareness**: FN-001 adapts to stateless-core (2026-07-28) servers; Spec Conformance matrix page tracks version/capabilities per server
@@ -146,8 +146,50 @@ AMAX_MODEL = "gpt-4o"                   # override with a reachable model
 
 Read-only mode hides every page that can register a server, launch a
 subprocess, call an LLM or write to the results database. The **ISA104 Course**
-page is documentation-only and stays available. On the public demo no LLM call
-is made at all. Full details: [`docs/AMAX_Router_Setup.md`](docs/AMAX_Router_Setup.md).
+page is documentation-only and stays available; the **Project Design Board** is
+read-only by construction and stays available too. On the public demo no LLM
+call is made at all. Full details: [`docs/AMAX_Router_Setup.md`](docs/AMAX_Router_Setup.md).
+
+## Project Design Board (proposal-stage design guidance)
+
+A generic, self-contained module lives in [`project_design/`](project_design/README.md) and adds
+a dedicated Streamlit page (`🎯 Project Design Board`). It is **not** part of the MCP server
+evaluation engine, and the two five-dimension taxonomies must not be merged.
+
+| | This repo's evaluation engine | Project Design Board |
+|---|---|---|
+| Object under study | an MCP server (protocol behaviour, robustness) | ten proposal-stage project prototypes (C1–C10) |
+| Five dimensions | functional / performance / security / LLM compatibility / scenario workflows | Design Decisions / User-Centred Design / Technical Understanding / Ethics and Risk / Evaluation and Future Work |
+| Output | graded A+–D report with evidence | **no score**: a design decision, a forward question, a demonstrable mechanism |
+| Stage | a built artefact exists and can be tested | only a short proposal exists; nothing has been built yet |
+
+The board answers *"under this topic, what would best practice look like?"* — it does not inspect
+a final submission, does not grade anyone, and does not reuse the A+–D grade. The HiAgent
+evaluation set shipped with it is an **engineering regression baseline** (40 frozen cases), not
+a student marking scheme; evaluator B is explicitly forbidden from outputting scores.
+
+Contents:
+
+- `modules/project_design_board.py` — read-only Streamlit page; no model call, no writes.
+- `project_design/dashboard/index.html` — self-contained offline dashboard (no CDN, no network).
+- `project_design/dashboard/dashboard_data.json` — the single data source for both front-ends,
+  generated from `hiagent_eval/evalset.csv`, `results_offline.csv`, `manifest.json` and
+  `mvp_engine.ARCHETYPES` (10 prototypes × 4 turn types = 40 cases).
+- `project_design/` — generic configurable MVPs, the HiAgent evaluation set and two evaluators.
+  Model calls go through `project_design/llm_router.py`, which delegates to this repository's
+  single `core/llm_client.py` AMAX Token Router gateway when launched from the main app, and
+  falls back to its own OpenAI-compatible adapter when the package runs standalone.
+
+```bash
+streamlit run app.py                                  # main app, 🎯 Project Design Board
+python project_design/dashboard/build_dashboard.py    # refresh JSON + index.html
+python project_design/dashboard/verify_dashboard.py   # consistency / safety checks
+```
+
+Everything is offline by default: the 10 prototypes, the evaluation set and all rule-level
+judgements run with zero model calls. Keys come only from environment variables or Streamlit
+secrets, never from the repository. The shipped documents are generic placeholders; do not
+upload real documents or enter real keys on a public deployment.
 
 ## License
 
