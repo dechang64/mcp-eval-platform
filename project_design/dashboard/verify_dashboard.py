@@ -154,7 +154,15 @@ def main():
         ok(any("Project Design Board" in t for t in titles), "page title is rendered")
         ok(len(at.metric) == 6, "6 KPI metrics rendered")
         ok(len(at.dataframe) >= 1, "case table rendered")
-        ok(len(at.warning) + len(at.error) == 0, "no warning / error banners on default view")
+        # The host app ships a permanent sidebar "DEMO ONLY" notice and a
+        # read-only demo info banner. They are expected on every page; only
+        # banners produced by the dashboard itself count as failures.
+        expected_host = ("DEMO ONLY", "READ-ONLY DEMO MODE")
+        banners = [w.value for w in at.warning] + [e.value for e in at.error]
+        unexpected = [b for b in banners
+                      if not any(tag in b for tag in expected_host)]
+        ok(len(at.error) == 0 and not unexpected,
+           f"no unexpected warning / error banners on default view {unexpected[:1]}")
     except Exception as exc:  # pragma: no cover - environment guard
         ok(False, f"AppTest unavailable or failed: {type(exc).__name__}: {exc}")
 
