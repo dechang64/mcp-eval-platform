@@ -1,0 +1,260 @@
+[
+  {
+    "comparability": null,
+    "disclosures": [
+      {
+        "name": "effort",
+        "reason": "no latency or cost axis exists for a static document"
+      },
+      {
+        "name": "human review",
+        "reason": "no pairwise review conducted for this release"
+      }
+    ],
+    "effort": null,
+    "goal_anchor": {
+      "frozen_on": "2026-11-16",
+      "goal_statement": "A teaching pack must preserve chapter structure, table and figure counts, terminology and byte-identical rebuilds.",
+      "source": "docs/content-spec.md",
+      "source_sha256": "7399f2309a5c1e7e0980ad9d51110cdc65d52a8db408487f349bc0b6906fbf55"
+    },
+    "human_review": null,
+    "layers": {
+      "combined_score": null,
+      "names": [
+        "structure",
+        "terminology",
+        "idempotence"
+      ],
+      "reported_separately": true
+    },
+    "project_id": "example-courseware",
+    "project_type": "content",
+    "testset": {
+      "author_independent_probe": true,
+      "common_baseline": {
+        "purpose": "not applicable to a content project",
+        "same_goal_family": false,
+        "used": false
+      },
+      "coverage_source": "goal_anchor",
+      "cross_project_shared": false,
+      "derivation_trace": [
+        "goal_anchor.goal_statement 'chapter structure' -> one item per declared chapter",
+        "goal_anchor.goal_statement 'table and figure counts' -> count assertions with fixed thresholds",
+        "goal_anchor.goal_statement 'terminology' -> glossary and CJK-free term checks",
+        "goal_anchor.goal_statement 'byte-identical rebuilds' -> deterministic rebuild hash comparison"
+      ],
+      "generated_from_goal": true,
+      "holdout": {
+        "count": 1,
+        "excluded_from_scoring": true
+      },
+      "item_classes": [
+        "structure",
+        "count",
+        "terminology",
+        "idempotence"
+      ],
+      "judgeable_rate": 1.0,
+      "n_items": 14,
+      "path": "release_gate/examples/structure_gate.json",
+      "reference_outputs": "STRICT",
+      "risks": [
+        "count_drift",
+        "term_drift",
+        "non_reproducible",
+        "broken_link"
+      ],
+      "seed": 20261116,
+      "self_declared_only": false,
+      "sha256": "50182edd8bd6098ccc35751ff65748d46bb35fb2253fd8d82d05d37d2cf35b35"
+    },
+    "verification": {
+      "command": "python tools/release_gate_check.py --check release_gate/examples/courseware.json",
+      "injects_wall_clock": false,
+      "negative_control": {
+        "present": true,
+        "rejected_by_gate": true
+      },
+      "recompute_hash": "50182edd8bd6098ccc35751ff65748d46bb35fb2253fd8d82d05d37d2cf35b35",
+      "repeats": 3,
+      "runner_version": "content-gate-1.0"
+    }
+  },
+  {
+    "comparability": null,
+    "disclosures": [
+      {
+        "name": "human review",
+        "reason": "no pairwise review conducted for this research prototype"
+      }
+    ],
+    "effort": {
+      "measured": true,
+      "p95_ms": 4100,
+      "tokens": 0,
+      "tool_calls": 2
+    },
+    "goal_anchor": {
+      "frozen_on": "2026-11-08",
+      "goal_statement": "Reported gains must beat random and mode baselines, and every number must be bit-identical under fixed-seed deterministic replay.",
+      "source": "docs/reproducibility-contract.md",
+      "source_sha256": "7273d62da6ff058bab8520d0d3da35dac58c0a31f470b40aa5e9058dc2346ad1"
+    },
+    "human_review": null,
+    "layers": {
+      "combined_score": null,
+      "names": [
+        "baseline",
+        "metric",
+        "replay"
+      ],
+      "reported_separately": true
+    },
+    "project_id": "example-fl-prototype",
+    "project_type": "executable",
+    "testset": {
+      "author_independent_probe": true,
+      "common_baseline": {
+        "purpose": "baselines here are statistical controls inside this project's own goal, not a shared question bank",
+        "same_goal_family": false,
+        "used": false
+      },
+      "coverage_source": "goal_anchor",
+      "cross_project_shared": false,
+      "derivation_trace": [
+        "goal_anchor.goal_statement 'random and mode baselines' -> baseline comparison items before any gain claim",
+        "goal_anchor.goal_statement 'every number' -> one assertion per reported metric",
+        "goal_anchor.goal_statement 'bit-identical under fixed-seed replay' -> exact replay hash items"
+      ],
+      "generated_from_goal": true,
+      "holdout": {
+        "count": 1,
+        "excluded_from_scoring": true
+      },
+      "item_classes": [
+        "baseline",
+        "metric",
+        "replay",
+        "regression"
+      ],
+      "judgeable_rate": 1.0,
+      "n_items": 18,
+      "path": "release_gate/examples/replay_gate.json",
+      "reference_outputs": "STRICT",
+      "risks": [
+        "baseline_missing",
+        "nondeterminism",
+        "metric_drift",
+        "seed_mismatch"
+      ],
+      "seed": 20261108,
+      "self_declared_only": false,
+      "sha256": "63f27f43b700c7d0cd946b372cc8c8dd545d7cb554eacea4c879cb69df54b282"
+    },
+    "verification": {
+      "command": "python tools/release_gate_check.py --check release_gate/examples/fl_prototype.json",
+      "injects_wall_clock": false,
+      "negative_control": {
+        "present": true,
+        "rejected_by_gate": true
+      },
+      "recompute_hash": "63f27f43b700c7d0cd946b372cc8c8dd545d7cb554eacea4c879cb69df54b282",
+      "repeats": 3,
+      "runner_version": "replay-gate-1.0"
+    }
+  },
+  {
+    "comparability": null,
+    "disclosures": [
+      {
+        "name": "workflow traces",
+        "reason": "not collected in this synthetic example"
+      }
+    ],
+    "effort": {
+      "measured": true,
+      "p95_ms": 220,
+      "tokens": 1500,
+      "tool_calls": 7
+    },
+    "goal_anchor": {
+      "frozen_on": "2026-12-01",
+      "goal_statement": "Every declared tool must be reachable, and every required argument must be validated before execution.",
+      "source": "docs/design-contract.md",
+      "source_sha256": "8f69a0d8f118e96d9d28519c7f6f984627b4d54c67e61368d501508b4c440324"
+    },
+    "human_review": {
+      "conducted": true,
+      "loss_notes": [
+        "Semantic fit for one tool was judged worse than the incumbent."
+      ],
+      "losses": 1,
+      "ties": 2,
+      "wins": 4
+    },
+    "layers": {
+      "combined_score": null,
+      "names": [
+        "goal_derived",
+        "author_independent",
+        "workflow"
+      ],
+      "reported_separately": true
+    },
+    "project_id": "example-mcp-platform",
+    "project_type": "executable",
+    "testset": {
+      "author_independent_probe": true,
+      "common_baseline": {
+        "purpose": "not needed for a single-project release check",
+        "same_goal_family": false,
+        "used": false
+      },
+      "coverage_source": "goal_anchor",
+      "cross_project_shared": false,
+      "derivation_trace": [
+        "goal_anchor.goal_statement 'declared tool reachable' -> one happy-path item per declared tool",
+        "goal_anchor.goal_statement 'required argument validated' -> one negative item per required field",
+        "goal_anchor.source inputSchema enums -> boundary items at each enum edge"
+      ],
+      "generated_from_goal": true,
+      "holdout": {
+        "count": 1,
+        "excluded_from_scoring": true
+      },
+      "item_classes": [
+        "happy_path",
+        "boundary",
+        "negative",
+        "safety"
+      ],
+      "judgeable_rate": 1.0,
+      "n_items": 24,
+      "path": "test_cases/generated/example-mcp-platform.items.json",
+      "reference_outputs": "STRICT",
+      "risks": [
+        "missing_required",
+        "type_error",
+        "enum_edge",
+        "oversize_input",
+        "injection"
+      ],
+      "seed": 20261201,
+      "self_declared_only": false,
+      "sha256": "4c3cf4528b03af2bb4b9578ae06a609c2f5a02e9aa5a134919ad1113315ab8e1"
+    },
+    "verification": {
+      "command": "python tools/release_gate_check.py --check release_gate/examples/mcp_platform.json",
+      "injects_wall_clock": false,
+      "negative_control": {
+        "present": true,
+        "rejected_by_gate": true
+      },
+      "recompute_hash": "4c3cf4528b03af2bb4b9578ae06a609c2f5a02e9aa5a134919ad1113315ab8e1",
+      "repeats": 3,
+      "runner_version": "example-runner-1.0"
+    }
+  }
+]

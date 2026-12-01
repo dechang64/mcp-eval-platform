@@ -1,0 +1,71 @@
+{
+  "principles_version": "1.0.0",
+  "mode": "GOAL_DERIVED_RELEASE_GATE_V1",
+  "scope": "Measurement principles are global. Test sets are per-project and derived from that project's own goal.",
+  "testset_law": "TestSet_i = f(Goal_i, DeclaredContract_i, Version_i)",
+  "decision_vocabulary": [
+    "VETOED",
+    "NO_VETO_FOUND",
+    "NO_VETO_FOUND_PROVISIONAL",
+    "UNKNOWN",
+    "NOT_EVALUATED",
+    "NOT_COMPARABLE"
+  ],
+  "decision_meaning": "No veto found under this protocol. This audits the quality of a project's own test set; it is not a grade, a rank, a certification or a recommendation.",
+  "evidence_classes": ["STRICT", "PARTIAL", "WEAK"],
+  "fail_closed": true,
+  "no_grade": true,
+  "no_rank": true,
+  "no_cross_project_common_suite": true,
+  "no_question_similarity_check": true,
+  "noise_band_pct": 0.3,
+  "min_judgeable_rate": 0.9,
+  "min_repeats": 3,
+  "comparability": {
+    "applies_to": "one batch of candidates from the same goal family only",
+    "requires": ["seed", "testset_sha256", "runner_version", "generator_version"],
+    "cross_project": "NOT_APPLICABLE",
+    "on_cross_project_request": "NOT_COMPARABLE"
+  },
+  "rules": [
+    {"id": "P1", "name": "layers_side_by_side", "statement": "Report goal-derived test set results, workflow evidence and effort side by side; never fold them into one number."},
+    {"id": "P2", "name": "same_setting_within_batch", "statement": "Fix control variables inside one comparable batch. Never require a common question bank across different projects."},
+    {"id": "P3", "name": "report_protocol", "statement": "Carry the goal anchor, test-set hash, runner version, recompute command and report hash."},
+    {"id": "P4", "name": "strict_verifiers", "statement": "Require judgeable items, non-placeholder reference outputs and repeated replay before evidence counts."},
+    {"id": "P5", "name": "no_self_declared_only", "statement": "A test set generated only from the project's own claims cannot qualify the project alone."},
+    {"id": "P6", "name": "effort_axis", "statement": "Effort and cost are reported axes; a missing value is UNKNOWN, never a neutral midpoint."},
+    {"id": "P7", "name": "disclose_losses", "statement": "Human review losses and negative outcomes are listed explicitly, never collapsed into a win rate."},
+    {"id": "P8", "name": "reproducibility_and_blanks", "statement": "Deterministic recompute; name every blank cell; instrument failure is never relabelled as project failure."},
+    {"id": "P9", "name": "noise_band", "statement": "Differences inside the noise band are the same tier; emit neither a grade nor an ordering."}
+  ],
+  "meta_gate_checks": [
+    {"id": "G01", "field": "goal_anchor", "maps_to": "P3", "checks": "goal statement, source path, source hash, frozen date are all present and well formed", "on_fail": "VETOED"},
+    {"id": "G02", "field": "testset.generated_from_goal", "maps_to": "P3", "checks": "derivation trace names concrete elements of the goal anchor; the test-set hash is not a copy of the goal hash", "on_fail": "VETOED"},
+    {"id": "G03", "field": "testset.cross_project_shared", "maps_to": "P2", "checks": "a common baseline may only be added to a same-family comparison batch, never used as this project's own test set", "on_fail": "VETOED"},
+    {"id": "G04", "field": "testset.sha256", "maps_to": "P3", "checks": "64-hex identity, matching the recompute hash when supplied", "on_fail": "VETOED"},
+    {"id": "M01", "field": "layers", "maps_to": "P1", "checks": "layers reported separately with no combined score", "on_fail": "UNKNOWN"},
+    {"id": "M02", "field": "comparability", "maps_to": "P2", "checks": "cross-project comparison stays NOT_APPLICABLE", "on_fail": "UNKNOWN"},
+    {"id": "M03", "field": "verification", "maps_to": "P3", "checks": "command, runner version, recompute hash, no wall-clock timestamp injected", "on_fail": "UNKNOWN"},
+    {"id": "M04", "field": "testset.judgeable_rate", "maps_to": "P4", "checks": "at or above min_judgeable_rate, non-placeholder reference outputs, repeated replay recorded", "on_fail": "UNKNOWN"},
+    {"id": "M05", "field": "testset.self_declared_only", "maps_to": "P5", "checks": "must be false; an author-independent probe is required", "on_fail": "VETOED"},
+    {"id": "M06", "field": "effort", "maps_to": "P6", "checks": "measured or explicitly disclosed as a blank; never imputed", "on_fail": "UNKNOWN"},
+    {"id": "M07", "field": "losses", "maps_to": "P7", "checks": "losses listed when a human review was conducted", "on_fail": "UNKNOWN"},
+    {"id": "M08", "field": "disclosures", "maps_to": "P8", "checks": "every blank named; skipped cases stay in the denominator; negative control recorded", "on_fail": "UNKNOWN"},
+    {"id": "M09", "field": "no_grade", "maps_to": "P9", "checks": "no grade, no rank, noise band declared", "on_fail": "VETOED"}
+  ],
+  "project_types": {
+    "executable": "Has an observable input/output contract. Needs a frozen goal-derived test set, an author-independent probe and a recomputable report.",
+    "content": "No input/output contract. Needs a goal-derived structure gate (counts, terminology, idempotence, link reachability), not a scored test set.",
+    "snapshot": "Exploratory or one-off asset. Only the public-repository hygiene gates apply; the measurement blank is declared as NOT_EVALUATED."
+  },
+  "negative_results": [
+    "Never copy the MCP 18-case fixed suite into another repository as its release test set.",
+    "Never add new weights to a single-number score; the problem is the single-number form.",
+    "Never impute a neutral value for a missing measurement.",
+    "Never treat a liveness-only security case as evidence of safety.",
+    "Never rescaled runs with different denominators.",
+    "Never run unconstrained probes on production systems without a side-effect sandbox.",
+    "Never treat marketing claims as hard contracts without a claim-source anchor.",
+    "Never use a synthetic demo as a measurement."
+  ]
+}

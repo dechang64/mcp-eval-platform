@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Per-project release check manifest",
+  "description": "One file per repository. The global principles live in principles.json; this file carries only this project's own goal and its goal-derived test set.",
+  "type": "object",
+  "required": ["project_id", "project_type", "goal_anchor", "testset", "layers", "verification", "disclosures"],
+  "additionalProperties": true,
+  "properties": {
+    "project_id": {"type": "string", "minLength": 1},
+    "project_type": {"type": "string", "enum": ["executable", "content", "snapshot"]},
+    "goal_anchor": {
+      "type": "object",
+      "required": ["goal_statement", "source", "source_sha256", "frozen_on"],
+      "properties": {
+        "goal_statement": {"type": "string", "minLength": 8},
+        "source": {"type": "string", "minLength": 1},
+        "source_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "frozen_on": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"}
+      }
+    },
+    "testset": {
+      "type": "object",
+      "required": ["path", "sha256", "generated_from_goal", "derivation_trace", "n_items", "item_classes", "risks", "judgeable_rate", "reference_outputs", "coverage_source", "holdout", "seed", "cross_project_shared", "self_declared_only", "author_independent_probe"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "generated_from_goal": {"type": "boolean"},
+        "derivation_trace": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "n_items": {"type": "integer", "minimum": 1},
+        "item_classes": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "risks": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "judgeable_rate": {"type": "number", "minimum": 0, "maximum": 1},
+        "reference_outputs": {"type": "string", "enum": ["STRICT", "PARTIAL", "WEAK", "NONE"]},
+        "coverage_source": {"type": "string", "enum": ["goal_anchor", "common_baseline", "unspecified"]},
+        "holdout": {
+          "type": "object",
+          "required": ["count", "excluded_from_scoring"],
+          "properties": {
+            "count": {"type": "integer", "minimum": 1},
+            "excluded_from_scoring": {"type": "boolean"}
+          }
+        },
+        "seed": {"type": "integer"},
+        "cross_project_shared": {"type": "boolean"},
+        "self_declared_only": {"type": "boolean"},
+        "author_independent_probe": {"type": "boolean"},
+        "common_baseline": {
+          "type": ["object", "null"],
+          "properties": {
+            "used": {"type": "boolean"},
+            "same_goal_family": {"type": "boolean"},
+            "purpose": {"type": "string"}
+          }
+        }
+      }
+    },
+    "layers": {
+      "type": "object",
+      "required": ["reported_separately", "combined_score", "names"],
+      "properties": {
+        "reported_separately": {"type": "boolean"},
+        "combined_score": {"type": ["number", "null"]},
+        "names": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+      }
+    },
+    "verification": {
+      "type": "object",
+      "required": ["command", "runner_version", "recompute_hash", "injects_wall_clock", "repeats", "negative_control"],
+      "properties": {
+        "command": {"type": "string", "minLength": 1},
+        "runner_version": {"type": "string", "minLength": 1},
+        "recompute_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "injects_wall_clock": {"type": "boolean"},
+        "repeats": {"type": "integer", "minimum": 0},
+        "negative_control": {
+          "type": "object",
+          "required": ["present", "rejected_by_gate"],
+          "properties": {
+            "present": {"type": "boolean"},
+            "rejected_by_gate": {"type": "boolean"}
+          }
+        }
+      }
+    },
+    "effort": {
+      "type": ["object", "null"],
+      "properties": {
+        "measured": {"type": "boolean"},
+        "p95_ms": {"type": ["number", "null"]},
+        "tool_calls": {"type": ["integer", "null"]},
+        "tokens": {"type": ["integer", "null"]}
+      }
+    },
+    "human_review": {
+      "type": ["object", "null"],
+      "properties": {
+        "conducted": {"type": "boolean"},
+        "wins": {"type": "integer"},
+        "ties": {"type": "integer"},
+        "losses": {"type": "integer"},
+        "loss_notes": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "disclosures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "reason"],
+        "properties": {
+          "name": {"type": "string"},
+          "reason": {"type": "string"}
+        }
+      }
+    },
+    "comparability": {
+      "type": ["object", "null"],
+      "properties": {
+        "scope": {"type": "string", "enum": ["same_goal_family_batch", "NOT_APPLICABLE"]},
+        "seed": {"type": "integer"},
+        "runner_version": {"type": "string"}
+      }
+    }
+  }
+}

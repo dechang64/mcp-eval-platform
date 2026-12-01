@@ -81,6 +81,9 @@ Official entry points: https://www.iso.org/standard/84127.html , https://www.iso
 - **Qualification gate** (`tools/qualify.py`): a CLI-only, measurement-first
   sieve that turns blind MCP selection into a reproducible veto list — no
   grade, no rank, no recommendation, 0 model calls and no new Streamlit page
+- **Release gate** (`tools/release_gate_check.py`): shared measurement
+  grammar, but a goal-derived test set per project — audits whether each
+  test set came from its own goal, never compares questions across projects
 
 > **Version-table note.** `core/mcp_client.py` ships `KNOWN_PROTOCOL_VERSIONS` with five implementation entries: `2024-11-05`, `2025-03-26`, `2025-06-18`, `2025-11-25`, `2026-07-28`. The ISA104 Lecture 10 five-revision **teaching** timeline lists `2024-11-05 -> 2025-03-26 -> 2025-06-18 -> 2025-08-26 -> 2026-07-28`. The fourth entry differs between the code and the slide; both are implementation / teaching data, not a standard, and should be checked against the [official MCP changelog](https://modelcontextprotocol.io/specification/2026-07-28/changelog) before reuse. There is no `2026-03-26` release.
 
@@ -216,6 +219,41 @@ still require a human decision.
 > `scoring.py` and does not rescale old runs. Also: the generator has no
 > side-effect sandbox yet, so unconstrained probes must not be run against
 > production servers.
+
+## Release gate — shared principles, per-project test sets
+
+**Measurement principles are global. Test sets are not.** Each repository
+generates its own test set from its own goal:
+
+```
+TestSet_i = f(Goal_i, DeclaredContract_i, Version_i)
+```
+
+`release_gate/principles.json` is the one global file (P1–P9, decision
+vocabulary, evidence classes, fail-closed blanks, noise band, report
+protocol). Each repository ships a `RELEASE_CHECK.json` with its own goal
+anchor, goal-derived test set hash, verification command and disclosed
+blanks. There is **no shared question bank** and no check that one project's
+questions resemble another's. The 18-case `fixed_suite` is a comparison
+protocol for one batch of same-family MCP candidates; it is never a project's
+release test set.
+
+```bash
+python tools/release_gate_check.py --demo          # three worked examples
+python tools/release_gate_check.py --check RELEASE_CHECK.json --fail-on-veto
+python tools/verify_release_gate.py                 # green regression + probes
+```
+
+Thirteen meta-gate checks (four goal-derivation + nine principle) audit
+whether the test set was derived from the goal and is reproducible: vetoes for
+a missing goal anchor, a copied template, a shared question bank, a
+copy-pasted hash or a self-declared-only set; `UNKNOWN` for low judgeability,
+missing holdout, hidden losses or an injected clock. Decisions reuse the
+qualification vocabulary so the measurement grammar stays identical;
+`NOT_EVALUATED` is added for snapshot projects that openly declare their
+measurement blank instead of inventing questions. No grade, no rank, no
+cross-project comparison, 0 model calls. Full design and recorded negative
+results: [`docs/Release_Gate.md`](docs/Release_Gate.md).
 
 ## Hosted demo (Streamlit Cloud)
 

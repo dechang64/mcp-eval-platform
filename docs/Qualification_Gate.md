@@ -121,6 +121,31 @@ They are listed so nobody reintroduces them into selection.
 
 ## 5. Boundaries
 
+### 5.0 Scope boundary — the common baseline is not a release test set
+
+The 18-case `fixed_suite` exists for **one** situation: a batch of candidates
+that all belong to the same contract family (every candidate is an MCP server)
+and are being compared side by side. It is a *comparison protocol*, not a
+project test set. It must not be copied into another repository as that
+repository's release test set, and it must not be used to judge projects with
+different goals.
+
+P2 ("one strictly identical evaluation setting") means **control variables are
+fixed inside one comparison batch**: one seed, one suite hash, one runner
+version, one denominator. It does not mean all projects take the same exam.
+Across projects, `check_comparability()` cannot be satisfied at all — the
+correct outcome is `NOT_COMPARABLE`, not a shared question bank.
+
+For a release gate, every project's test set is a function of its own goal:
+
+    TestSet_i = f(Goal_i, DeclaredContract_i, Version_i)
+
+What is global is the measurement grammar: P1–P9, the decision vocabulary,
+evidence classes, fail-closed blanks and the report protocol. The gate audits
+whether a test set was derived from its goal and is reproducible; it never
+checks whether questions resemble those of another project. See
+`docs/Release_Gate.md`.
+
 - **Schema is not semantics.** Two servers both exposing `search_docs` may
   search entirely different corpora. Semantic fit stays a human decision.
 - **A qualified server is not a qualified composition.** Tool-name

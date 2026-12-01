@@ -1,0 +1,51 @@
+{
+  "project_id": "example-fl-prototype",
+  "project_type": "executable",
+  "goal_anchor": {
+    "goal_statement": "Reported gains must beat random and mode baselines, and every number must be bit-identical under fixed-seed deterministic replay.",
+    "source": "docs/reproducibility-contract.md",
+    "source_sha256": "7273d62da6ff058bab8520d0d3da35dac58c0a31f470b40aa5e9058dc2346ad1",
+    "frozen_on": "2026-11-08"
+  },
+  "testset": {
+    "path": "release_gate/examples/replay_gate.json",
+    "sha256": "63f27f43b700c7d0cd946b372cc8c8dd545d7cb554eacea4c879cb69df54b282",
+    "generated_from_goal": true,
+    "derivation_trace": [
+      "goal_anchor.goal_statement 'random and mode baselines' -> baseline comparison items before any gain claim",
+      "goal_anchor.goal_statement 'every number' -> one assertion per reported metric",
+      "goal_anchor.goal_statement 'bit-identical under fixed-seed replay' -> exact replay hash items"
+    ],
+    "n_items": 18,
+    "item_classes": ["baseline", "metric", "replay", "regression"],
+    "risks": ["baseline_missing", "nondeterminism", "metric_drift", "seed_mismatch"],
+    "judgeable_rate": 1.0,
+    "reference_outputs": "STRICT",
+    "coverage_source": "goal_anchor",
+    "holdout": {"count": 1, "excluded_from_scoring": true},
+    "seed": 20261108,
+    "cross_project_shared": false,
+    "self_declared_only": false,
+    "author_independent_probe": true,
+    "common_baseline": {"used": false, "same_goal_family": false, "purpose": "baselines here are statistical controls inside this project's own goal, not a shared question bank"}
+  },
+  "layers": {
+    "reported_separately": true,
+    "combined_score": null,
+    "names": ["baseline", "metric", "replay"]
+  },
+  "verification": {
+    "command": "python tools/release_gate_check.py --check release_gate/examples/fl_prototype.json",
+    "runner_version": "replay-gate-1.0",
+    "recompute_hash": "63f27f43b700c7d0cd946b372cc8c8dd545d7cb554eacea4c879cb69df54b282",
+    "injects_wall_clock": false,
+    "repeats": 3,
+    "negative_control": {"present": true, "rejected_by_gate": true}
+  },
+  "effort": {"measured": true, "p95_ms": 4100, "tool_calls": 2, "tokens": 0},
+  "human_review": null,
+  "disclosures": [
+    {"name": "human review", "reason": "no pairwise review conducted for this research prototype"}
+  ],
+  "comparability": null
+}

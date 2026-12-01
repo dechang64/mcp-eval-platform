@@ -1,0 +1,53 @@
+{
+  "project_id": "example-courseware",
+  "project_type": "content",
+  "goal_anchor": {
+    "goal_statement": "A teaching pack must preserve chapter structure, table and figure counts, terminology and byte-identical rebuilds.",
+    "source": "docs/content-spec.md",
+    "source_sha256": "7399f2309a5c1e7e0980ad9d51110cdc65d52a8db408487f349bc0b6906fbf55",
+    "frozen_on": "2026-11-16"
+  },
+  "testset": {
+    "path": "release_gate/examples/structure_gate.json",
+    "sha256": "50182edd8bd6098ccc35751ff65748d46bb35fb2253fd8d82d05d37d2cf35b35",
+    "generated_from_goal": true,
+    "derivation_trace": [
+      "goal_anchor.goal_statement 'chapter structure' -> one item per declared chapter",
+      "goal_anchor.goal_statement 'table and figure counts' -> count assertions with fixed thresholds",
+      "goal_anchor.goal_statement 'terminology' -> glossary and CJK-free term checks",
+      "goal_anchor.goal_statement 'byte-identical rebuilds' -> deterministic rebuild hash comparison"
+    ],
+    "n_items": 14,
+    "item_classes": ["structure", "count", "terminology", "idempotence"],
+    "risks": ["count_drift", "term_drift", "non_reproducible", "broken_link"],
+    "judgeable_rate": 1.0,
+    "reference_outputs": "STRICT",
+    "coverage_source": "goal_anchor",
+    "holdout": {"count": 1, "excluded_from_scoring": true},
+    "seed": 20261116,
+    "cross_project_shared": false,
+    "self_declared_only": false,
+    "author_independent_probe": true,
+    "common_baseline": {"used": false, "same_goal_family": false, "purpose": "not applicable to a content project"}
+  },
+  "layers": {
+    "reported_separately": true,
+    "combined_score": null,
+    "names": ["structure", "terminology", "idempotence"]
+  },
+  "verification": {
+    "command": "python tools/release_gate_check.py --check release_gate/examples/courseware.json",
+    "runner_version": "content-gate-1.0",
+    "recompute_hash": "50182edd8bd6098ccc35751ff65748d46bb35fb2253fd8d82d05d37d2cf35b35",
+    "injects_wall_clock": false,
+    "repeats": 3,
+    "negative_control": {"present": true, "rejected_by_gate": true}
+  },
+  "effort": null,
+  "human_review": null,
+  "disclosures": [
+    {"name": "effort", "reason": "no latency or cost axis exists for a static document"},
+    {"name": "human review", "reason": "no pairwise review conducted for this release"}
+  ],
+  "comparability": null
+}

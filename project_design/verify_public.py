@@ -60,7 +60,11 @@ def shipped_files():
     out += [ROOT / "app.py", ROOT / "modules" / "project_design_board.py",
             ROOT / "modules" / "auto_testset.py",
             ROOT / "core" / "testset_generator.py",
-            ROOT / "core" / "qualification.py"]
+            ROOT / "core" / "qualification.py",
+            ROOT / "core" / "release_gate.py",
+            ROOT / "release_gate" / "principles.json",
+            ROOT / "release_gate" / "RELEASE_CHECK.schema.json"]
+    out += sorted((ROOT / "release_gate" / "examples").glob("*.json"))
     out += sorted((ROOT / "tools").glob("*.py"))
     return out
 
@@ -119,6 +123,34 @@ def main():
            "qualification CLI, self-check, requirement example and docs ship")
     except Exception as exc:
         ok(False, f"qualification gate import failed: {type(exc).__name__}: {exc}")
+
+    try:
+        import core.release_gate as rg
+        principles = rg.load_principles()
+        rep = rg.evaluate_many(rg.load_examples())
+        ok(principles["testset_law"] ==
+           "TestSet_i = f(Goal_i, DeclaredContract_i, Version_i)" and
+           principles["no_cross_project_common_suite"] is True,
+           "release gate declares per-project derivation and rejects a common bank")
+        ok(rep["cross_project_comparison"] == "NOT_APPLICABLE" and
+           rep["question_similarity_checked"] is False,
+           "release gate performs no cross-project comparison")
+        ok(rep["no_grade"] is True and rep["no_rank"] is True and
+           rep["model_calls"] == 0 and rep["network_requests"] == 0 and
+           rep["database_writes"] == 0,
+           "release gate is offline and emits no grade or rank")
+        ok(len(rep["projects"]) == 3 and
+           all(a["n_pass"] == a["n_checks"] == 13 for a in rep["projects"]),
+           "all three goal-derived examples pass 13 meta checks")
+        ok((ROOT / "tools" / "release_gate_check.py").exists() and
+           (ROOT / "tools" / "verify_release_gate.py").exists() and
+           (ROOT / "docs" / "Release_Gate.md").exists(),
+           "release gate CLI, self-check and docs ship")
+        qg = text(ROOT / "docs" / "Qualification_Gate.md")
+        ok("Scope boundary" in qg and "not a release test set" in qg,
+           "qualification docs bound the common baseline to same-family batches")
+    except Exception as exc:
+        ok(False, f"release gate import failed: {type(exc).__name__}: {exc}")
 
     app_src = text(ROOT / "app.py")
     ok("🎯 Project Design Board" in app_src and

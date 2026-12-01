@@ -1,0 +1,401 @@
+{
+  "aggregate": {
+    "NO_VETO_FOUND_PROVISIONAL": 3
+  },
+  "cross_project_comparison": "NOT_APPLICABLE",
+  "database_writes": 0,
+  "decision_vocabulary": [
+    "VETOED",
+    "NO_VETO_FOUND",
+    "NO_VETO_FOUND_PROVISIONAL",
+    "UNKNOWN",
+    "NOT_EVALUATED",
+    "NOT_COMPARABLE"
+  ],
+  "for_real_release_decision": false,
+  "generator_version": "1.0.0",
+  "mode": "GOAL_DERIVED_RELEASE_GATE_V1",
+  "model_calls": 0,
+  "network_requests": 0,
+  "no_cross_project_common_suite": true,
+  "no_grade": true,
+  "no_rank": true,
+  "principles_sha256": "c8ee0966213c14f77108edd0d9af781268477bfc296c910701666c02cbb22edb",
+  "principles_version": "1.0.0",
+  "projects": [
+    {
+      "checks": [
+        {
+          "detail": "goal anchor fields: statement / source / sha256 / frozen date",
+          "evidence_class": "STRICT",
+          "id": "G01",
+          "ok": true,
+          "on_fail": "VETOED",
+          "status": "PASS"
+        },
+        {
+          "detail": "generated_from_goal=true; 4/4 trace lines cite goal text; coverage_source=goal_anchor",
+          "evidence_class": "STRICT",
+          "id": "G02",
+          "ok": true,
+          "on_fail": "VETOED",
+          "status": "PASS"
+        },
+        {
+          "detail": "cross_project_shared=False; common_baseline.used=False",
+          "evidence_class": "STRICT",
+          "id": "G03",
+          "ok": true,
+          "on_fail": "VETOED",
+          "status": "PASS"
+        },
+        {
+          "detail": "testset hash == recompute hash, both 64-hex, and distinct from goal hash",
+          "evidence_class": "STRICT",
+          "id": "G04",
+          "ok": true,
+          "on_fail": "VETOED",
+          "status": "PASS"
+        },
+        {
+          "detail": "P1 layers reported separately; no combined score",
+          "evidence_class": "STRICT",
+          "id": "M01",
+          "ok": true,
+          "on_fail": "UNKNOWN",
+          "status": "PASS"
+        },
+        {
+          "detail": "P2 comparability scope=NOT_APPLICABLE (cross-project stays NOT_APPLICABLE)",
+          "evidence_class": "STRICT",
+          "id": "M02",
+          "ok": true,
+          "on_fail": "UNKNOWN",
+          "status": "PASS"
+        },
+        {
+          "detail": "P3 protocol: command / runner version / no injected clock",
+          "evidence_class": "STRICT",
+          "id": "M03",
+          "ok": true,
+          "on_fail": "UNKNOWN",
+          "status": "PASS"
+        },
+        {
+          "detail": "P4 judgeable_rate=1.0, refs=STRICT, repeats=3, holdout=1",
+          "evidence_class": "STRICT",
+          "id": "M04",
+          "ok": true,
+          "on_fail": "UNKNOWN",
+          "status": "PASS"
+        },
+        {
+          "detail": "P5 self_declared_only=False; author_independent_probe=True",
+          "evidence_class": "STRICT",
+          "id": "M05",
+          "ok": true,
+          "on_fail": "VETOED",
+          "status": "PASS"
+        },
+        {
+          "detail": "P6 effort measured or disclosed as a blank (never imputed)",
+          "evidence_class": "STRICT",
+          "id": "M06",
+          "ok": true,
+          "on_fail": "UNKNOWN",
+          "status": "PASS"
+        },
+        {
+          "detail": "P7 human-review losses explicitly listed or blank disclosed",
+          "evidence_class": "STRICT",
+          "id": "M07",
+          "ok": true,
+          "on_fail": "UNKNOWN",
+          "status": "PASS"
+        },
+        {
+          "detail": "P8 disclosures well formed; negative control present and rejected",
+          "evidence_class": "STRICT",
+          "id": "M08",
+          "ok": true,
+          "on_fail": "UNKNOWN",
+          "status": "PASS"
+        },
+        {
+          "detail": "P9 no grade / no rank / noise band declared",
+          "evidence_class": "STRICT",
+          "id": "M09",
+          "ok": true,
+          "on_fail": "VETOED",
+          "status": "PASS"
+        }
+      ],
+      "comparability": "NOT_APPLICABLE",
+      "decision": "NO_VETO_FOUND_PROVISIONAL",
+      "disclosed_blanks": [
+        "effort",
+        "human review"
+      ],
+      "goal_sha256": "7399f2309a5c1e7e0980ad9d51110cdc65d52a8db408487f349bc0b6906fbf55",
+      "n_checks": 13,
+      "n_pass": 13,
+      "project_id": "example-courseware",
+      "project_type": "content",
+      "schema_problems": [],
+      "testset_law": "TestSet_i = f(Goal_i, DeclaredContract_i, Version_i)",
+      "testset_sha256": "50182edd8bd6098ccc35751ff65748d46bb35fb2253fd8d82d05d37d2cf35b35",
+      "unknowns": [],
+      "vetoes": []
+    },
+    {
+      "checks": [
+        {
+          "detail": "goal anchor fields: statement / source / sha256 / frozen date",
+          "evidence_class": "STRICT",
+          "id": "G01",
+          "ok": true,
+          "on_fail": "VETOED",
+          "status": "PASS"
+        },
+        {
+          "detail": "generated_from_goal=true; 3/3 trace lines cite goal text; coverage_source=goal_anchor",
+          "evidence_class": "STRICT",
+          "id": "G02",
+          "ok": true,
+          "on_fail": "VETOED",
+          "status": "PASS"
+        },
+        {
+          "detail": "cross_project_shared=False; common_baseline.used=False",
+          "evidence_class": "STRICT",
+          "id": "G03",
+          "ok": true,
+          "on_fail": "VETOED",
+          "status": "PASS"
+        },
+        {
+          "detail": "testset hash == recompute hash, both 64-hex, and distinct from goal hash",
+          "evidence_class": "STRICT",
+          "id": "G04",
+          "ok": true,
+          "on_fail": "VETOED",
+          "status": "PASS"
+        },
+        {
+          "detail": "P1 layers reported separately; no combined score",
+          "evidence_class": "STRICT",
+          "id": "M01",
+          "ok": true,
+          "on_fail": "UNKNOWN",
+          "status": "PASS"
+        },
+        {
+          "detail": "P2 comparability scope=NOT_APPLICABLE (cross-project stays NOT_APPLICABLE)",
+          "evidence_class": "STRICT",
+          "id": "M02",
+          "ok": true,
+          "on_fail": "UNKNOWN",
+          "status": "PASS"
+        },
+        {
+          "detail": "P3 protocol: command / runner version / no injected clock",
+          "evidence_class": "STRICT",
+          "id": "M03",
+          "ok": true,
+          "on_fail": "UNKNOWN",
+          "status": "PASS"
+        },
+        {
+          "detail": "P4 judgeable_rate=1.0, refs=STRICT, repeats=3, holdout=1",
+          "evidence_class": "STRICT",
+          "id": "M04",
+          "ok": true,
+          "on_fail": "UNKNOWN",
+          "status": "PASS"
+        },
+        {
+          "detail": "P5 self_declared_only=False; author_independent_probe=True",
+          "evidence_class": "STRICT",
+          "id": "M05",
+          "ok": true,
+          "on_fail": "VETOED",
+          "status": "PASS"
+        },
+        {
+          "detail": "P6 effort measured or disclosed as a blank (never imputed)",
+          "evidence_class": "STRICT",
+          "id": "M06",
+          "ok": true,
+          "on_fail": "UNKNOWN",
+          "status": "PASS"
+        },
+        {
+          "detail": "P7 human-review losses explicitly listed or blank disclosed",
+          "evidence_class": "STRICT",
+          "id": "M07",
+          "ok": true,
+          "on_fail": "UNKNOWN",
+          "status": "PASS"
+        },
+        {
+          "detail": "P8 disclosures well formed; negative control present and rejected",
+          "evidence_class": "STRICT",
+          "id": "M08",
+          "ok": true,
+          "on_fail": "UNKNOWN",
+          "status": "PASS"
+        },
+        {
+          "detail": "P9 no grade / no rank / noise band declared",
+          "evidence_class": "STRICT",
+          "id": "M09",
+          "ok": true,
+          "on_fail": "VETOED",
+          "status": "PASS"
+        }
+      ],
+      "comparability": "NOT_APPLICABLE",
+      "decision": "NO_VETO_FOUND_PROVISIONAL",
+      "disclosed_blanks": [
+        "human review"
+      ],
+      "goal_sha256": "7273d62da6ff058bab8520d0d3da35dac58c0a31f470b40aa5e9058dc2346ad1",
+      "n_checks": 13,
+      "n_pass": 13,
+      "project_id": "example-fl-prototype",
+      "project_type": "executable",
+      "schema_problems": [],
+      "testset_law": "TestSet_i = f(Goal_i, DeclaredContract_i, Version_i)",
+      "testset_sha256": "63f27f43b700c7d0cd946b372cc8c8dd545d7cb554eacea4c879cb69df54b282",
+      "unknowns": [],
+      "vetoes": []
+    },
+    {
+      "checks": [
+        {
+          "detail": "goal anchor fields: statement / source / sha256 / frozen date",
+          "evidence_class": "STRICT",
+          "id": "G01",
+          "ok": true,
+          "on_fail": "VETOED",
+          "status": "PASS"
+        },
+        {
+          "detail": "generated_from_goal=true; 2/3 trace lines cite goal text; coverage_source=goal_anchor",
+          "evidence_class": "STRICT",
+          "id": "G02",
+          "ok": true,
+          "on_fail": "VETOED",
+          "status": "PASS"
+        },
+        {
+          "detail": "cross_project_shared=False; common_baseline.used=False",
+          "evidence_class": "STRICT",
+          "id": "G03",
+          "ok": true,
+          "on_fail": "VETOED",
+          "status": "PASS"
+        },
+        {
+          "detail": "testset hash == recompute hash, both 64-hex, and distinct from goal hash",
+          "evidence_class": "STRICT",
+          "id": "G04",
+          "ok": true,
+          "on_fail": "VETOED",
+          "status": "PASS"
+        },
+        {
+          "detail": "P1 layers reported separately; no combined score",
+          "evidence_class": "STRICT",
+          "id": "M01",
+          "ok": true,
+          "on_fail": "UNKNOWN",
+          "status": "PASS"
+        },
+        {
+          "detail": "P2 comparability scope=NOT_APPLICABLE (cross-project stays NOT_APPLICABLE)",
+          "evidence_class": "STRICT",
+          "id": "M02",
+          "ok": true,
+          "on_fail": "UNKNOWN",
+          "status": "PASS"
+        },
+        {
+          "detail": "P3 protocol: command / runner version / no injected clock",
+          "evidence_class": "STRICT",
+          "id": "M03",
+          "ok": true,
+          "on_fail": "UNKNOWN",
+          "status": "PASS"
+        },
+        {
+          "detail": "P4 judgeable_rate=1.0, refs=STRICT, repeats=3, holdout=1",
+          "evidence_class": "STRICT",
+          "id": "M04",
+          "ok": true,
+          "on_fail": "UNKNOWN",
+          "status": "PASS"
+        },
+        {
+          "detail": "P5 self_declared_only=False; author_independent_probe=True",
+          "evidence_class": "STRICT",
+          "id": "M05",
+          "ok": true,
+          "on_fail": "VETOED",
+          "status": "PASS"
+        },
+        {
+          "detail": "P6 effort measured or disclosed as a blank (never imputed)",
+          "evidence_class": "STRICT",
+          "id": "M06",
+          "ok": true,
+          "on_fail": "UNKNOWN",
+          "status": "PASS"
+        },
+        {
+          "detail": "P7 human-review losses explicitly listed or blank disclosed",
+          "evidence_class": "STRICT",
+          "id": "M07",
+          "ok": true,
+          "on_fail": "UNKNOWN",
+          "status": "PASS"
+        },
+        {
+          "detail": "P8 disclosures well formed; negative control present and rejected",
+          "evidence_class": "STRICT",
+          "id": "M08",
+          "ok": true,
+          "on_fail": "UNKNOWN",
+          "status": "PASS"
+        },
+        {
+          "detail": "P9 no grade / no rank / noise band declared",
+          "evidence_class": "STRICT",
+          "id": "M09",
+          "ok": true,
+          "on_fail": "VETOED",
+          "status": "PASS"
+        }
+      ],
+      "comparability": "NOT_APPLICABLE",
+      "decision": "NO_VETO_FOUND_PROVISIONAL",
+      "disclosed_blanks": [
+        "workflow traces"
+      ],
+      "goal_sha256": "8f69a0d8f118e96d9d28519c7f6f984627b4d54c67e61368d501508b4c440324",
+      "n_checks": 13,
+      "n_pass": 13,
+      "project_id": "example-mcp-platform",
+      "project_type": "executable",
+      "schema_problems": [],
+      "testset_law": "TestSet_i = f(Goal_i, DeclaredContract_i, Version_i)",
+      "testset_sha256": "4c3cf4528b03af2bb4b9578ae06a609c2f5a02e9aa5a134919ad1113315ab8e1",
+      "unknowns": [],
+      "vetoes": []
+    }
+  ],
+  "question_similarity_checked": false,
+  "report_sha256": "b3938df68048839e58bf82fe49212cae920cf5745d35b51c86ce6041ce6edc31",
+  "simulated_fixture": true,
+  "testset_law": "TestSet_i = f(Goal_i, DeclaredContract_i, Version_i)"
+}

@@ -1,0 +1,57 @@
+{
+  "project_id": "example-mcp-platform",
+  "project_type": "executable",
+  "goal_anchor": {
+    "goal_statement": "Every declared tool must be reachable, and every required argument must be validated before execution.",
+    "source": "docs/design-contract.md",
+    "source_sha256": "8f69a0d8f118e96d9d28519c7f6f984627b4d54c67e61368d501508b4c440324",
+    "frozen_on": "2026-12-01"
+  },
+  "testset": {
+    "path": "test_cases/generated/example-mcp-platform.items.json",
+    "sha256": "4c3cf4528b03af2bb4b9578ae06a609c2f5a02e9aa5a134919ad1113315ab8e1",
+    "generated_from_goal": true,
+    "derivation_trace": [
+      "goal_anchor.goal_statement 'declared tool reachable' -> one happy-path item per declared tool",
+      "goal_anchor.goal_statement 'required argument validated' -> one negative item per required field",
+      "goal_anchor.source inputSchema enums -> boundary items at each enum edge"
+    ],
+    "n_items": 24,
+    "item_classes": ["happy_path", "boundary", "negative", "safety"],
+    "risks": ["missing_required", "type_error", "enum_edge", "oversize_input", "injection"],
+    "judgeable_rate": 1.0,
+    "reference_outputs": "STRICT",
+    "coverage_source": "goal_anchor",
+    "holdout": {"count": 1, "excluded_from_scoring": true},
+    "seed": 20261201,
+    "cross_project_shared": false,
+    "self_declared_only": false,
+    "author_independent_probe": true,
+    "common_baseline": {"used": false, "same_goal_family": false, "purpose": "not needed for a single-project release check"}
+  },
+  "layers": {
+    "reported_separately": true,
+    "combined_score": null,
+    "names": ["goal_derived", "author_independent", "workflow"]
+  },
+  "verification": {
+    "command": "python tools/release_gate_check.py --check release_gate/examples/mcp_platform.json",
+    "runner_version": "example-runner-1.0",
+    "recompute_hash": "4c3cf4528b03af2bb4b9578ae06a609c2f5a02e9aa5a134919ad1113315ab8e1",
+    "injects_wall_clock": false,
+    "repeats": 3,
+    "negative_control": {"present": true, "rejected_by_gate": true}
+  },
+  "effort": {"measured": true, "p95_ms": 220, "tool_calls": 7, "tokens": 1500},
+  "human_review": {
+    "conducted": true,
+    "wins": 4,
+    "ties": 2,
+    "losses": 1,
+    "loss_notes": ["Semantic fit for one tool was judged worse than the incumbent."]
+  },
+  "disclosures": [
+    {"name": "workflow traces", "reason": "not collected in this synthetic example"}
+  ],
+  "comparability": null
+}
