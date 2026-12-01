@@ -78,6 +78,9 @@ Official entry points: https://www.iso.org/standard/84127.html , https://www.iso
 - **Server-aware test-set generation** (`🧪 Auto TestSet`): a `tools/list`
   snapshot becomes a distributed, judgeable test set with nine coverage gates,
   a fixed-seed holdout and HiAgent-importable CSV — offline, 0 model calls
+- **Qualification gate** (`tools/qualify.py`): a CLI-only, measurement-first
+  sieve that turns blind MCP selection into a reproducible veto list — no
+  grade, no rank, no recommendation, 0 model calls and no new Streamlit page
 
 > **Version-table note.** `core/mcp_client.py` ships `KNOWN_PROTOCOL_VERSIONS` with five implementation entries: `2024-11-05`, `2025-03-26`, `2025-06-18`, `2025-11-25`, `2026-07-28`. The ISA104 Lecture 10 five-revision **teaching** timeline lists `2024-11-05 -> 2025-03-26 -> 2025-06-18 -> 2025-08-26 -> 2026-07-28`. The fourth entry differs between the code and the slide; both are implementation / teaching data, not a standard, and should be checked against the [official MCP changelog](https://modelcontextprotocol.io/specification/2026-07-28/changelog) before reuse. There is no `2026-03-26` release.
 
@@ -176,6 +179,43 @@ pasted/uploaded snapshot; no server connection, no model call, no writes), so
 it stays available on the hosted demo. To actually execute the generated
 cases, run the platform locally — a cloud instance cannot reach your
 `localhost` MCP servers.
+
+## Qualification gate — measurement-first selection
+
+Can the platform automatically pick a good MCP server for an agent? It can
+**automatically reject disqualifying candidates**. It cannot automatically
+select a winner, and it deliberately does not try. See
+[`docs/Qualification_Gate.md`](docs/Qualification_Gate.md).
+
+```bash
+python tools/qualify.py --demo                         # synthetic fixture
+python tools/qualify.py --batch my_batch.json --fail-on-veto
+python tools/verify_qualification.py                    # 116 checks + 28 probes
+```
+
+Nine measurement rules (P1–P9) are applied as a pure, offline rule layer:
+
+| | |
+|---|---|
+| Three layers side by side | `contract` (self-declared) / `fixed_suite` (author-independent 18 cases) / `workflow` (real traces), plus effort, blind review and side effects as cross-cutting axes |
+| One frozen setting | Every candidate in a batch shares one seed, suite hash, runner version and generator version; a mismatch makes the whole batch `NOT_COMPARABLE` |
+| Fail-closed evidence | `skipped` stays in the denominator as `UNKNOWN`; missing effort data is `UNKNOWN`, never a neutral 50; an invalid measuring instrument is not relabelled as a bad server |
+| Safety honesty | All seven shipped security cases assert only `no_crash`, so the gate reports `security_verdict: NOT_ASSESSED` instead of accepting `sec_pct = 100` |
+| Noise, not ranking | Differences inside ±0.3 pp are declared equivalent; `no_grade = true`, `no_rank = true` |
+
+Decisions are `VETOED` / `NO_VETO_FOUND` / `NO_VETO_FOUND_PROVISIONAL` /
+`UNKNOWN` / `NOT_COMPARABLE`. **`NO_VETO_FOUND` is not a recommendation:**
+semantic fit, licensing, data compliance and composition-level integration
+still require a human decision.
+
+> **Do not use the A+–D grade for selection.** The `core/scoring.py` 40/30/30
+> weights are engineering heuristics, not an agent's requirement function;
+> `_perf_score()` returns 50 for missing data; and `modules/compare.py` reads
+> each server's latest run, which mixes suites, denominators and versions.
+> These are recorded negative results — the qualification gate does not modify
+> `scoring.py` and does not rescale old runs. Also: the generator has no
+> side-effect sandbox yet, so unconstrained probes must not be run against
+> production servers.
 
 ## Hosted demo (Streamlit Cloud)
 

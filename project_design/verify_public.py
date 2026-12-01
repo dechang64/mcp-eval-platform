@@ -59,7 +59,8 @@ def shipped_files():
         out.append(p)
     out += [ROOT / "app.py", ROOT / "modules" / "project_design_board.py",
             ROOT / "modules" / "auto_testset.py",
-            ROOT / "core" / "testset_generator.py"]
+            ROOT / "core" / "testset_generator.py",
+            ROOT / "core" / "qualification.py"]
     out += sorted((ROOT / "tools").glob("*.py"))
     return out
 
@@ -98,6 +99,26 @@ def main():
            "auto test-set page imports and resolves its example snapshot")
     except Exception as exc:
         ok(False, f"auto test-set page import failed: {type(exc).__name__}: {exc}")
+
+    try:
+        import core.qualification as qual
+        suite = qual.load_suite()
+        report = qual.evaluate_batch(qual.build_demo_batch(suite), suite)
+        ok(report["no_grade"] is True and report["no_rank"] is True,
+           "qualification gate emits neither a grade nor a ranking")
+        ok(report["model_calls"] == 0 and report["network_requests"] == 0
+           and report["database_writes"] == 0,
+           "qualification gate is offline (no model / network / db)")
+        ok(report["comparability"]["status"] == "OK" and
+           len(report["candidates"]) == 4,
+           "qualification demo batch is comparable and complete")
+        ok((ROOT / "tools" / "qualify.py").exists() and
+           (ROOT / "tools" / "verify_qualification.py").exists() and
+           (ROOT / "qualification" / "example_requirement.json").exists() and
+           (ROOT / "docs" / "Qualification_Gate.md").exists(),
+           "qualification CLI, self-check, requirement example and docs ship")
+    except Exception as exc:
+        ok(False, f"qualification gate import failed: {type(exc).__name__}: {exc}")
 
     app_src = text(ROOT / "app.py")
     ok("🎯 Project Design Board" in app_src and

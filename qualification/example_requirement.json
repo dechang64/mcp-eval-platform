@@ -1,0 +1,16 @@
+{
+  "spec_id": "AGENT-SPEC-EXAMPLE",
+  "spec_version": "0.1",
+  "required_capabilities": ["search_docs"],
+  "latency_p95_ms_max": 800,
+  "max_tool_calls": 20,
+  "side_effect_allowlist": [],
+  "notes": "Read-only retrieval agent; no write operations allowed. Replace this file with the real requirement before running a batch. A requirement is a set of gates, not a set of ranking weights.",
+  "_field_notes": {
+    "required_capabilities": "Substring matched against tool names and descriptions in tools/list. A missing capability is a hard veto (coverage diff).",
+    "latency_p95_ms_max": "Effort gate. Missing measurement is UNKNOWN, never a neutral score.",
+    "max_tool_calls": "Effort gate. Exceeding it is a hard veto.",
+    "side_effect_allowlist": "Empty means no writes/sends/charges are permitted. Unobserved side effects are UNKNOWN, not PASS.",
+    "weights": "Intentionally absent. The gate does not combine layers into one grade."
+  }
+}

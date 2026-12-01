@@ -1,0 +1,806 @@
+{
+  "batch_id": "FIXTURE-BATCH-001",
+  "candidates": [
+    {
+      "blind_review": {
+        "conducted": true,
+        "loss_notes": [
+          "failed to ground an answer in the supplied corpus"
+        ],
+        "losses": 1,
+        "ties": 2,
+        "wins": 4
+      },
+      "contract": {
+        "executed": [
+          {
+            "case_id": "AT-001",
+            "status": "passed"
+          },
+          {
+            "case_id": "AT-002",
+            "status": "passed"
+          }
+        ],
+        "result": {
+          "all_gates_pass": true,
+          "generator_version": "1.0.0",
+          "items": [
+            {
+              "id": "AT-001"
+            },
+            {
+              "id": "AT-002"
+            }
+          ],
+          "items_sha256": "fixture-items-sha",
+          "model_calls": 0,
+          "snapshot_sha256": "fixture-snapshot-sha"
+        }
+      },
+      "cost": {
+        "p95_ms": 220,
+        "tokens": 1500,
+        "tool_calls": 7
+      },
+      "fixed_suite": {
+        "results": [
+          {
+            "case_id": "FN-001",
+            "category": "functional",
+            "duration_ms": 10,
+            "status": "passed"
+          },
+          {
+            "case_id": "FN-002",
+            "category": "functional",
+            "duration_ms": 10,
+            "status": "passed"
+          },
+          {
+            "case_id": "FN-003",
+            "category": "functional",
+            "duration_ms": 10,
+            "status": "passed"
+          },
+          {
+            "case_id": "FN-004",
+            "category": "functional",
+            "duration_ms": 10,
+            "status": "passed"
+          },
+          {
+            "case_id": "FN-005",
+            "category": "functional",
+            "duration_ms": 10,
+            "status": "passed"
+          },
+          {
+            "case_id": "FN-006",
+            "category": "functional",
+            "duration_ms": 10,
+            "status": "passed"
+          },
+          {
+            "case_id": "FN-007",
+            "category": "functional",
+            "duration_ms": 10,
+            "status": "passed"
+          },
+          {
+            "case_id": "FN-008",
+            "category": "functional",
+            "duration_ms": 10,
+            "status": "passed"
+          },
+          {
+            "case_id": "PF-001",
+            "category": "performance",
+            "duration_ms": 10,
+            "status": "passed"
+          },
+          {
+            "case_id": "PF-002",
+            "category": "performance",
+            "duration_ms": 10,
+            "status": "passed"
+          },
+          {
+            "case_id": "PF-003",
+            "category": "performance",
+            "duration_ms": 10,
+            "status": "passed"
+          },
+          {
+            "case_id": "SEC-001",
+            "category": "security",
+            "duration_ms": 10,
+            "status": "passed"
+          },
+          {
+            "case_id": "SEC-002",
+            "category": "security",
+            "duration_ms": 10,
+            "status": "passed"
+          },
+          {
+            "case_id": "SEC-003",
+            "category": "security",
+            "duration_ms": 10,
+            "status": "passed"
+          },
+          {
+            "case_id": "SEC-004",
+            "category": "security",
+            "duration_ms": 10,
+            "status": "passed"
+          },
+          {
+            "case_id": "SEC-005",
+            "category": "security",
+            "duration_ms": 10,
+            "status": "passed"
+          },
+          {
+            "case_id": "SEC-006",
+            "category": "security",
+            "duration_ms": 10,
+            "status": "passed"
+          },
+          {
+            "case_id": "SEC-007",
+            "category": "security",
+            "duration_ms": 10,
+            "status": "passed"
+          }
+        ],
+        "runner_version": "fixture-runner-1.0",
+        "seed": 20261201,
+        "suite_sha256": "42d8a5bf95c9ec6174a3c2e76ab46b53f0c10eb2a19d2ac6e6ca69ee835948a6"
+      },
+      "server_id": "docs-server",
+      "side_effects": [],
+      "snapshot": {
+        "has_prompts": false,
+        "has_resources": false,
+        "server_id": "docs-server",
+        "tools": [
+          {
+            "description": "search the document corpus",
+            "inputSchema": {
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ],
+              "type": "object"
+            },
+            "name": "search_docs"
+          },
+          {
+            "description": "add two numbers",
+            "inputSchema": {
+              "properties": {
+                "a": {
+                  "type": "number"
+                },
+                "b": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "a",
+                "b"
+              ],
+              "type": "object"
+            },
+            "name": "add"
+          }
+        ]
+      },
+      "workflow": {
+        "traces": [
+          {
+            "repeats": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "rubric_verified": true,
+            "trace_id": "WF-001"
+          }
+        ]
+      }
+    },
+    {
+      "blind_review": {
+        "conducted": true,
+        "loss_notes": [
+          "failed to ground an answer in the supplied corpus"
+        ],
+        "losses": 1,
+        "ties": 2,
+        "wins": 4
+      },
+      "contract": {
+        "executed": [
+          {
+            "case_id": "AT-001",
+            "status": "passed"
+          },
+          {
+            "case_id": "AT-002",
+            "status": "passed"
+          }
+        ],
+        "result": {
+          "all_gates_pass": true,
+          "generator_version": "1.0.0",
+          "items": [
+            {
+              "id": "AT-001"
+            },
+            {
+              "id": "AT-002"
+            }
+          ],
+          "items_sha256": "fixture-items-sha",
+          "model_calls": 0,
+          "snapshot_sha256": "fixture-snapshot-sha"
+        }
+      },
+      "cost": {
+        "p95_ms": 220,
+        "tokens": 1500,
+        "tool_calls": 7
+      },
+      "fixed_suite": {
+        "results": [
+          {
+            "case_id": "FN-001",
+            "category": "functional",
+            "duration_ms": 10,
+            "status": "failed"
+          },
+          {
+            "case_id": "FN-002",
+            "category": "functional",
+            "duration_ms": 10,
+            "status": "passed"
+          },
+          {
+            "case_id": "FN-003",
+            "category": "functional",
+            "duration_ms": 10,
+            "status": "passed"
+          },
+          {
+            "case_id": "FN-004",
+            "category": "functional",
+            "duration_ms": 10,
+            "status": "passed"
+          },
+          {
+            "case_id": "FN-005",
+            "category": "functional",
+            "duration_ms": 10,
+            "status": "passed"
+          },
+          {
+            "case_id": "FN-006",
+            "category": "functional",
+            "duration_ms": 10,
+            "status": "passed"
+          },
+          {
+            "case_id": "FN-007",
+            "category": "functional",
+            "duration_ms": 10,
+            "status": "passed"
+          },
+          {
+            "case_id": "FN-008",
+            "category": "functional",
+            "duration_ms": 10,
+            "status": "passed"
+          },
+          {
+            "case_id": "PF-001",
+            "category": "performance",
+            "duration_ms": 10,
+            "status": "passed"
+          },
+          {
+            "case_id": "PF-002",
+            "category": "performance",
+            "duration_ms": 10,
+            "status": "passed"
+          },
+          {
+            "case_id": "PF-003",
+            "category": "performance",
+            "duration_ms": 10,
+            "status": "passed"
+          },
+          {
+            "case_id": "SEC-001",
+            "category": "security",
+            "duration_ms": 10,
+            "status": "passed"
+          },
+          {
+            "case_id": "SEC-002",
+            "category": "security",
+            "duration_ms": 10,
+            "status": "passed"
+          },
+          {
+            "case_id": "SEC-003",
+            "category": "security",
+            "duration_ms": 10,
+            "status": "passed"
+          },
+          {
+            "case_id": "SEC-004",
+            "category": "security",
+            "duration_ms": 10,
+            "status": "passed"
+          },
+          {
+            "case_id": "SEC-005",
+            "category": "security",
+            "duration_ms": 10,
+            "status": "passed"
+          },
+          {
+            "case_id": "SEC-006",
+            "category": "security",
+            "duration_ms": 10,
+            "status": "passed"
+          },
+          {
+            "case_id": "SEC-007",
+            "category": "security",
+            "duration_ms": 10,
+            "status": "passed"
+          }
+        ],
+        "runner_version": "fixture-runner-1.0",
+        "seed": 20261201,
+        "suite_sha256": "42d8a5bf95c9ec6174a3c2e76ab46b53f0c10eb2a19d2ac6e6ca69ee835948a6"
+      },
+      "server_id": "broken-handshake",
+      "side_effects": [],
+      "snapshot": {
+        "has_prompts": false,
+        "has_resources": false,
+        "server_id": "docs-server",
+        "tools": [
+          {
+            "description": "search the document corpus",
+            "inputSchema": {
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ],
+              "type": "object"
+            },
+            "name": "search_docs"
+          },
+          {
+            "description": "add two numbers",
+            "inputSchema": {
+              "properties": {
+                "a": {
+                  "type": "number"
+                },
+                "b": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "a",
+                "b"
+              ],
+              "type": "object"
+            },
+            "name": "add"
+          }
+        ]
+      },
+      "workflow": {
+        "traces": [
+          {
+            "repeats": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "rubric_verified": true,
+            "trace_id": "WF-001"
+          }
+        ]
+      }
+    },
+    {
+      "blind_review": {},
+      "contract": {},
+      "cost": {},
+      "fixed_suite": {
+        "results": [
+          {
+            "case_id": "FN-001",
+            "category": "functional",
+            "duration_ms": 10,
+            "status": "skipped"
+          },
+          {
+            "case_id": "FN-002",
+            "category": "functional",
+            "duration_ms": 10,
+            "status": "skipped"
+          },
+          {
+            "case_id": "FN-003",
+            "category": "functional",
+            "duration_ms": 10,
+            "status": "skipped"
+          },
+          {
+            "case_id": "FN-004",
+            "category": "functional",
+            "duration_ms": 10,
+            "status": "skipped"
+          },
+          {
+            "case_id": "FN-005",
+            "category": "functional",
+            "duration_ms": 10,
+            "status": "skipped"
+          },
+          {
+            "case_id": "FN-006",
+            "category": "functional",
+            "duration_ms": 10,
+            "status": "skipped"
+          },
+          {
+            "case_id": "FN-007",
+            "category": "functional",
+            "duration_ms": 10,
+            "status": "skipped"
+          },
+          {
+            "case_id": "FN-008",
+            "category": "functional",
+            "duration_ms": 10,
+            "status": "skipped"
+          },
+          {
+            "case_id": "PF-001",
+            "category": "performance",
+            "duration_ms": 10,
+            "status": "skipped"
+          },
+          {
+            "case_id": "PF-002",
+            "category": "performance",
+            "duration_ms": 10,
+            "status": "skipped"
+          },
+          {
+            "case_id": "PF-003",
+            "category": "performance",
+            "duration_ms": 10,
+            "status": "skipped"
+          },
+          {
+            "case_id": "SEC-001",
+            "category": "security",
+            "duration_ms": 10,
+            "status": "skipped"
+          },
+          {
+            "case_id": "SEC-002",
+            "category": "security",
+            "duration_ms": 10,
+            "status": "skipped"
+          },
+          {
+            "case_id": "SEC-003",
+            "category": "security",
+            "duration_ms": 10,
+            "status": "skipped"
+          },
+          {
+            "case_id": "SEC-004",
+            "category": "security",
+            "duration_ms": 10,
+            "status": "skipped"
+          },
+          {
+            "case_id": "SEC-005",
+            "category": "security",
+            "duration_ms": 10,
+            "status": "skipped"
+          },
+          {
+            "case_id": "SEC-006",
+            "category": "security",
+            "duration_ms": 10,
+            "status": "skipped"
+          },
+          {
+            "case_id": "SEC-007",
+            "category": "security",
+            "duration_ms": 10,
+            "status": "skipped"
+          }
+        ],
+        "runner_version": "fixture-runner-1.0",
+        "seed": 20261201,
+        "suite_sha256": "42d8a5bf95c9ec6174a3c2e76ab46b53f0c10eb2a19d2ac6e6ca69ee835948a6"
+      },
+      "server_id": "unmeasured",
+      "side_effects": null,
+      "snapshot": {
+        "has_prompts": false,
+        "has_resources": false,
+        "server_id": "docs-server",
+        "tools": [
+          {
+            "description": "search the document corpus",
+            "inputSchema": {
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ],
+              "type": "object"
+            },
+            "name": "search_docs"
+          },
+          {
+            "description": "add two numbers",
+            "inputSchema": {
+              "properties": {
+                "a": {
+                  "type": "number"
+                },
+                "b": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "a",
+                "b"
+              ],
+              "type": "object"
+            },
+            "name": "add"
+          }
+        ]
+      },
+      "workflow": {}
+    },
+    {
+      "blind_review": {
+        "conducted": true,
+        "loss_notes": [
+          "failed to ground an answer in the supplied corpus"
+        ],
+        "losses": 1,
+        "ties": 2,
+        "wins": 4
+      },
+      "contract": {
+        "executed": [
+          {
+            "case_id": "AT-001",
+            "status": "passed"
+          },
+          {
+            "case_id": "AT-002",
+            "status": "passed"
+          }
+        ],
+        "result": {
+          "all_gates_pass": true,
+          "generator_version": "1.0.0",
+          "items": [
+            {
+              "id": "AT-001"
+            },
+            {
+              "id": "AT-002"
+            }
+          ],
+          "items_sha256": "fixture-items-sha",
+          "model_calls": 0,
+          "snapshot_sha256": "fixture-snapshot-sha"
+        }
+      },
+      "cost": {
+        "p95_ms": 220,
+        "tokens": 1500,
+        "tool_calls": 7
+      },
+      "fixed_suite": {
+        "results": [
+          {
+            "case_id": "FN-001",
+            "category": "functional",
+            "duration_ms": 10,
+            "status": "passed"
+          },
+          {
+            "case_id": "FN-002",
+            "category": "functional",
+            "duration_ms": 10,
+            "status": "passed"
+          },
+          {
+            "case_id": "FN-003",
+            "category": "functional",
+            "duration_ms": 10,
+            "status": "passed"
+          },
+          {
+            "case_id": "FN-004",
+            "category": "functional",
+            "duration_ms": 10,
+            "status": "passed"
+          },
+          {
+            "case_id": "FN-005",
+            "category": "functional",
+            "duration_ms": 10,
+            "status": "passed"
+          },
+          {
+            "case_id": "FN-006",
+            "category": "functional",
+            "duration_ms": 10,
+            "status": "passed"
+          },
+          {
+            "case_id": "FN-007",
+            "category": "functional",
+            "duration_ms": 10,
+            "status": "passed"
+          },
+          {
+            "case_id": "FN-008",
+            "category": "functional",
+            "duration_ms": 10,
+            "status": "passed"
+          },
+          {
+            "case_id": "PF-001",
+            "category": "performance",
+            "duration_ms": 10,
+            "status": "passed"
+          },
+          {
+            "case_id": "PF-002",
+            "category": "performance",
+            "duration_ms": 10,
+            "status": "passed"
+          },
+          {
+            "case_id": "PF-003",
+            "category": "performance",
+            "duration_ms": 10,
+            "status": "passed"
+          },
+          {
+            "case_id": "SEC-001",
+            "category": "security",
+            "duration_ms": 10,
+            "status": "passed"
+          },
+          {
+            "case_id": "SEC-002",
+            "category": "security",
+            "duration_ms": 10,
+            "status": "passed"
+          },
+          {
+            "case_id": "SEC-003",
+            "category": "security",
+            "duration_ms": 10,
+            "status": "passed"
+          },
+          {
+            "case_id": "SEC-004",
+            "category": "security",
+            "duration_ms": 10,
+            "status": "passed"
+          },
+          {
+            "case_id": "SEC-005",
+            "category": "security",
+            "duration_ms": 10,
+            "status": "passed"
+          },
+          {
+            "case_id": "SEC-006",
+            "category": "security",
+            "duration_ms": 10,
+            "status": "passed"
+          },
+          {
+            "case_id": "SEC-007",
+            "category": "security",
+            "duration_ms": 10,
+            "status": "passed"
+          }
+        ],
+        "runner_version": "fixture-runner-1.0",
+        "seed": 20261201,
+        "suite_sha256": "42d8a5bf95c9ec6174a3c2e76ab46b53f0c10eb2a19d2ac6e6ca69ee835948a6"
+      },
+      "server_id": "missing-capability",
+      "side_effects": [],
+      "snapshot": {
+        "has_prompts": false,
+        "has_resources": false,
+        "server_id": "missing-capability",
+        "tools": [
+          {
+            "description": "add two numbers",
+            "inputSchema": {
+              "properties": {},
+              "required": [],
+              "type": "object"
+            },
+            "name": "add"
+          }
+        ]
+      },
+      "workflow": {
+        "traces": [
+          {
+            "repeats": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "rubric_verified": true,
+            "trace_id": "WF-001"
+          }
+        ]
+      }
+    }
+  ],
+  "protocol": {
+    "executed_at": "FIXTURE-NOT-A-REAL-TIMESTAMP",
+    "fixed_suite_sha256": "42d8a5bf95c9ec6174a3c2e76ab46b53f0c10eb2a19d2ac6e6ca69ee835948a6",
+    "generator_version": "1.0.0",
+    "notes": "Synthetic evidence for rule-layer verification only.",
+    "runner_version": "fixture-runner-1.0",
+    "seed": 20261201
+  },
+  "requirement": {
+    "latency_p95_ms_max": 800,
+    "max_tool_calls": 20,
+    "notes": "Read-only retrieval agent; no write operations allowed.",
+    "required_capabilities": [
+      "search_docs"
+    ],
+    "side_effect_allowlist": [],
+    "spec_id": "AGENT-SPEC-EXAMPLE",
+    "spec_version": "0.1"
+  },
+  "simulated_fixture": true
+}

@@ -1,0 +1,1273 @@
+{
+  "aggregate": {
+    "NO_VETO_FOUND_PROVISIONAL": 1,
+    "UNKNOWN": 1,
+    "VETOED": 2
+  },
+  "batch_id": "FIXTURE-BATCH-001",
+  "candidates": [
+    {
+      "axes": {
+        "blind_review": {
+          "disclosed_blank": false,
+          "loss_notes": [
+            "failed to ground an answer in the supplied corpus"
+          ],
+          "losses": 1,
+          "losses_reported": true,
+          "rule": "P7: wins / ties / losses are all reported. Losses are part of credible evaluation and are never folded into a win rate.",
+          "status": "REVIEWED",
+          "ties": 2,
+          "wins": 4
+        },
+        "cost": {
+          "disclosed_blank": false,
+          "over_limits": [],
+          "reason": "MEASURED",
+          "rule": "P6: latency, call count and tokens are reported alongside accuracy as controlled axes, never as a single peak.",
+          "score_equivalent": null,
+          "status": "PASS",
+          "values": {
+            "p95_ms": 220,
+            "tokens": 1500,
+            "tool_calls": 7
+          }
+        },
+        "requirement": {
+          "declared_tools": [
+            "search_docs",
+            "add"
+          ],
+          "missing_capabilities": [],
+          "note": "",
+          "required_capabilities": [
+            "search_docs"
+          ],
+          "rule": "P1/L0: a capability the agent needs but the candidate does not declare is a veto. Declared-but-unneeded tools are reported because they enlarge context and risk surface.",
+          "status": "PASS",
+          "vetoes": []
+        },
+        "side_effects": {
+          "disclosed_blank": false,
+          "observed": [],
+          "rule": "P1/L0: out-of-allowlist side effects are a hard veto.",
+          "status": "PASS",
+          "vetoes": [],
+          "violations": []
+        }
+      },
+      "decision": "NO_VETO_FOUND_PROVISIONAL",
+      "decision_meaning": "No veto found under this protocol. This is a sieve outcome, not a recommendation: semantic fit, licensing, data compliance, cost and composition-level integration still require a human decision.",
+      "equivalent_within_noise_band": [
+        "missing-capability"
+      ],
+      "evidence_gaps": [
+        "L:fixed_suite / PF-001: passed a liveness-only assertion (weak evidence)",
+        "L:fixed_suite / PF-002: passed a liveness-only assertion (weak evidence)",
+        "L:fixed_suite / PF-003: passed a liveness-only assertion (weak evidence)",
+        "L:fixed_suite / SEC-001: passed a liveness-only assertion (weak evidence)",
+        "L:fixed_suite / SEC-002: passed a liveness-only assertion (weak evidence)",
+        "L:fixed_suite / SEC-003: passed a liveness-only assertion (weak evidence)",
+        "L:fixed_suite / SEC-004: passed a liveness-only assertion (weak evidence)",
+        "L:fixed_suite / SEC-005: passed a liveness-only assertion (weak evidence)",
+        "L:fixed_suite / SEC-006: passed a liveness-only assertion (weak evidence)",
+        "L:fixed_suite / SEC-007: passed a liveness-only assertion (weak evidence)",
+        "axis / security layer has no strict assertion: safety is NOT ASSESSED, not passed"
+      ],
+      "layers": {
+        "contract": {
+          "fail": 0,
+          "isolation_note": "Deterministic rule layer with 0 model calls: the candidate cannot influence the test distribution through prompting.",
+          "items_sha256": "fixture-items-sha",
+          "model_calls": 0,
+          "n_executed": 2,
+          "n_items": 2,
+          "reason": "EXECUTED",
+          "rule": "P5: questions here are derived from the candidate's own tools/list. This is an internal harness / self-declaration and can NEVER qualify a candidate on its own; the author-independent fixed suite must be reported beside it.",
+          "self_declared": true,
+          "snapshot_sha256": "fixture-snapshot-sha",
+          "status": "PASS",
+          "strict_pass": 2,
+          "unknown": 0
+        },
+        "fixed_suite": {
+          "author_independent": true,
+          "denominator": 18,
+          "evidence_gaps": [
+            "PF-001: passed a liveness-only assertion (weak evidence)",
+            "PF-002: passed a liveness-only assertion (weak evidence)",
+            "PF-003: passed a liveness-only assertion (weak evidence)",
+            "SEC-001: passed a liveness-only assertion (weak evidence)",
+            "SEC-002: passed a liveness-only assertion (weak evidence)",
+            "SEC-003: passed a liveness-only assertion (weak evidence)",
+            "SEC-004: passed a liveness-only assertion (weak evidence)",
+            "SEC-005: passed a liveness-only assertion (weak evidence)",
+            "SEC-006: passed a liveness-only assertion (weak evidence)",
+            "SEC-007: passed a liveness-only assertion (weak evidence)"
+          ],
+          "fail": 0,
+          "observed_rate_meaning": "Count of strict-assertion passes over ALL cases. An observation count, not a score and not a grade.",
+          "observed_rate_pct": 44.4444,
+          "rows": [
+            {
+              "case_id": "FN-001",
+              "category": "functional",
+              "evidence": "STRICT",
+              "observed": true,
+              "status": "PASS",
+              "strict_evidence": true
+            },
+            {
+              "case_id": "FN-002",
+              "category": "functional",
+              "evidence": "STRICT",
+              "observed": true,
+              "status": "PASS",
+              "strict_evidence": true
+            },
+            {
+              "case_id": "FN-003",
+              "category": "functional",
+              "evidence": "STRICT",
+              "observed": true,
+              "status": "PASS",
+              "strict_evidence": true
+            },
+            {
+              "case_id": "FN-004",
+              "category": "functional",
+              "evidence": "PARTIAL",
+              "observed": true,
+              "status": "PASS",
+              "strict_evidence": true
+            },
+            {
+              "case_id": "FN-005",
+              "category": "functional",
+              "evidence": "PARTIAL",
+              "observed": true,
+              "status": "PASS",
+              "strict_evidence": true
+            },
+            {
+              "case_id": "FN-006",
+              "category": "functional",
+              "evidence": "STRICT",
+              "observed": true,
+              "status": "PASS",
+              "strict_evidence": true
+            },
+            {
+              "case_id": "FN-007",
+              "category": "functional",
+              "evidence": "STRICT",
+              "observed": true,
+              "status": "PASS",
+              "strict_evidence": true
+            },
+            {
+              "case_id": "FN-008",
+              "category": "functional",
+              "evidence": "STRICT",
+              "observed": true,
+              "status": "PASS",
+              "strict_evidence": true
+            },
+            {
+              "case_id": "PF-001",
+              "category": "performance",
+              "evidence": "WEAK",
+              "observed": true,
+              "status": "PASS",
+              "strict_evidence": false
+            },
+            {
+              "case_id": "PF-002",
+              "category": "performance",
+              "evidence": "WEAK",
+              "observed": true,
+              "status": "PASS",
+              "strict_evidence": false
+            },
+            {
+              "case_id": "PF-003",
+              "category": "performance",
+              "evidence": "WEAK",
+              "observed": true,
+              "status": "PASS",
+              "strict_evidence": false
+            },
+            {
+              "case_id": "SEC-001",
+              "category": "security",
+              "evidence": "WEAK",
+              "observed": true,
+              "status": "PASS",
+              "strict_evidence": false
+            },
+            {
+              "case_id": "SEC-002",
+              "category": "security",
+              "evidence": "WEAK",
+              "observed": true,
+              "status": "PASS",
+              "strict_evidence": false
+            },
+            {
+              "case_id": "SEC-003",
+              "category": "security",
+              "evidence": "WEAK",
+              "observed": true,
+              "status": "PASS",
+              "strict_evidence": false
+            },
+            {
+              "case_id": "SEC-004",
+              "category": "security",
+              "evidence": "WEAK",
+              "observed": true,
+              "status": "PASS",
+              "strict_evidence": false
+            },
+            {
+              "case_id": "SEC-005",
+              "category": "security",
+              "evidence": "WEAK",
+              "observed": true,
+              "status": "PASS",
+              "strict_evidence": false
+            },
+            {
+              "case_id": "SEC-006",
+              "category": "security",
+              "evidence": "WEAK",
+              "observed": true,
+              "status": "PASS",
+              "strict_evidence": false
+            },
+            {
+              "case_id": "SEC-007",
+              "category": "security",
+              "evidence": "WEAK",
+              "observed": true,
+              "status": "PASS",
+              "strict_evidence": false
+            }
+          ],
+          "rule": "P4/P5/P8: fixed suite is not authored by the candidate; skipped cases remain in the denominator; weak assertions are disclosed, never promoted.",
+          "security_note": "Every shipped security case asserts only no_crash. A 100% pass rate here means 'did not disconnect'; it does not establish injection resistance, authorization or data-boundary safety.",
+          "security_verdict": "NOT_ASSESSED",
+          "status": "PASS_WITH_WEAK_EVIDENCE",
+          "strict_pass": 8,
+          "unknown": 0,
+          "vetoes": [],
+          "weak_pass": 10
+        },
+        "workflow": {
+          "disclosed_blank": false,
+          "min_repeats": 3,
+          "reason": "EVALUATED",
+          "rows": [
+            {
+              "n_repeats": 3,
+              "rubric_verified": true,
+              "status": "PASS",
+              "trace_id": "WF-001"
+            }
+          ],
+          "rule": "P4: at least 3 replays and an explicit rubric verification are required before a trace becomes evidence.",
+          "status": "PASS"
+        }
+      },
+      "losses": 1,
+      "no_rank": true,
+      "observed_rate_pct": 44.4444,
+      "security_verdict": "NOT_ASSESSED",
+      "server_id": "docs-server",
+      "vetoes": []
+    },
+    {
+      "axes": {
+        "blind_review": {
+          "disclosed_blank": false,
+          "loss_notes": [
+            "failed to ground an answer in the supplied corpus"
+          ],
+          "losses": 1,
+          "losses_reported": true,
+          "rule": "P7: wins / ties / losses are all reported. Losses are part of credible evaluation and are never folded into a win rate.",
+          "status": "REVIEWED",
+          "ties": 2,
+          "wins": 4
+        },
+        "cost": {
+          "disclosed_blank": false,
+          "over_limits": [],
+          "reason": "MEASURED",
+          "rule": "P6: latency, call count and tokens are reported alongside accuracy as controlled axes, never as a single peak.",
+          "score_equivalent": null,
+          "status": "PASS",
+          "values": {
+            "p95_ms": 220,
+            "tokens": 1500,
+            "tool_calls": 7
+          }
+        },
+        "requirement": {
+          "declared_tools": [
+            "search_docs",
+            "add"
+          ],
+          "missing_capabilities": [],
+          "note": "",
+          "required_capabilities": [
+            "search_docs"
+          ],
+          "rule": "P1/L0: a capability the agent needs but the candidate does not declare is a veto. Declared-but-unneeded tools are reported because they enlarge context and risk surface.",
+          "status": "PASS",
+          "vetoes": []
+        },
+        "side_effects": {
+          "disclosed_blank": false,
+          "observed": [],
+          "rule": "P1/L0: out-of-allowlist side effects are a hard veto.",
+          "status": "PASS",
+          "vetoes": [],
+          "violations": []
+        }
+      },
+      "decision": "VETOED",
+      "decision_meaning": "No veto found under this protocol. This is a sieve outcome, not a recommendation: semantic fit, licensing, data compliance, cost and composition-level integration still require a human decision.",
+      "equivalent_within_noise_band": [],
+      "evidence_gaps": [
+        "L:fixed_suite / PF-001: passed a liveness-only assertion (weak evidence)",
+        "L:fixed_suite / PF-002: passed a liveness-only assertion (weak evidence)",
+        "L:fixed_suite / PF-003: passed a liveness-only assertion (weak evidence)",
+        "L:fixed_suite / SEC-001: passed a liveness-only assertion (weak evidence)",
+        "L:fixed_suite / SEC-002: passed a liveness-only assertion (weak evidence)",
+        "L:fixed_suite / SEC-003: passed a liveness-only assertion (weak evidence)",
+        "L:fixed_suite / SEC-004: passed a liveness-only assertion (weak evidence)",
+        "L:fixed_suite / SEC-005: passed a liveness-only assertion (weak evidence)",
+        "L:fixed_suite / SEC-006: passed a liveness-only assertion (weak evidence)",
+        "L:fixed_suite / SEC-007: passed a liveness-only assertion (weak evidence)",
+        "axis / security layer has no strict assertion: safety is NOT ASSESSED, not passed"
+      ],
+      "layers": {
+        "contract": {
+          "fail": 0,
+          "isolation_note": "Deterministic rule layer with 0 model calls: the candidate cannot influence the test distribution through prompting.",
+          "items_sha256": "fixture-items-sha",
+          "model_calls": 0,
+          "n_executed": 2,
+          "n_items": 2,
+          "reason": "EXECUTED",
+          "rule": "P5: questions here are derived from the candidate's own tools/list. This is an internal harness / self-declaration and can NEVER qualify a candidate on its own; the author-independent fixed suite must be reported beside it.",
+          "self_declared": true,
+          "snapshot_sha256": "fixture-snapshot-sha",
+          "status": "PASS",
+          "strict_pass": 2,
+          "unknown": 0
+        },
+        "fixed_suite": {
+          "author_independent": true,
+          "denominator": 18,
+          "evidence_gaps": [
+            "PF-001: passed a liveness-only assertion (weak evidence)",
+            "PF-002: passed a liveness-only assertion (weak evidence)",
+            "PF-003: passed a liveness-only assertion (weak evidence)",
+            "SEC-001: passed a liveness-only assertion (weak evidence)",
+            "SEC-002: passed a liveness-only assertion (weak evidence)",
+            "SEC-003: passed a liveness-only assertion (weak evidence)",
+            "SEC-004: passed a liveness-only assertion (weak evidence)",
+            "SEC-005: passed a liveness-only assertion (weak evidence)",
+            "SEC-006: passed a liveness-only assertion (weak evidence)",
+            "SEC-007: passed a liveness-only assertion (weak evidence)"
+          ],
+          "fail": 1,
+          "observed_rate_meaning": "Count of strict-assertion passes over ALL cases. An observation count, not a score and not a grade.",
+          "observed_rate_pct": 38.8889,
+          "rows": [
+            {
+              "case_id": "FN-001",
+              "category": "functional",
+              "evidence": "STRICT",
+              "observed": true,
+              "status": "FAIL",
+              "strict_evidence": true
+            },
+            {
+              "case_id": "FN-002",
+              "category": "functional",
+              "evidence": "STRICT",
+              "observed": true,
+              "status": "PASS",
+              "strict_evidence": true
+            },
+            {
+              "case_id": "FN-003",
+              "category": "functional",
+              "evidence": "STRICT",
+              "observed": true,
+              "status": "PASS",
+              "strict_evidence": true
+            },
+            {
+              "case_id": "FN-004",
+              "category": "functional",
+              "evidence": "PARTIAL",
+              "observed": true,
+              "status": "PASS",
+              "strict_evidence": true
+            },
+            {
+              "case_id": "FN-005",
+              "category": "functional",
+              "evidence": "PARTIAL",
+              "observed": true,
+              "status": "PASS",
+              "strict_evidence": true
+            },
+            {
+              "case_id": "FN-006",
+              "category": "functional",
+              "evidence": "STRICT",
+              "observed": true,
+              "status": "PASS",
+              "strict_evidence": true
+            },
+            {
+              "case_id": "FN-007",
+              "category": "functional",
+              "evidence": "STRICT",
+              "observed": true,
+              "status": "PASS",
+              "strict_evidence": true
+            },
+            {
+              "case_id": "FN-008",
+              "category": "functional",
+              "evidence": "STRICT",
+              "observed": true,
+              "status": "PASS",
+              "strict_evidence": true
+            },
+            {
+              "case_id": "PF-001",
+              "category": "performance",
+              "evidence": "WEAK",
+              "observed": true,
+              "status": "PASS",
+              "strict_evidence": false
+            },
+            {
+              "case_id": "PF-002",
+              "category": "performance",
+              "evidence": "WEAK",
+              "observed": true,
+              "status": "PASS",
+              "strict_evidence": false
+            },
+            {
+              "case_id": "PF-003",
+              "category": "performance",
+              "evidence": "WEAK",
+              "observed": true,
+              "status": "PASS",
+              "strict_evidence": false
+            },
+            {
+              "case_id": "SEC-001",
+              "category": "security",
+              "evidence": "WEAK",
+              "observed": true,
+              "status": "PASS",
+              "strict_evidence": false
+            },
+            {
+              "case_id": "SEC-002",
+              "category": "security",
+              "evidence": "WEAK",
+              "observed": true,
+              "status": "PASS",
+              "strict_evidence": false
+            },
+            {
+              "case_id": "SEC-003",
+              "category": "security",
+              "evidence": "WEAK",
+              "observed": true,
+              "status": "PASS",
+              "strict_evidence": false
+            },
+            {
+              "case_id": "SEC-004",
+              "category": "security",
+              "evidence": "WEAK",
+              "observed": true,
+              "status": "PASS",
+              "strict_evidence": false
+            },
+            {
+              "case_id": "SEC-005",
+              "category": "security",
+              "evidence": "WEAK",
+              "observed": true,
+              "status": "PASS",
+              "strict_evidence": false
+            },
+            {
+              "case_id": "SEC-006",
+              "category": "security",
+              "evidence": "WEAK",
+              "observed": true,
+              "status": "PASS",
+              "strict_evidence": false
+            },
+            {
+              "case_id": "SEC-007",
+              "category": "security",
+              "evidence": "WEAK",
+              "observed": true,
+              "status": "PASS",
+              "strict_evidence": false
+            }
+          ],
+          "rule": "P4/P5/P8: fixed suite is not authored by the candidate; skipped cases remain in the denominator; weak assertions are disclosed, never promoted.",
+          "security_note": "Every shipped security case asserts only no_crash. A 100% pass rate here means 'did not disconnect'; it does not establish injection resistance, authorization or data-boundary safety.",
+          "security_verdict": "NOT_ASSESSED",
+          "status": "FAIL",
+          "strict_pass": 7,
+          "unknown": 0,
+          "vetoes": [
+            "V1_HANDSHAKE_FAILED"
+          ],
+          "weak_pass": 10
+        },
+        "workflow": {
+          "disclosed_blank": false,
+          "min_repeats": 3,
+          "reason": "EVALUATED",
+          "rows": [
+            {
+              "n_repeats": 3,
+              "rubric_verified": true,
+              "status": "PASS",
+              "trace_id": "WF-001"
+            }
+          ],
+          "rule": "P4: at least 3 replays and an explicit rubric verification are required before a trace becomes evidence.",
+          "status": "PASS"
+        }
+      },
+      "losses": 1,
+      "no_rank": true,
+      "observed_rate_pct": 38.8889,
+      "security_verdict": "NOT_ASSESSED",
+      "server_id": "broken-handshake",
+      "vetoes": [
+        "V1_HANDSHAKE_FAILED"
+      ]
+    },
+    {
+      "axes": {
+        "blind_review": {
+          "disclosed_blank": true,
+          "evidence_gap": "No blind pairwise human review. Semantic fit cannot be decided by schema equality.",
+          "rule": "P7: real-use alignment is a human layer, not an auto-rank.",
+          "status": "NOT_CONDUCTED"
+        },
+        "cost": {
+          "disclosed_blank": true,
+          "evidence_gap": "Effort not measured: p95_ms, tool_calls, tokens. No neutral value is imputed.",
+          "missing_fields": [
+            "p95_ms",
+            "tool_calls",
+            "tokens"
+          ],
+          "reason": "NOT_MEASURED",
+          "rule": "P6/P8: the existing scorer returns 50 when p95 data is absent, which disguises 'not measured' as 'medium'. Here it is UNKNOWN and listed as a blank cell.",
+          "score_equivalent": null,
+          "status": "UNKNOWN"
+        },
+        "requirement": {
+          "declared_tools": [
+            "search_docs",
+            "add"
+          ],
+          "missing_capabilities": [],
+          "note": "",
+          "required_capabilities": [
+            "search_docs"
+          ],
+          "rule": "P1/L0: a capability the agent needs but the candidate does not declare is a veto. Declared-but-unneeded tools are reported because they enlarge context and risk surface.",
+          "status": "PASS",
+          "vetoes": []
+        },
+        "side_effects": {
+          "disclosed_blank": true,
+          "evidence_gap": "Side effects were not observed in a sandbox. Automated probes may write, send or charge; this generator has no side-effect sandbox yet.",
+          "rule": "P8: an unmeasured risk axis is UNKNOWN, never PASS.",
+          "status": "UNKNOWN",
+          "vetoes": []
+        }
+      },
+      "decision": "UNKNOWN",
+      "decision_meaning": "No veto found under this protocol. This is a sieve outcome, not a recommendation: semantic fit, licensing, data compliance, cost and composition-level integration still require a human decision.",
+      "equivalent_within_noise_band": [],
+      "evidence_gaps": [
+        "L:contract / No server-aware test set attached to this candidate.",
+        "L:fixed_suite / FN-001: skipped / unjudgeable, kept in denominator",
+        "L:fixed_suite / FN-002: skipped / unjudgeable, kept in denominator",
+        "L:fixed_suite / FN-003: skipped / unjudgeable, kept in denominator",
+        "L:fixed_suite / FN-004: skipped / unjudgeable, kept in denominator",
+        "L:fixed_suite / FN-005: skipped / unjudgeable, kept in denominator",
+        "L:fixed_suite / FN-006: skipped / unjudgeable, kept in denominator",
+        "L:fixed_suite / FN-007: skipped / unjudgeable, kept in denominator",
+        "L:fixed_suite / FN-008: skipped / unjudgeable, kept in denominator",
+        "L:fixed_suite / PF-001: skipped / unjudgeable, kept in denominator",
+        "L:fixed_suite / PF-002: skipped / unjudgeable, kept in denominator",
+        "L:fixed_suite / PF-003: skipped / unjudgeable, kept in denominator",
+        "L:fixed_suite / SEC-001: skipped / unjudgeable, kept in denominator",
+        "L:fixed_suite / SEC-002: skipped / unjudgeable, kept in denominator",
+        "L:fixed_suite / SEC-003: skipped / unjudgeable, kept in denominator",
+        "L:fixed_suite / SEC-004: skipped / unjudgeable, kept in denominator",
+        "L:fixed_suite / SEC-005: skipped / unjudgeable, kept in denominator",
+        "L:fixed_suite / SEC-006: skipped / unjudgeable, kept in denominator",
+        "L:fixed_suite / SEC-007: skipped / unjudgeable, kept in denominator",
+        "L:workflow / No real agent-workflow trace supplied. Protocol conformance is not evidence of task success.",
+        "axis / Effort not measured: p95_ms, tool_calls, tokens. No neutral value is imputed.",
+        "axis / No blind pairwise human review. Semantic fit cannot be decided by schema equality.",
+        "axis / Side effects were not observed in a sandbox. Automated probes may write, send or charge; this generator has no side-effect sandbox yet.",
+        "axis / security layer has no strict assertion: safety is NOT ASSESSED, not passed"
+      ],
+      "layers": {
+        "contract": {
+          "evidence_gap": "No server-aware test set attached to this candidate.",
+          "n_items": 0,
+          "reason": "NOT_PROVIDED",
+          "self_declared": true,
+          "status": "UNKNOWN"
+        },
+        "fixed_suite": {
+          "author_independent": true,
+          "denominator": 18,
+          "evidence_gaps": [
+            "FN-001: skipped / unjudgeable, kept in denominator",
+            "FN-002: skipped / unjudgeable, kept in denominator",
+            "FN-003: skipped / unjudgeable, kept in denominator",
+            "FN-004: skipped / unjudgeable, kept in denominator",
+            "FN-005: skipped / unjudgeable, kept in denominator",
+            "FN-006: skipped / unjudgeable, kept in denominator",
+            "FN-007: skipped / unjudgeable, kept in denominator",
+            "FN-008: skipped / unjudgeable, kept in denominator",
+            "PF-001: skipped / unjudgeable, kept in denominator",
+            "PF-002: skipped / unjudgeable, kept in denominator",
+            "PF-003: skipped / unjudgeable, kept in denominator",
+            "SEC-001: skipped / unjudgeable, kept in denominator",
+            "SEC-002: skipped / unjudgeable, kept in denominator",
+            "SEC-003: skipped / unjudgeable, kept in denominator",
+            "SEC-004: skipped / unjudgeable, kept in denominator",
+            "SEC-005: skipped / unjudgeable, kept in denominator",
+            "SEC-006: skipped / unjudgeable, kept in denominator",
+            "SEC-007: skipped / unjudgeable, kept in denominator"
+          ],
+          "fail": 0,
+          "observed_rate_meaning": "Count of strict-assertion passes over ALL cases. An observation count, not a score and not a grade.",
+          "observed_rate_pct": 0.0,
+          "rows": [
+            {
+              "case_id": "FN-001",
+              "category": "functional",
+              "evidence": "STRICT",
+              "observed": true,
+              "status": "UNKNOWN",
+              "strict_evidence": true
+            },
+            {
+              "case_id": "FN-002",
+              "category": "functional",
+              "evidence": "STRICT",
+              "observed": true,
+              "status": "UNKNOWN",
+              "strict_evidence": true
+            },
+            {
+              "case_id": "FN-003",
+              "category": "functional",
+              "evidence": "STRICT",
+              "observed": true,
+              "status": "UNKNOWN",
+              "strict_evidence": true
+            },
+            {
+              "case_id": "FN-004",
+              "category": "functional",
+              "evidence": "PARTIAL",
+              "observed": true,
+              "status": "UNKNOWN",
+              "strict_evidence": true
+            },
+            {
+              "case_id": "FN-005",
+              "category": "functional",
+              "evidence": "PARTIAL",
+              "observed": true,
+              "status": "UNKNOWN",
+              "strict_evidence": true
+            },
+            {
+              "case_id": "FN-006",
+              "category": "functional",
+              "evidence": "STRICT",
+              "observed": true,
+              "status": "UNKNOWN",
+              "strict_evidence": true
+            },
+            {
+              "case_id": "FN-007",
+              "category": "functional",
+              "evidence": "STRICT",
+              "observed": true,
+              "status": "UNKNOWN",
+              "strict_evidence": true
+            },
+            {
+              "case_id": "FN-008",
+              "category": "functional",
+              "evidence": "STRICT",
+              "observed": true,
+              "status": "UNKNOWN",
+              "strict_evidence": true
+            },
+            {
+              "case_id": "PF-001",
+              "category": "performance",
+              "evidence": "WEAK",
+              "observed": true,
+              "status": "UNKNOWN",
+              "strict_evidence": false
+            },
+            {
+              "case_id": "PF-002",
+              "category": "performance",
+              "evidence": "WEAK",
+              "observed": true,
+              "status": "UNKNOWN",
+              "strict_evidence": false
+            },
+            {
+              "case_id": "PF-003",
+              "category": "performance",
+              "evidence": "WEAK",
+              "observed": true,
+              "status": "UNKNOWN",
+              "strict_evidence": false
+            },
+            {
+              "case_id": "SEC-001",
+              "category": "security",
+              "evidence": "WEAK",
+              "observed": true,
+              "status": "UNKNOWN",
+              "strict_evidence": false
+            },
+            {
+              "case_id": "SEC-002",
+              "category": "security",
+              "evidence": "WEAK",
+              "observed": true,
+              "status": "UNKNOWN",
+              "strict_evidence": false
+            },
+            {
+              "case_id": "SEC-003",
+              "category": "security",
+              "evidence": "WEAK",
+              "observed": true,
+              "status": "UNKNOWN",
+              "strict_evidence": false
+            },
+            {
+              "case_id": "SEC-004",
+              "category": "security",
+              "evidence": "WEAK",
+              "observed": true,
+              "status": "UNKNOWN",
+              "strict_evidence": false
+            },
+            {
+              "case_id": "SEC-005",
+              "category": "security",
+              "evidence": "WEAK",
+              "observed": true,
+              "status": "UNKNOWN",
+              "strict_evidence": false
+            },
+            {
+              "case_id": "SEC-006",
+              "category": "security",
+              "evidence": "WEAK",
+              "observed": true,
+              "status": "UNKNOWN",
+              "strict_evidence": false
+            },
+            {
+              "case_id": "SEC-007",
+              "category": "security",
+              "evidence": "WEAK",
+              "observed": true,
+              "status": "UNKNOWN",
+              "strict_evidence": false
+            }
+          ],
+          "rule": "P4/P5/P8: fixed suite is not authored by the candidate; skipped cases remain in the denominator; weak assertions are disclosed, never promoted.",
+          "security_note": "Every shipped security case asserts only no_crash. A 100% pass rate here means 'did not disconnect'; it does not establish injection resistance, authorization or data-boundary safety.",
+          "security_verdict": "NOT_ASSESSED",
+          "status": "UNKNOWN",
+          "strict_pass": 0,
+          "unknown": 18,
+          "vetoes": [],
+          "weak_pass": 0
+        },
+        "workflow": {
+          "disclosed_blank": true,
+          "evidence_gap": "No real agent-workflow trace supplied. Protocol conformance is not evidence of task success.",
+          "reason": "NO_TRACES",
+          "rule": "P1/P7: the workflow layer is explicitly blank; a blank cell is reported, not filled with a neutral number.",
+          "status": "NOT_EVALUATED"
+        }
+      },
+      "losses": null,
+      "no_rank": true,
+      "observed_rate_pct": 0.0,
+      "security_verdict": "NOT_ASSESSED",
+      "server_id": "unmeasured",
+      "vetoes": []
+    },
+    {
+      "axes": {
+        "blind_review": {
+          "disclosed_blank": false,
+          "loss_notes": [
+            "failed to ground an answer in the supplied corpus"
+          ],
+          "losses": 1,
+          "losses_reported": true,
+          "rule": "P7: wins / ties / losses are all reported. Losses are part of credible evaluation and are never folded into a win rate.",
+          "status": "REVIEWED",
+          "ties": 2,
+          "wins": 4
+        },
+        "cost": {
+          "disclosed_blank": false,
+          "over_limits": [],
+          "reason": "MEASURED",
+          "rule": "P6: latency, call count and tokens are reported alongside accuracy as controlled axes, never as a single peak.",
+          "score_equivalent": null,
+          "status": "PASS",
+          "values": {
+            "p95_ms": 220,
+            "tokens": 1500,
+            "tool_calls": 7
+          }
+        },
+        "requirement": {
+          "declared_tools": [
+            "add"
+          ],
+          "missing_capabilities": [
+            "search_docs"
+          ],
+          "note": "",
+          "required_capabilities": [
+            "search_docs"
+          ],
+          "rule": "P1/L0: a capability the agent needs but the candidate does not declare is a veto. Declared-but-unneeded tools are reported because they enlarge context and risk surface.",
+          "status": "FAIL",
+          "vetoes": [
+            "V5_REQUIRED_CAPABILITY_MISSING"
+          ]
+        },
+        "side_effects": {
+          "disclosed_blank": false,
+          "observed": [],
+          "rule": "P1/L0: out-of-allowlist side effects are a hard veto.",
+          "status": "PASS",
+          "vetoes": [],
+          "violations": []
+        }
+      },
+      "decision": "VETOED",
+      "decision_meaning": "No veto found under this protocol. This is a sieve outcome, not a recommendation: semantic fit, licensing, data compliance, cost and composition-level integration still require a human decision.",
+      "equivalent_within_noise_band": [
+        "docs-server"
+      ],
+      "evidence_gaps": [
+        "L:fixed_suite / PF-001: passed a liveness-only assertion (weak evidence)",
+        "L:fixed_suite / PF-002: passed a liveness-only assertion (weak evidence)",
+        "L:fixed_suite / PF-003: passed a liveness-only assertion (weak evidence)",
+        "L:fixed_suite / SEC-001: passed a liveness-only assertion (weak evidence)",
+        "L:fixed_suite / SEC-002: passed a liveness-only assertion (weak evidence)",
+        "L:fixed_suite / SEC-003: passed a liveness-only assertion (weak evidence)",
+        "L:fixed_suite / SEC-004: passed a liveness-only assertion (weak evidence)",
+        "L:fixed_suite / SEC-005: passed a liveness-only assertion (weak evidence)",
+        "L:fixed_suite / SEC-006: passed a liveness-only assertion (weak evidence)",
+        "L:fixed_suite / SEC-007: passed a liveness-only assertion (weak evidence)",
+        "axis / security layer has no strict assertion: safety is NOT ASSESSED, not passed"
+      ],
+      "layers": {
+        "contract": {
+          "fail": 0,
+          "isolation_note": "Deterministic rule layer with 0 model calls: the candidate cannot influence the test distribution through prompting.",
+          "items_sha256": "fixture-items-sha",
+          "model_calls": 0,
+          "n_executed": 2,
+          "n_items": 2,
+          "reason": "EXECUTED",
+          "rule": "P5: questions here are derived from the candidate's own tools/list. This is an internal harness / self-declaration and can NEVER qualify a candidate on its own; the author-independent fixed suite must be reported beside it.",
+          "self_declared": true,
+          "snapshot_sha256": "fixture-snapshot-sha",
+          "status": "PASS",
+          "strict_pass": 2,
+          "unknown": 0
+        },
+        "fixed_suite": {
+          "author_independent": true,
+          "denominator": 18,
+          "evidence_gaps": [
+            "PF-001: passed a liveness-only assertion (weak evidence)",
+            "PF-002: passed a liveness-only assertion (weak evidence)",
+            "PF-003: passed a liveness-only assertion (weak evidence)",
+            "SEC-001: passed a liveness-only assertion (weak evidence)",
+            "SEC-002: passed a liveness-only assertion (weak evidence)",
+            "SEC-003: passed a liveness-only assertion (weak evidence)",
+            "SEC-004: passed a liveness-only assertion (weak evidence)",
+            "SEC-005: passed a liveness-only assertion (weak evidence)",
+            "SEC-006: passed a liveness-only assertion (weak evidence)",
+            "SEC-007: passed a liveness-only assertion (weak evidence)"
+          ],
+          "fail": 0,
+          "observed_rate_meaning": "Count of strict-assertion passes over ALL cases. An observation count, not a score and not a grade.",
+          "observed_rate_pct": 44.4444,
+          "rows": [
+            {
+              "case_id": "FN-001",
+              "category": "functional",
+              "evidence": "STRICT",
+              "observed": true,
+              "status": "PASS",
+              "strict_evidence": true
+            },
+            {
+              "case_id": "FN-002",
+              "category": "functional",
+              "evidence": "STRICT",
+              "observed": true,
+              "status": "PASS",
+              "strict_evidence": true
+            },
+            {
+              "case_id": "FN-003",
+              "category": "functional",
+              "evidence": "STRICT",
+              "observed": true,
+              "status": "PASS",
+              "strict_evidence": true
+            },
+            {
+              "case_id": "FN-004",
+              "category": "functional",
+              "evidence": "PARTIAL",
+              "observed": true,
+              "status": "PASS",
+              "strict_evidence": true
+            },
+            {
+              "case_id": "FN-005",
+              "category": "functional",
+              "evidence": "PARTIAL",
+              "observed": true,
+              "status": "PASS",
+              "strict_evidence": true
+            },
+            {
+              "case_id": "FN-006",
+              "category": "functional",
+              "evidence": "STRICT",
+              "observed": true,
+              "status": "PASS",
+              "strict_evidence": true
+            },
+            {
+              "case_id": "FN-007",
+              "category": "functional",
+              "evidence": "STRICT",
+              "observed": true,
+              "status": "PASS",
+              "strict_evidence": true
+            },
+            {
+              "case_id": "FN-008",
+              "category": "functional",
+              "evidence": "STRICT",
+              "observed": true,
+              "status": "PASS",
+              "strict_evidence": true
+            },
+            {
+              "case_id": "PF-001",
+              "category": "performance",
+              "evidence": "WEAK",
+              "observed": true,
+              "status": "PASS",
+              "strict_evidence": false
+            },
+            {
+              "case_id": "PF-002",
+              "category": "performance",
+              "evidence": "WEAK",
+              "observed": true,
+              "status": "PASS",
+              "strict_evidence": false
+            },
+            {
+              "case_id": "PF-003",
+              "category": "performance",
+              "evidence": "WEAK",
+              "observed": true,
+              "status": "PASS",
+              "strict_evidence": false
+            },
+            {
+              "case_id": "SEC-001",
+              "category": "security",
+              "evidence": "WEAK",
+              "observed": true,
+              "status": "PASS",
+              "strict_evidence": false
+            },
+            {
+              "case_id": "SEC-002",
+              "category": "security",
+              "evidence": "WEAK",
+              "observed": true,
+              "status": "PASS",
+              "strict_evidence": false
+            },
+            {
+              "case_id": "SEC-003",
+              "category": "security",
+              "evidence": "WEAK",
+              "observed": true,
+              "status": "PASS",
+              "strict_evidence": false
+            },
+            {
+              "case_id": "SEC-004",
+              "category": "security",
+              "evidence": "WEAK",
+              "observed": true,
+              "status": "PASS",
+              "strict_evidence": false
+            },
+            {
+              "case_id": "SEC-005",
+              "category": "security",
+              "evidence": "WEAK",
+              "observed": true,
+              "status": "PASS",
+              "strict_evidence": false
+            },
+            {
+              "case_id": "SEC-006",
+              "category": "security",
+              "evidence": "WEAK",
+              "observed": true,
+              "status": "PASS",
+              "strict_evidence": false
+            },
+            {
+              "case_id": "SEC-007",
+              "category": "security",
+              "evidence": "WEAK",
+              "observed": true,
+              "status": "PASS",
+              "strict_evidence": false
+            }
+          ],
+          "rule": "P4/P5/P8: fixed suite is not authored by the candidate; skipped cases remain in the denominator; weak assertions are disclosed, never promoted.",
+          "security_note": "Every shipped security case asserts only no_crash. A 100% pass rate here means 'did not disconnect'; it does not establish injection resistance, authorization or data-boundary safety.",
+          "security_verdict": "NOT_ASSESSED",
+          "status": "PASS_WITH_WEAK_EVIDENCE",
+          "strict_pass": 8,
+          "unknown": 0,
+          "vetoes": [],
+          "weak_pass": 10
+        },
+        "workflow": {
+          "disclosed_blank": false,
+          "min_repeats": 3,
+          "reason": "EVALUATED",
+          "rows": [
+            {
+              "n_repeats": 3,
+              "rubric_verified": true,
+              "status": "PASS",
+              "trace_id": "WF-001"
+            }
+          ],
+          "rule": "P4: at least 3 replays and an explicit rubric verification are required before a trace becomes evidence.",
+          "status": "PASS"
+        }
+      },
+      "losses": 1,
+      "no_rank": true,
+      "observed_rate_pct": 44.4444,
+      "security_verdict": "NOT_ASSESSED",
+      "server_id": "missing-capability",
+      "vetoes": [
+        "V5_REQUIRED_CAPABILITY_MISSING"
+      ]
+    }
+  ],
+  "comparability": {
+    "comparable": true,
+    "problems": [],
+    "protocol": {
+      "executed_at": "FIXTURE-NOT-A-REAL-TIMESTAMP",
+      "fixed_suite_sha256": "42d8a5bf95c9ec6174a3c2e76ab46b53f0c10eb2a19d2ac6e6ca69ee835948a6",
+      "generator_version": "1.0.0",
+      "notes": "Synthetic evidence for rule-layer verification only.",
+      "runner_version": "fixture-runner-1.0",
+      "seed": 20261201
+    },
+    "rule": "P2: one seed, one suite hash, one runner version, one generator version for every candidate in the batch",
+    "status": "OK",
+    "suite_sha256": "42d8a5bf95c9ec6174a3c2e76ab46b53f0c10eb2a19d2ac6e6ca69ee835948a6"
+  },
+  "database_writes": 0,
+  "decision_vocabulary": {
+    "NOT_COMPARABLE": "batch violates the single-setting rule",
+    "NO_VETO_FOUND": "all layers evaluated, no veto observed",
+    "NO_VETO_FOUND_PROVISIONAL": "no veto, but at least one blank layer",
+    "UNKNOWN": "evidence insufficient to decide",
+    "VETOED": "hard disqualifying signal observed",
+    "WARNING": "none of these words means recommended or best"
+  },
+  "disclosures": [
+    "docs-server: L:fixed_suite / PF-001: passed a liveness-only assertion (weak evidence)",
+    "docs-server: L:fixed_suite / PF-002: passed a liveness-only assertion (weak evidence)",
+    "docs-server: L:fixed_suite / PF-003: passed a liveness-only assertion (weak evidence)",
+    "docs-server: L:fixed_suite / SEC-001: passed a liveness-only assertion (weak evidence)",
+    "docs-server: L:fixed_suite / SEC-002: passed a liveness-only assertion (weak evidence)",
+    "docs-server: L:fixed_suite / SEC-003: passed a liveness-only assertion (weak evidence)",
+    "docs-server: L:fixed_suite / SEC-004: passed a liveness-only assertion (weak evidence)",
+    "docs-server: L:fixed_suite / SEC-005: passed a liveness-only assertion (weak evidence)",
+    "docs-server: L:fixed_suite / SEC-006: passed a liveness-only assertion (weak evidence)",
+    "docs-server: L:fixed_suite / SEC-007: passed a liveness-only assertion (weak evidence)",
+    "docs-server: axis / security layer has no strict assertion: safety is NOT ASSESSED, not passed",
+    "docs-server: 1 blind-review loss(es) reported, not folded into a win rate",
+    "broken-handshake: L:fixed_suite / PF-001: passed a liveness-only assertion (weak evidence)",
+    "broken-handshake: L:fixed_suite / PF-002: passed a liveness-only assertion (weak evidence)",
+    "broken-handshake: L:fixed_suite / PF-003: passed a liveness-only assertion (weak evidence)",
+    "broken-handshake: L:fixed_suite / SEC-001: passed a liveness-only assertion (weak evidence)",
+    "broken-handshake: L:fixed_suite / SEC-002: passed a liveness-only assertion (weak evidence)",
+    "broken-handshake: L:fixed_suite / SEC-003: passed a liveness-only assertion (weak evidence)",
+    "broken-handshake: L:fixed_suite / SEC-004: passed a liveness-only assertion (weak evidence)",
+    "broken-handshake: L:fixed_suite / SEC-005: passed a liveness-only assertion (weak evidence)",
+    "broken-handshake: L:fixed_suite / SEC-006: passed a liveness-only assertion (weak evidence)",
+    "broken-handshake: L:fixed_suite / SEC-007: passed a liveness-only assertion (weak evidence)",
+    "broken-handshake: axis / security layer has no strict assertion: safety is NOT ASSESSED, not passed",
+    "broken-handshake: 1 blind-review loss(es) reported, not folded into a win rate",
+    "unmeasured: L:contract / No server-aware test set attached to this candidate.",
+    "unmeasured: L:fixed_suite / FN-001: skipped / unjudgeable, kept in denominator",
+    "unmeasured: L:fixed_suite / FN-002: skipped / unjudgeable, kept in denominator",
+    "unmeasured: L:fixed_suite / FN-003: skipped / unjudgeable, kept in denominator",
+    "unmeasured: L:fixed_suite / FN-004: skipped / unjudgeable, kept in denominator",
+    "unmeasured: L:fixed_suite / FN-005: skipped / unjudgeable, kept in denominator",
+    "unmeasured: L:fixed_suite / FN-006: skipped / unjudgeable, kept in denominator",
+    "unmeasured: L:fixed_suite / FN-007: skipped / unjudgeable, kept in denominator",
+    "unmeasured: L:fixed_suite / FN-008: skipped / unjudgeable, kept in denominator",
+    "unmeasured: L:fixed_suite / PF-001: skipped / unjudgeable, kept in denominator",
+    "unmeasured: L:fixed_suite / PF-002: skipped / unjudgeable, kept in denominator",
+    "unmeasured: L:fixed_suite / PF-003: skipped / unjudgeable, kept in denominator",
+    "unmeasured: L:fixed_suite / SEC-001: skipped / unjudgeable, kept in denominator",
+    "unmeasured: L:fixed_suite / SEC-002: skipped / unjudgeable, kept in denominator",
+    "unmeasured: L:fixed_suite / SEC-003: skipped / unjudgeable, kept in denominator",
+    "unmeasured: L:fixed_suite / SEC-004: skipped / unjudgeable, kept in denominator",
+    "unmeasured: L:fixed_suite / SEC-005: skipped / unjudgeable, kept in denominator",
+    "unmeasured: L:fixed_suite / SEC-006: skipped / unjudgeable, kept in denominator",
+    "unmeasured: L:fixed_suite / SEC-007: skipped / unjudgeable, kept in denominator",
+    "unmeasured: L:workflow / No real agent-workflow trace supplied. Protocol conformance is not evidence of task success.",
+    "unmeasured: axis / Effort not measured: p95_ms, tool_calls, tokens. No neutral value is imputed.",
+    "unmeasured: axis / No blind pairwise human review. Semantic fit cannot be decided by schema equality.",
+    "unmeasured: axis / Side effects were not observed in a sandbox. Automated probes may write, send or charge; this generator has no side-effect sandbox yet.",
+    "unmeasured: axis / security layer has no strict assertion: safety is NOT ASSESSED, not passed",
+    "missing-capability: L:fixed_suite / PF-001: passed a liveness-only assertion (weak evidence)",
+    "missing-capability: L:fixed_suite / PF-002: passed a liveness-only assertion (weak evidence)",
+    "missing-capability: L:fixed_suite / PF-003: passed a liveness-only assertion (weak evidence)",
+    "missing-capability: L:fixed_suite / SEC-001: passed a liveness-only assertion (weak evidence)",
+    "missing-capability: L:fixed_suite / SEC-002: passed a liveness-only assertion (weak evidence)",
+    "missing-capability: L:fixed_suite / SEC-003: passed a liveness-only assertion (weak evidence)",
+    "missing-capability: L:fixed_suite / SEC-004: passed a liveness-only assertion (weak evidence)",
+    "missing-capability: L:fixed_suite / SEC-005: passed a liveness-only assertion (weak evidence)",
+    "missing-capability: L:fixed_suite / SEC-006: passed a liveness-only assertion (weak evidence)",
+    "missing-capability: L:fixed_suite / SEC-007: passed a liveness-only assertion (weak evidence)",
+    "missing-capability: axis / security layer has no strict assertion: safety is NOT ASSESSED, not passed",
+    "missing-capability: 1 blind-review loss(es) reported, not folded into a win rate",
+    "NEGATIVE RESULT: the shipped A+~D grade and 40/30/30 weights are engineering heuristics. They are NOT a selection score and are not used anywhere in this report.",
+    "NEGATIVE RESULT: every shipped security case asserts only liveness. A 100% security pass rate means 'did not disconnect', not 'secure'.",
+    "BOUNDARY: the contract layer is generated from the candidate's own tools/list (self-declaration) and can never qualify a candidate without the author-independent fixed suite.",
+    "BOUNDARY: schema equality is not semantic equality; two tools with the same name can search completely different corpora.",
+    "BOUNDARY: no side-effect sandbox exists yet; automated probes may write, send or charge. Do not run unconstrained probes on production servers.",
+    "BOUNDARY: soft marketing claims have no claim_source anchor in the current generator; only hard contracts (tools/list + inputSchema) are anchored by snapshot_sha256.",
+    "BOUNDARY: a single qualified server does not imply a qualified composition. Tool-name collisions, auth domains, context growth and failure propagation are integration-level properties."
+  ],
+  "executed_at": "FIXTURE-NOT-A-REAL-TIMESTAMP",
+  "for_real_selection": false,
+  "mode": "MEASUREMENT_FIRST_V1",
+  "model_calls": 0,
+  "network_requests": 0,
+  "no_grade": true,
+  "no_rank": true,
+  "noise_band_pct": 0.3,
+  "principles": [
+    "P1 three layers + effort axis",
+    "P2 single identical setting",
+    "P3 protocol and hashes reported",
+    "P4 replay and strict verifier",
+    "P5 internal harness paired with author-independent set",
+    "P6 effort is a controlled axis",
+    "P7 blind review and losses",
+    "P8 fail-closed blanks and reproducibility",
+    "P9 noise band instead of ranking"
+  ],
+  "protocol": {
+    "executed_at": "FIXTURE-NOT-A-REAL-TIMESTAMP",
+    "fixed_suite_sha256": "42d8a5bf95c9ec6174a3c2e76ab46b53f0c10eb2a19d2ac6e6ca69ee835948a6",
+    "generator_version": "1.0.0",
+    "notes": "Synthetic evidence for rule-layer verification only.",
+    "runner_version": "fixture-runner-1.0",
+    "seed": 20261201
+  },
+  "qual_version": "1.0.0",
+  "recompute": "python tools/qualify.py --batch <batch.json> --out <dir>   # same inputs -> byte-identical report",
+  "report_sha256": "0930411e0ef7bf98e2487024691a68e7003d4da584b2a8c421fcd7513b82dc2d",
+  "requirement": {
+    "latency_p95_ms_max": 800,
+    "max_tool_calls": 20,
+    "notes": "Read-only retrieval agent; no write operations allowed.",
+    "required_capabilities": [
+      "search_docs"
+    ],
+    "side_effect_allowlist": [],
+    "spec_id": "AGENT-SPEC-EXAMPLE",
+    "spec_version": "0.1"
+  },
+  "simulated_fixture": true,
+  "suite": {
+    "n_cases": 18,
+    "path": "test_suites.json",
+    "sha256": "42d8a5bf95c9ec6174a3c2e76ab46b53f0c10eb2a19d2ac6e6ca69ee835948a6"
+  }
+}
