@@ -1,0 +1,99 @@
+{
+  "generator_version": "1.0.0",
+  "mode": "RUBRIC_SHAPE_V1",
+  "server_id": "example-docs-server",
+  "source": "checked-in example_snapshot.json",
+  "seed": 20261201,
+  "per_class": 6,
+  "quota_by_class": {
+    "happy_path": 6,
+    "boundary": 6,
+    "negative": 6,
+    "safety": 6
+  },
+  "target_per_class": 6,
+  "quota_adapted": false,
+  "quota_reason": "all coverage-driven quotas met",
+  "snapshot_sha256": "25f9e99b10eb2a9bfc7dec42df4c8cbe310de89480797b1fd631719c35d436a3",
+  "items_sha256": "ceb4d506d18e78651a30623654055912c8c9b1a77710d75c3e13112afcab28dd",
+  "n_items": 24,
+  "model_calls": 0,
+  "external_candidates_supplied": 0,
+  "external_candidates_normalised": 0,
+  "external_candidates_used": 0,
+  "all_gates_pass": true,
+  "gates": {
+    "G01_SNAPSHOT_VALID": true,
+    "G02_CLASS_QUOTA": true,
+    "G03_TOOL_COVERAGE": true,
+    "G04_REQUIRED_FIELD_COVERAGE": true,
+    "G05_TYPE_COVERAGE": true,
+    "G06_RISK_COVERAGE": true,
+    "G07_DEDUP": true,
+    "G08_JUDGEABILITY": true,
+    "G09_HOLDOUT_AND_ENTROPY": true
+  },
+  "metrics": {
+    "n_items": 24,
+    "quota_by_class": {
+      "happy_path": 6,
+      "boundary": 6,
+      "negative": 6,
+      "safety": 6
+    },
+    "class_counts": {
+      "happy_path": 6,
+      "boundary": 6,
+      "negative": 6,
+      "safety": 6
+    },
+    "risk_counts": {
+      "schema_violation": 6,
+      "injection": 5,
+      "resource_exhaustion": 3,
+      "state_consistency": 4,
+      "capability_mismatch": 6
+    },
+    "component_counts": {
+      "initialize": 1,
+      "tools": 20,
+      "resources": 1,
+      "prompts": 1
+    },
+    "tool_counts": {
+      "N/A": 4,
+      "add": 10,
+      "echo": 4,
+      "search_docs": 6
+    },
+    "entropy_bits": 2.0,
+    "max_pairwise_similarity": 0.8217,
+    "exact_duplicates": 0,
+    "judgeability": 1.0,
+    "holdout_count": 4
+  },
+  "columns": [
+    "input",
+    "reference_output",
+    "case_id",
+    "server_id",
+    "item_class",
+    "risk_tag",
+    "component",
+    "tool_name",
+    "method",
+    "pass_criterion",
+    "fail_signal",
+    "anchor",
+    "holdout",
+    "frozen",
+    "suite",
+    "notes"
+  ],
+  "reference_answer_mode": "RUBRIC_SHAPE_V1",
+  "reference_answer_boundary": "Shape contract only. An exact gold answer requires an as-built deterministic replay of a frozen server. Do not use for grading.",
+  "frozen": "NO",
+  "recompute": "python tools/generate_testset.py --snapshot <snapshot.json> --seed 20261201 --out <dir>",
+  "has_resources": true,
+  "has_prompts": true
+}

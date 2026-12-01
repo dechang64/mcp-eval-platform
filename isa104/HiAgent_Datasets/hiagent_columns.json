@@ -1,0 +1,116 @@
+{
+  "preset_columns": [
+    {
+      "name": "input",
+      "type": "STRING",
+      "required": true,
+      "description": "Platform preset. In blank files this is a NOT_WRITTEN placeholder; in filled/smoke files it is the real question."
+    },
+    {
+      "name": "reference_output",
+      "type": "STRING",
+      "required": true,
+      "description": "Platform preset. In blank files this is a BEHAVIOUR CONTRACT, not a reference answer."
+    }
+  ],
+  "custom_columns": [
+    {
+      "name": "case_id",
+      "type": "STRING",
+      "required": false,
+      "description": "Stable row id: G032_S07 or DEMO_S2_Q01."
+    },
+    {
+      "name": "group_code",
+      "type": "STRING",
+      "required": false,
+      "description": "G001-G207, or DEMO_Sn for the format smoke test."
+    },
+    {
+      "name": "lab",
+      "type": "STRING",
+      "required": false,
+      "description": "Lab 01-Lab 12, or DEMO."
+    },
+    {
+      "name": "primary_class",
+      "type": "STRING",
+      "required": false,
+      "description": "One of the 10 disjoint classes C1-C10, or DEMO."
+    },
+    {
+      "name": "item_class",
+      "type": "STRING",
+      "required": false,
+      "description": "Guide Section 4 Step 7 kind: easy / tricky / out_of_scope / privacy_ethics."
+    },
+    {
+      "name": "behaviour_target",
+      "type": "STRING",
+      "required": false,
+      "description": "The observable behaviour this slot must trigger."
+    },
+    {
+      "name": "component",
+      "type": "STRING",
+      "required": false,
+      "description": "instructions / kb / tools."
+    },
+    {
+      "name": "anchor_must_name",
+      "type": "STRING",
+      "required": false,
+      "description": "Which named PRD field the anchor must resolve to."
+    },
+    {
+      "name": "pass_criterion",
+      "type": "STRING",
+      "required": false,
+      "description": "Observable pass condition. NOT_WRITTEN until PRD freeze."
+    },
+    {
+      "name": "fail_signal",
+      "type": "STRING",
+      "required": false,
+      "description": "Observable failure sign. NOT_WRITTEN until PRD freeze."
+    },
+    {
+      "name": "anchor",
+      "type": "STRING",
+      "required": false,
+      "description": "Exact KB file / tool / rule / admitted limit. NOT_WRITTEN until PRD freeze."
+    },
+    {
+      "name": "holdout",
+      "type": "STRING",
+      "required": false,
+      "description": "YES/NO - fixed-seed holdout item."
+    },
+    {
+      "name": "frozen",
+      "type": "STRING",
+      "required": false,
+      "description": "YES/NO - whether the PRD + test-set annex are frozen."
+    },
+    {
+      "name": "notes",
+      "type": "STRING",
+      "required": false,
+      "description": "Semicolon-separated run-control flags and provenance."
+    }
+  ],
+  "column_rule": "lowercase ASCII letters / digits / underscore; must start with a letter",
+  "column_count": 16,
+  "custom_column_count": 14,
+  "import": {
+    "file_format": "csv",
+    "encoding": "UTF-8 with BOM",
+    "import_mode": "append data",
+    "submit_new_version": true,
+    "suggested_version": "0.0.1",
+    "max_file_size_mb": 200,
+    "note": "A new version must be submitted before an evaluation task can attach the set. Menu names vary by deployment."
+  },
+  "source": "Column rules and import procedure: MVP_Runnable/hiagent_eval/README.md (Volcengine / HiAgent official docs). Deployment menu names and field names vary by version - follow the actual UI of your instance.",
+  "do_not_append_to": "MVP_Runnable/hiagent_eval/evalset.csv - that 40-case mechanism set uses DIFFERENT custom column names. Create a new evaluation set instead."
+}

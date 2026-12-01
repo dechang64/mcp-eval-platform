@@ -1,0 +1,25 @@
+﻿sample,agent,criterion,weight,trial_raw_mark,low,high,band,confidence,weighted_contribution,rationale_or_note
+S1,MathPulse | Multi-Agent Demo (EN),Agent Design,0.35,82,78,86,Good,中高,28.7,功能真实跑通且答案带可回查引用；设计取舍（forced vs hybrid retrieval）有理由；但 Problem Coach 延迟 30–240s 且现场改用预跑结果，达不到 'fully reliable in live demo'；评估无量化基线，伦理未覆盖 bias / transparency / professional conduct。
+S1,MathPulse | Multi-Agent Demo (EN),Participation and Fluency,0.1,78,72,82,Good,中,7.8,演示段 spk0-4 各有独立分工，Q&A 段 spk0-4 全部发言（speaker_stats.json）；有主动轮次引导与他人观点承接。扣分在明显重复与自我修正（'we we we'、'can can can'）、长句破碎，未达 'speaks fluently at length with no noticeable effort'。
+S1,MathPulse | Multi-Agent Demo (EN),Grammar & Vocabulary,0.1,76,70,80,Good,中低,7.6,复杂结构（'What I like to highlight is…'）与专业词汇（hybrid retrieval / past-paper / course connection）齐备；语法错误频繁（'we choose to build'、'it can goes back'）但不减损理解。
+S1,MathPulse | Multi-Agent Demo (EN),Pronunciation,0.1,,,,NOT MARKED (audio not reviewed),low,,ASR intelligibility proxy only: 70-80 (mid 75); 仅凭 ASR 文本无法判断音素、韵律与可懂度；见边界声明第 1 条。
+S1,MathPulse | Multi-Agent Demo (EN),SUBTOTAL (3 marked criteria),0.55,,,,,,44.1,out of 55; Pronunciation excluded
+S1,MathPulse | Multi-Agent Demo (EN),REFERENCE TOTAL (proxy incl.),0.65,,,,indicative only,low,51.6,includes unlistened pronunciation proxy - NOT a grade
+S2,ISA104_lab3 / Self-study reservation system,Agent Design,0.35,84,80,88,Good（上段）,中高,29.4,四组中用户中心证据最具体且有场景级例子；答案真实可回查，并主动声明「可用性尚未核实」，属 concrete mitigation + 反幻觉设计。扣分：实时可用性确实未接、UGC 来源风险仅靠标注、评估仍为描述性、缺量化指标。
+S2,ISA104_lab3 / Self-study reservation system,Participation and Fluency,0.1,75,70,80,Good,中,7.5,演示段 5 个标签分工清楚，Q&A 有多人补充与追问式回答（'can you explain how you collect your materials'）。扣分：spk1 段落（01:09–02:16）多为碎片短句、像照提示词念；spk1 在 Q&A 段 0 次发言，但 spk6 可能是其分裂标签，故不据此判失败，列为人工复核项。
+S2,ISA104_lab3 / Self-study reservation system,Grammar & Vocabulary,0.1,72,66,76,Good（下缘）,中低,7.2, institutional regulations / availability / coordinator / prioritized / bilingual 等主题词汇较丰富；但句法破碎较多（'It contains a lot of all functions'、'The all rooms faces for student for students'），个别句子清晰度下降。
+S2,ISA104_lab3 / Self-study reservation system,Pronunciation,0.1,,,,NOT MARKED (audio not reviewed),low,,ASR intelligibility proxy only: 68-78 (mid 73); 仅凭 ASR 文本无法判断；中英混读（qiandao、小红书）属语码转换，不能当作发音错误。
+S2,ISA104_lab3 / Self-study reservation system,SUBTOTAL (3 marked criteria),0.55,,,,,,44.1,out of 55; Pronunciation excluded
+S2,ISA104_lab3 / Self-study reservation system,REFERENCE TOTAL (proxy incl.),0.65,,,,indicative only,low,51.4,includes unlistened pronunciation proxy - NOT a grade
+S3,Project Research Survey Assistant,Agent Design,0.35,80,76,84,Good,中高,28.0,功能有真实问卷输出且知识库文件可核对，技术取舍（temperature 分节点、Hit test、system prompt 硬约束）是四组最细；伦理五类逐条对应 rubric。扣分：用户中心几乎缺席（选题问卷 ≠ 用户需求验证，未谈目标用户多样性与可访问性），无真实用户测试，评估仍偏描述性，且自认输出只是 draft。
+S3,Project Research Survey Assistant,Participation and Fluency,0.1,70,64,76,Good / Satisfactory 边界,中低,7.0,演示段 4 个标签各讲一块，Q&A 有多人作答；但 spk2 Q&A 仅 1 次、spk4 标签把考官与学生混在一起，spk1 在 08:28–08:56 段落几乎不可解析，且全场 78 个短话轮（speaker_stats.json）显示拼接感强。
+S3,Project Research Survey Assistant,Grammar & Vocabulary,0.1,72,66,78,Good（下缘）,中低,7.2,专业词汇最丰富（double-barrel / respondents / confidentiality / endorsement / chunking），画面中 system prompt 英文书面表达质量高；但口语段落句法错误密集、部分不可解析。
+S3,Project Research Survey Assistant,Pronunciation,0.1,,,,NOT MARKED (audio not reviewed),low,,ASR intelligibility proxy only: 60-72 (mid 66); 08:28–08:56 的转写崩坏可能来自发音、远场拾音或引擎，三者无法区分；见边界声明第 1 条。
+S3,Project Research Survey Assistant,SUBTOTAL (3 marked criteria),0.55,,,,,,42.2,out of 55; Pronunciation excluded
+S3,Project Research Survey Assistant,REFERENCE TOTAL (proxy incl.),0.65,,,,indicative only,low,48.8,includes unlistened pronunciation proxy - NOT a grade
+S4,XJTLU Food Finder,Agent Design,0.35,71,66,76,Good（下缘）/ Satisfactory 边界,中,24.85,确实跑通并给出 5 家带地址的真实推荐；「信息变化快 → 弃 RAG 用插件」是有理由的设计判断；evaluation 诚实承认未做真实用户测试。扣分：伦理仅覆盖幻觉一类，用户中心薄，「add a prompt to train the LLM」等技术表述不准确，响应约 24 秒且 00:30–04:00 预览长时间空白，live demo 可靠性证据弱于其余三组。该分处于等级带边界，务必人工复核。
+S4,XJTLU Food Finder,Participation and Fluency,0.1,66,60,72,Satisfactory,中低,6.6,4 名标签在演示与 Q&A 两段都有发言（speaker_stats.json），满足轮次覆盖；但 spk2 占 33/60 话轮且技术演示段中英夹杂（'怎么说'、'那行，就呃'、'然后 she'）、停顿与自我打断密集，spk1 多次 '呃'，整体未达 Good 带 'speaks at length with little effort'。
+S4,XJTLU Food Finder,Grammar & Vocabulary,0.1,62,56,68,Satisfactory,中低,6.2,"词汇偏基础且重复（plugins 反复出现），复杂结构少；'It's a very authentic static knowledge base' 等搭配不当，'We did not train our model, so we only add a prompt to train the LLM' 语义混乱。"
+S4,XJTLU Food Finder,Pronunciation,0.1,,,,NOT MARKED (audio not reviewed),low,,ASR intelligibility proxy only: 58-70 (mid 64); 中英夹杂段可能源于发音 / 语流 / 拾音，无法从文本区分；见边界声明第 1 条。
+S4,XJTLU Food Finder,SUBTOTAL (3 marked criteria),0.55,,,,,,37.65,out of 55; Pronunciation excluded
+S4,XJTLU Food Finder,REFERENCE TOTAL (proxy incl.),0.65,,,,indicative only,low,44.05,includes unlistened pronunciation proxy - NOT a grade

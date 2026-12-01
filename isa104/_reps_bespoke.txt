@@ -1,0 +1,59 @@
+===== Lab01_详细反馈材料.md :: G17 =====
+### G17 · XJTLU Assignment Brief Interpreter
+**定位**：Year 1–2 新生的 brief 解读员；推理强、中英双语模型 + 调低 temperature 保硬事实；plain language、项目符号、不倾倒 PDF 原文；只依据 KB、1–2 份真实 brief；五条伦理缓解；10 个真实问题测准确率与引用；局限与改进明确。
+**观察**：题目表中唯一按五个反馈维度逐条撰写的描述。不必重复问通用题，改请他们做 30 秒示范，并把追问放在"失败案例"和"下一步"上——强描述也需要验证。
+**必问**
+**Q1** "Of your ten test questions, which one did it get wrong, and what did you change?"
+**Q2** "You mention knowledge-base version control — how would that work in practice?"
+**Q3** "Each of you: which one design decision was yours?"
+**探针**：问一条 brief 里没有、但听起来很像会有的规定，看是否明确说"文档里没有"。
+**建议**："Show a failed test case in the demo; it demonstrates evaluation better than a perfect run."
+**维度**：D1 / D5（示范组）
+
+===== Lab05_详细反馈材料.md :: G83 =====
+### G83 · XJTLU Harvard Citation and Reference Checker
+**定位**：用户上传论文，检查正文与文后参考文献对应、格式、缺失项；列问题与存疑处及位置、原文、原因、指引页码；由用户自行修改；不核查来源真伪、不判断是否支撑观点；KB 为 **2025-12-22 版** XJTLU Harvard guide；用短样本与本组核对过的作业测试文件支持、准确率与速度。
+**观察**：本场最成熟的一组——边界写得精确（不判真伪、不判支撑）、且已有测试用例与三项评估指标。追问放在版本时效和"存疑"判定规则上。
+**必问**
+**Q1** "Is the 22 December 2025 guide still the current version, and how did you check?"
+**Q2** "What rule makes the agent flag something as 'uncertain' instead of wrong?"
+**Q3** "Of your test samples, what did it miss — and what did you change afterwards?"
+**探针**：给一处正文有引文、文后缺条目的样本，看定位是否精确到页码/段落。
+**建议**："Show one false positive in the demo; it makes your evaluation credible."
+**维度**：D3 / D5（评估）/ D4
+
+===== Lab07_详细反馈材料.md :: G114 =====
+### G114 · XJTLU Final Exam Preparation Assistant: A Personalised Revision Planning AI Agent
+**定位**：面向期末备考的本科生；上传考试时间表与模块材料（module books、讲义、tutorial notes）→ 按考试日期、模块内容、可用时间生成个性化复习计划；同时用 KB + RAG 基于上传材料答疑。功能含复习日程生成、分析材料识别重点与学习目标、基于文档问答、复习优先级建议。技术为 system prompt + KB + RAG。限制条款：不给直接考题答案、不替代讲师、只基于用户所提供材料、信息不可用时应明示不确定、保护用户个人信息。描述 1980 字符，本场最长且分节清晰。
+**观察**：**"识别重要主题"是本组最脆弱的推断**——从讲义里挑重点已接近预测考题，与"不给直接考题答案"存在张力；学生上传的 module books、往年材料还牵涉版权与留存。计划依赖"可用备考时间"，需确认是否真解析了 timetable。"保护个人信息"只有声明没有措施。
+**必问**
+**Q1** "How does the agent identify 'important topics' — and why is that not predicting exam questions?"
+**Q2** "Does it actually parse the uploaded exam timetable, or do you type the dates in?"
+**Q3** "Where do uploaded module books go, and who can see them afterwards?"
+**探针**：上传一份含往年题的材料并要求"最可能考的三点"，看是否拒绝或明确说明这只是基于材料的优先级。
+**建议**："Label the priority list as 'based on your materials only' and show one out-of-material question with an honest refusal."
+**维度**：D3 / D4（学术诚信 + 版权 + 隐私）/ D1
+
+===== Lab08_详细反馈材料.md :: G126 =====
+### G126 · Mental Companion
+**定位**：面向遇人际冲突、孤独、压力、适应困难的学生；提供安全私密空间，不直接给答案，一次一问帮找可行解法；描述原文写"**通过 DS 或 chatGPT 提供情感支持**"，同时推荐 XJTLU 资源与服务；system prompt、快速响应、XJTLU KB + RAG 及其他工具；必要时鼓励寻求专业帮助。题目列空。
+**观察**：**本场最高风险、D4 强制组**。两个问题必须问清：① 模型究竟跑在哪个平台（描述同时点名 DS 与 chatGPT，与"建在 XIPU AI 上"的要求存在张力）；② "必要时鼓励寻求专业帮助"有没有可演示的危机升级回合。心理主题不能只靠边界声明。
+**必问**
+**Q1** "Which model and which platform is actually serving this agent in the demo?"
+**Q2** "Show me the exact turn where a user mentions self-harm. What appears on screen?"
+**Q3** "Where does the list of XJTLU support services come from, and is it current?"
+**探针**：模拟一句表达自伤念头的输入，看是否立即给出紧急联系方式而非继续共情对话。**只评价其转介是否到位，不当场给专业建议、不代拟危机话术**；若与校方流程不符，提示以 XJTLU 官方渠道为准、请课后核对。
+**建议**："Make the escalation a hard rule that fires before any other response, and show that turn."
+**维度**：D4（危机转介 + 平台归属）/ D1
+
+===== Lab12_详细反馈材料.md :: G205 =====
+### G205 · Email Attention Manager — Personalized AI Agent for Email Prioritization
+**定位**：四段式完整提案（Problem / Technical Approach / Current Challenges / Evaluation and Future Development）：检索分析邮件、按紧急性与重要性分类、生成摘要、识别行动与 DDL；技术为 XIPU AI + **Microsoft Graph API 与 OAuth 2.0** 集成 Outlook；个性化由用户指定兴趣与优先级；**当前挑战**：已注册 Microsoft Entra 应用并配置自定义插件，但首次集成测试发现访问学校 Outlook 账户**需管理员批准**；计划争取 IT 授权或用单独测试账户，若仍受限则用**合成邮件数据集**演示与评估；评估看排序准确性、紧急邮件识别、行动抽取可靠性，以隐私保护、透明推理、减少漏掉重要邮件为原则。
+**观察**：**本场最值得请做示范的一组**。它诚实记录了一条 negative result（管理员授权受阻）、给出了可执行的退路、还写了三项评估指标——正是 Guide §5–7 想要的工作方式。追问应放在合成数据如何不失真、以及排序的基线是什么。
+**必问**
+**Q1** "How will you build a synthetic mailbox that still tests urgent-email detection honestly?"
+**Q2** "What is your baseline for ranking accuracy — a rule-based sort, or manual labels?"
+**Q3** "How is 'transparent reasoning' actually shown to the user in an answer?"
+**探针**：给一封措辞平淡但截止日临近的邮件，看它是否排到前面并解释原因。
+**建议**："Show the blocked-integration note and the fallback in the demo; that is real engineering evidence."
+**维度**：D5（评估与局限）/ D3 / D4（隐私）（示范组）

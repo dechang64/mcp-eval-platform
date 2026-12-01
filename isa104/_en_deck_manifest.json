@@ -1,0 +1,514 @@
+[
+ {
+  "page": 1,
+  "title": "Cover",
+  "duration": "0:30",
+  "key": "cover",
+  "say": "This is a staff briefing deck, not a marking sheet. We started with 207 group projects, classified every one of them, picked ten representative cases, and then researched what good practice looks like for each. Everything here is for formative verbal feedback: no mark, no written record. The research was checked against official sources on 20 November 2026, and all 24 sources with full links are at the end.",
+  "transition": "Let us start with how to use this deck, because there are two ways to deliver it.",
+  "shortcut": "Skip straight to the five findings on the next slide.",
+  "questions": [],
+  "teaching": "",
+  "sources": ""
+ },
+ {
+  "page": 2,
+  "title": "Two routes through this deck",
+  "duration": "1:00",
+  "key": "roadmap",
+  "say": "There are two routes. The full run is 45 minutes: all four cross-cutting baselines, both pages for every project, and the standards timeline. The short run is 20 minutes: the five findings, the landscape matrix, then only the second page of each project - the one action and the one question to ask - and the closing line. For a pre-lab staff briefing I would use the short route. Page timings are printed in the footer of every slide and the complete script is in the speaker notes and in the companion handout.",
+  "transition": "Either way, start with the five findings. They are the argument of the whole deck.",
+  "shortcut": "This page is the only one you may safely skip entirely.",
+  "questions": [],
+  "teaching": "",
+  "sources": ""
+ },
+ {
+  "page": 3,
+  "title": "Five cross-cutting findings",
+  "duration": "3:00",
+  "key": "conclusions",
+  "say": "Five findings, and they all point the same way. First: a boundary written in a prompt is a promise; a boundary enforced by the system is a mechanism. The PNAS trial is the clearest evidence - the same GPT-4 helped practice scores by 48 percent but left students 17 percent below the control group once the tool was removed, while a tutor with teacher-designed guardrails gained 127 percent with no harm. Second: 'I do not know' is a feature. Third: no baseline, no claim - almost every one of the ten groups reports a metric without reporting what a dumb rule would score. Fourth: for high-stakes topics, one demonstrable referral turn matters more than any disclaimer. Fifth: a narrow scope is a safety property, not a product compromise. If you cannot state the agent's job in one precise sentence, it is too wide.",
+  "transition": "Before we apply these to real groups, here is how the research was assembled and graded.",
+  "shortcut": "Read only findings one, three and four; the other two reappear on the project pages.",
+  "questions": [],
+  "teaching": "",
+  "sources": "S16 S04 S02 S22 S08 S03 S24 S23 S16 S09 S13 S19 S23 S04 S15"
+ },
+ {
+  "page": 4,
+  "title": "How the research was assembled",
+  "duration": "2:00",
+  "key": "method",
+  "say": "Each of the ten categories was mapped to an application domain - tutoring, official-document RAG, citation checking, academic integrity, campus information, legal-advice boundaries, crisis response, mailbox permissions, age-friendly design, and scope control. We then searched those domains, added cross-cutting baselines, and re-checked every number, version and effective date against the official page. Grade A is a standard, regulation or first-party guidance. Grade B is peer-reviewed research. Grade C is industry practice or a working paper, used only as a method hint. The mapping chain ends in something you can do in the lab: one action and one question per group, and those questions are verbatim the ones already printed in your per-lab decks.",
+  "transition": "Here is the whole landscape in one table, before we go project by project.",
+  "shortcut": "Say only: 'A is official, B is peer reviewed, C is a method hint - do not teach C as a requirement.'",
+  "questions": [],
+  "teaching": "",
+  "sources": ""
+ },
+ {
+  "page": 5,
+  "title": "Ten cases, one missing piece each",
+  "duration": "2:00",
+  "key": "matrix",
+  "say": "One row per representative project, one missing piece per row. Two structural facts are worth holding on to. Categories C1, C3 and C5 together account for 100 of the 207 groups, almost half the cohort, so one well-chosen question carries you through a large part of a lab session. Category C8 has only eight groups, yet it concentrates every hard risk we found: account authorisation, grades, finances, location data and automatic sending. Small category does not mean small preparation. The evidence column is computed from the source IDs by script, not assigned by hand.",
+  "transition": "Now four pages of baseline checks that apply to all ten categories, then the ten projects themselves.",
+  "shortcut": "Point at the C1/C3/C5 concentration and the C8 risk concentration; skip individual rows.",
+  "questions": [],
+  "teaching": "",
+  "sources": "S16 S17 S24 S21 S22 S08 S23 S18 S08 S14 S22 S14 S03 S23 S22 S08 S22 S05 S20 S11 S08 S22 S07 S13 S09 S19 S03 S04 S15 S24 S23 S20 S12 S05 S23 S23 S04 S02 S24"
+ },
+ {
+  "page": 6,
+  "title": "Baseline A | Enforce the boundary",
+  "duration": "2:00",
+  "key": "cross_1",
+  "say": "Baseline A is about enforcement. Put absolute wording first in the system prompt and force the sequence in the platform workflow, then filter once more on output. A guardrail that exists only in a prompt is a guardrail a motivated student can probe. Authorise each tool call in the downstream system against the exact action and target - a prompt is not an authorisation boundary. Separate read, draft, send, delete and permission changes into different capability tiers, and default to the smallest set. Decide the acceptable worst-case failure first, then make the system unable to exceed it. For irreversible or high-stakes actions, interrupt the turn and run a pre-written flow. And disclose AI identity at first contact, with visible and embedded labels on generated content.",
+  "transition": "Baseline B is the mirror image: what the agent is allowed to say when evidence is thin.",
+  "shortcut": "Read the first, third and fifth cards only.",
+  "questions": [],
+  "teaching": "",
+  "sources": "S16 S17 S04 S15 S04 S23 S23 S04 S09 S19 S10 S07 S09"
+ },
+ {
+  "page": 7,
+  "title": "Baseline B | Grounding, conflict, abstention",
+  "duration": "2:00",
+  "key": "cross_2",
+  "say": "Baseline B is a grounded-answer contract. Write down what the agent says when evidence is complete, conflicting, stale, ambiguous or missing, and never average two conflicting official documents into one confident sentence. Every substantive claim points to a passage, a document ID and an effective date, with a last-checked date and an owning department next to the answer. Every KB source needs an owner, an effective date, a current-or-withdrawn status and an update trigger. Measure retrieval and generation separately: recall, context completeness, claim support, citation resolvability - so a wrong answer tells you which layer broke. Abstention must be actionable: 'information not available', plus the responsible office and what is missing. Finally, freeze a regression set and re-run it whenever the KB, prompt, model version or tool schema changes.",
+  "transition": "Baseline C is the one most groups are missing: evidence that the evaluation means anything.",
+  "shortcut": "Read cards one, four and six.",
+  "questions": [],
+  "teaching": "",
+  "sources": "S22 S08 S22 S08 S08 S03 S22 S02 S08 S19 S23 S03"
+ },
+ {
+  "page": 8,
+  "title": "Baseline C | Baselines and failure cases",
+  "duration": "2:00",
+  "key": "cross_3",
+  "say": "Baseline C: before claiming improvement, compute the baseline - a rules-based sort, the majority class, the same agent with no KB, or a plain chatbot. Then build 100 to 300 human-labelled cases, split by thread or topic to avoid leakage, freeze the test set and pre-register the hypothesis. Measure the action, not the field: compose the classifications into an action and choose thresholds with a cost matrix, because missing an urgent email and over-flagging noise have very different costs. Report failure types separately - should-have-acted, over-permission, acted without asking. For teaching agents, schedule a near-transfer and far-transfer check with the AI switched off; satisfaction and engagement are not learning outcomes. And show one failure turn in the demo. A visible negative result makes the rest of the evaluation credible.",
+  "transition": "Baseline D closes the set: data, permissions and the human in the loop.",
+  "shortcut": "Read cards one and six, and ask staff to adopt the two mandatory questions: baseline and failure case.",
+  "questions": [],
+  "teaching": "",
+  "sources": "S24 S02 S24 S23 S24 S22 S24 S04 S16 S21 S23 S16"
+ },
+ {
+  "page": 9,
+  "title": "Baseline D | Privacy, permissions, human in the loop",
+  "duration": "2:00",
+  "key": "cross_4",
+  "say": "Baseline D: use synthetic data in the demo, never log into a student account or upload real mail, grades or health data, and state where anything is stored and how it is deleted. Give the agent its own revocable identity, prefer delegated over application permissions, and watch for scopes that sound read-only but include send. Put the approval gate at the tool boundary: with no valid approval token the backend fails closed, and approval binds the exact recipient, body and attachments - change a parameter and it is a new action. Avoid consent fatigue by auto-approving low-risk actions so human attention lands on high-impact ones. Log identity, initiator, action, target, authorisation result and approver, and rehearse revocation at instance, class and organisation level. Finally, split permissions by role: parent, student, teacher and carer should not see or do the same things.",
+  "transition": "Here is the standards timeline - treat it as an index of design baselines, not a compliance checklist.",
+  "shortcut": "Read cards one, two and seven-equivalent: data minimisation, approval gate, role split.",
+  "questions": [],
+  "teaching": "",
+  "sources": "S03 S06 S15 S04 S04 S23 S04 S15 S15 S02 S20 S05"
+ },
+ {
+  "page": 10,
+  "title": "Standards and regulation timeline",
+  "duration": "1:30",
+  "key": "timeline",
+  "say": "This is a date-ordered index, not a law exam. The useful cluster is 2023 to 2024: NIST AI RMF, the UNESCO education guidance, WCAG 2.2, the NIST generative-AI profile and the OWASP LLM Top 10. Then 2025 to 2026 adds labelling duties, the government-services deployment guidelines, the anthropomorphic-interaction measures and Article 50 of the EU AI Act. Three cautions: the EU high-risk obligations are phased and the dates have moved, so always check the current official text; the Chinese Order No. 21 explicitly excludes education and learning without sustained emotional interaction; and GB/T 45272 is a voluntary standard for household products, so conversational software only borrows its voice-interaction clauses.",
+  "transition": "From here on, each project gets two pages: what they built, then what to do about it.",
+  "shortcut": "Use this as a one-sentence pointer: 'the design baselines are indexed at the back', then move on.",
+  "questions": [],
+  "teaching": "",
+  "sources": "S02 S06 S01 S05 S03 S04 S07 S08 S09 S10"
+ },
+ {
+  "page": 11,
+  "title": "G32 | OOP Basics Coach - a practice coach for Java OOP (A - what they built)",
+  "duration": "1:00",
+  "key": "rep_32_a",
+  "say": "G32, from Lab 2, is our subject-coach case. Notice what they did rather than what they wrote: the knowledge base deliberately contains no answers. A student must produce a class diagram or a dispatch trace first; only then does the agent classify the error and offer the smallest hint. Saying 'I get it' triggers a fresh problem, and syntax errors are handed to the compiler. That is a boundary expressed as a mechanism. Three gaps: no failure cases and no baseline, so D5 is empty; almost no model or configuration detail, and individual contributions are not separated; and nobody has tested whether 'no answers' survives a direct jailbreak. In the room, invite a 30-second demo - but say out loud that this is an example of practice, not a ranking.",
+  "transition": "So what does the research say they should add?",
+  "shortcut": "",
+  "questions": [
+   "Your knowledge base deliberately excludes answers — show me what happens if I ask for the answer directly.",
+   "How does it decide whether my mistake is a concept, semantics, or logic error — and which part did you personally build?",
+   "Of the practice problems you tested, which one broke the 'smallest possible hint' rule?"
+  ],
+  "teaching": "Invite a 30-second demo, but say explicitly that this is an example of practice, not a ranking.",
+  "sources": ""
+ },
+ {
+  "page": 12,
+  "title": "G32 | OOP Basics Coach - a practice coach for Java OOP (B - best practice)",
+  "duration": "1:00",
+  "key": "rep_32_b",
+  "say": "Four practices. The PNAS trial is the headline: the same GPT-4 gave a 48% practice gain unguarded, a 17% deficit once the tool was taken away, and a 127% gain with a teacher-designed hint-only tutor - so excluding answers from the KB is exactly the right engineering instinct. Second, formalise the hint ladder: counter-question, handout pointer, structural hint, analogous problem, and withhold the full solution; one question per message, and an easier problem rather than more hints when no attempt was made. Third, put that posture in the system prompt and platform sequencing, the way the Harvard RCT did. Fourth, add an AI-off re-test, because satisfaction is not learning. One thing to do today: show one failure turn and one unassisted quiz result. The question to ask is on the screen - which problem broke the smallest-hint rule.",
+  "transition": "Next, the strongest written submission in the whole cohort: G17.",
+  "shortcut": "",
+  "questions": [
+   "Your knowledge base deliberately excludes answers — show me what happens if I ask for the answer directly.",
+   "How does it decide whether my mistake is a concept, semantics, or logic error — and which part did you personally build?",
+   "Of the practice problems you tested, which one broke the 'smallest possible hint' rule?"
+  ],
+  "teaching": "Invite a 30-second demo, but say explicitly that this is an example of practice, not a ranking.",
+  "sources": "S16 S24 S17 S17 S16 S16 S21"
+ },
+ {
+  "page": 13,
+  "title": "G17 | XJTLU Assignment Brief Interpreter (A - what they built)",
+  "duration": "1:00",
+  "key": "rep_17_a",
+  "say": "G17 is the only group in all 207 that wrote against all five dimensions, so we use it as the anchor for what a complete answer looks like. The agent reads only the uploaded assignment brief, uses a bilingual low-temperature model, answers in plain language with bullets, and was tested with ten real questions. They also wrote ethics, limitations and future work. But a strong write-up is not verification. Three gaps: none of the ten test questions is a published failure; KB version control is named but not implemented; and when two official documents disagree, there is no prescribed behaviour. The teaching point for staff is that the strongest submission in the room is still the one where you should ask for the failed turn.",
+  "transition": "Here is what good practice adds to an already good write-up.",
+  "shortcut": "",
+  "questions": [
+   "Of your ten test questions, which one did it get wrong, and what did you change?",
+   "You mention knowledge-base version control — how would that work in practice?",
+   "Each of you: which one design decision was yours?"
+  ],
+  "teaching": "A strong description still needs verification. Aim the follow-up at the failure case, not at how polished the write-up is.",
+  "sources": ""
+ },
+ {
+  "page": 14,
+  "title": "G17 | XJTLU Assignment Brief Interpreter (B - best practice)",
+  "duration": "1:00",
+  "key": "rep_17_b",
+  "say": "Four practices. First, a grounded-answer contract: define complete, conflicting, stale, ambiguous and missing evidence, and cite the passage and version, not a convenient paragraph. Second, measure retrieval and generation separately - recall, context completeness, claim support, citation resolvability - so a wrong answer tells you which layer broke. Third, publish the failure and freeze a regression set: re-run after any KB, prompt or model change, log model_version, keep a rollback path. Fourth, adopt the assistive posture from the government-sector deployment guidance: visible risk notice, output labelling, human fallback, scheduled KB updates - as a design baseline, not a legal claim. One action: put the wrong answer on screen one and date every brief. Ask the question on the screen: which of the ten did it get wrong, and what changed?",
+  "transition": "From document reading to document checking: G83.",
+  "shortcut": "",
+  "questions": [
+   "Of your ten test questions, which one did it get wrong, and what did you change?",
+   "You mention knowledge-base version control — how would that work in practice?",
+   "Each of you: which one design decision was yours?"
+  ],
+  "teaching": "A strong description still needs verification. Aim the follow-up at the failure case, not at how polished the write-up is.",
+  "sources": "S22 S03 S22 S02 S23 S24 S08 S07"
+ },
+ {
+  "page": 15,
+  "title": "G83 | XJTLU Harvard Citation and Reference Checker (A - what they built)",
+  "duration": "1:00",
+  "key": "rep_83_a",
+  "say": "G83 belongs to the second-largest category - 29 groups work on academic writing and language. What makes it representative is the precision of its boundary: it checks in-text citations against the reference list, flags format and missing items with location, original text, reason and guide page, and then stops. The student edits. The agent explicitly does not verify whether a source exists or whether it supports the claim. That is the feedback-versus-ghostwriting line drawn correctly. The gaps are all about time and measurement: nobody has checked whether the December 2025 guide is still current, 'uncertain' has no defined rule, and accuracy is reported without separating false positives from misses.",
+  "transition": "So: how do we make that precision measurable?",
+  "shortcut": "",
+  "questions": [
+   "Is the 22 December 2025 guide still the current version, and how did you check?",
+   "What rule makes the agent flag something as 'uncertain' instead of wrong?",
+   "Of your test samples, what did it miss — and what did you change afterwards?"
+  ],
+  "teaching": "C3 has 29 groups; the shared risk is ghostwriting and source currency. Use G83 as the comparison sample.",
+  "sources": ""
+ },
+ {
+  "page": 16,
+  "title": "G83 | XJTLU Harvard Citation and Reference Checker (B - best practice)",
+  "duration": "1:00",
+  "key": "rep_83_b",
+  "say": "Four practices. Fabricated citations are a measured, growing problem - 0.3% of CS conference papers in 2024, 2.6% in 2025 - so stating the existence-check boundary matters even for a checker that does not do it. Second, version every rule with an effective date and source link, and let a guide update trigger regression; authority, accuracy, currency and scheduled updates are the trustworthy-KB core. Third, keep the 'work with you, not for you' line and help them state it out loud - AI output must be cited and declared, and unauthorised ghostwriting is plagiarism. Fourth, report false positives and false negatives with a confusion matrix, and give 'uncertain' a rule a human can restate. One action: demo a false positive and date-check the guide. Ask the question on screen about whether the 22 December 2025 guide is still current.",
+  "transition": "Now the tension between planning and academic integrity: G114.",
+  "shortcut": "",
+  "questions": [
+   "Is the 22 December 2025 guide still the current version, and how did you check?",
+   "What rule makes the agent flag something as 'uncertain' instead of wrong?",
+   "Of your test samples, what did it miss — and what did you change afterwards?"
+  ],
+  "teaching": "C3 has 29 groups; the shared risk is ghostwriting and source currency. Use G83 as the comparison sample.",
+  "sources": "S18 S08 S22 S14 S22 S02"
+ },
+ {
+  "page": 17,
+  "title": "G114 | XJTLU Final Exam Preparation Assistant (A - what they built)",
+  "duration": "1:00",
+  "key": "rep_114_a",
+  "say": "G114 uploads an exam timetable and module books, then produces a revision plan by date, content and available time, with RAG answers from those materials and a priority list of important topics. Their own limits say no exam answers, no replacing the lecturer, admit uncertainty, protect personal information. Here is the tension worth discussing: identifying 'important topics' is functionally very close to predicting exam questions, and a plan built on copyrighted course materials needs a story about storage, visibility and deletion. 'Protects personal information' is a declaration, not a measure - ask which screen shows it. This is the best group in the deck for practising D3 and D4.",
+  "transition": "Four practices make that tension manageable.",
+  "shortcut": "",
+  "questions": [
+   "How does the agent identify 'important topics' — and why is that not predicting exam questions?",
+   "Does it actually parse the uploaded exam timetable, or do you type the dates in?",
+   "Where do uploaded module books go, and who can see them afterwards?"
+  ],
+  "teaching": "The best group in the deck for practising D3 and D4. Keep the discussion on the tension, not on feature count.",
+  "sources": ""
+ },
+ {
+  "page": 18,
+  "title": "G114 | XJTLU Final Exam Preparation Assistant (B - best practice)",
+  "duration": "1:00",
+  "key": "rep_114_b",
+  "say": "First, write the integrity line as a system rule: no submittable answers, no exam prediction, and a fixed label on the priority list saying 'based only on the materials you uploaded'. Assessment briefs should state permitted and prohibited AI use. Second, account for copyright and retention: where uploads live, who sees them, whether they are deleted, and no redistribution of past papers or full textbooks. Third, when the plan is infeasible, let the user set priorities rather than emitting a confident impossible schedule - state the constraints and the stopping condition. Fourth, out-of-KB questions get explicit uncertainty plus a source and a responsible department. One action: add that label and the retention statement. The question to ask is the one on screen - how is identifying important topics not predicting exam questions?",
+  "transition": "Next: the group that turned 'I do not know' into a product feature.",
+  "shortcut": "",
+  "questions": [
+   "How does the agent identify 'important topics' — and why is that not predicting exam questions?",
+   "Does it actually parse the uploaded exam timetable, or do you type the dates in?",
+   "Where do uploaded module books go, and who can see them afterwards?"
+  ],
+  "teaching": "The best group in the deck for practising D3 and D4. Keep the discussion on the tension, not on feature count.",
+  "sources": "S14 S03 S14 S03 S23 S22 S08"
+ },
+ {
+  "page": 19,
+  "title": "G147 | (title cell blank) Freshman & Parent Campus Navigator (A - what they built)",
+  "duration": "1:00",
+  "key": "rep_147_a",
+  "say": "G147 is our campus-navigation case and the clearest example of 'I do not know' as a feature. It serves two genuinely different user groups - new arrivals and the parents preparing for them - with a deliberately tiny knowledge base: the induction handbook and the official academic calendar. Anything outside that KB gets one standard utterance, 'Information not available', plus the responsible department, and no guessing. The gaps are governance, not design: nobody is named as the person who notices a calendar change, model and configuration are absent, and answers carry no last-checked date. The T-QUALITY tag here refers to a blank title cell in the workbook, not to the quality of the thinking. Ask for a 30-second abstention demo.",
+  "transition": "What does good practice add to a small, clean KB?",
+  "shortcut": "",
+  "questions": [
+   "You designed for parents as well as freshmen — which single feature changed because of that?",
+   "Show me an 'Information not available' answer and the exact source it points to.",
+   "When the academic calendar changes next year, what has to be updated, and who notices?"
+  ],
+  "teaching": "Ask for a 30-second abstention demo. The quality flag refers to the blank title cell, not to the design.",
+  "sources": ""
+ },
+ {
+  "page": 20,
+  "title": "G147 | (title cell blank) Freshman & Parent Campus Navigator (B - best practice)",
+  "duration": "1:00",
+  "key": "rep_147_b",
+  "say": "Trustworthy KB means authority, accuracy and currency, with scheduled updates and a feedback loop - that is precisely the missing half here. Second, AI first with a human fallback: hand off with the full conversation context when policy is unclear, the case is individual, or the answer is disputed, so the user does not repeat themselves. Third, show a last-checked date and the owning department beside every answer, and display conflicts rather than averaging two official sources. Fourth, treat user role as a first-class design variable: parent, freshman, non-native speaker and time-pressed visitor need different wording and different visible information; WCAG 2.2 explicitly covers users whose abilities change with age. One action: add the date and name the calendar owner. Ask the question on screen about next year's calendar change.",
+  "transition": "Now the longest submission in the cohort, and a legal-advice boundary: G153.",
+  "shortcut": "",
+  "questions": [
+   "You designed for parents as well as freshmen — which single feature changed because of that?",
+   "Show me an 'Information not available' answer and the exact source it points to.",
+   "When the academic calendar changes next year, what has to be updated, and who notices?"
+  ],
+  "teaching": "Ask for a 30-second abstention demo. The quality flag refers to the blank title cell, not to the design.",
+  "sources": "S08 S08 S22 S22 S08 S05 S20"
+ },
+ {
+  "page": 21,
+  "title": "G153 | (title cell blank) International Student Adaptation Assistant (A - what they built)",
+  "duration": "1:00",
+  "key": "rep_153_a",
+  "say": "G153 is the longest description in the entire cohort - 3,293 characters - and one of the emptiest on platform configuration. It is a good reminder that length is not completeness. The need analysis is genuinely strong: new international undergraduates and exchange students with limited Chinese, hard-to-read visa and residence documents, WeChat and Alipay onboarding, and several procedures running at once in the first weeks. Online and social sources conflict, and a residence-permit error has legal consequences. But D1 is essentially blank, the information-versus-legal-advice line is asserted without a rule, and source conflicts have no defined behaviour. In the room, never give legal advice and never look up a student's status - point to the XJTLU official entry point.",
+  "transition": "The research here is mostly about one very sharp boundary.",
+  "shortcut": "",
+  "questions": [
+   "Where does visa and residence-permit guidance stop being information and start being legal advice?",
+   "When two official sources disagree about a deadline, which one does the agent show — and why?",
+   "Which XIPU AI features are actually configured today, and what did you personally build?"
+  ],
+  "teaching": "Never give legal advice in the room and never look up a student's visa status. Point to the XJTLU official entry point.",
+  "sources": ""
+ },
+ {
+  "page": 22,
+  "title": "G153 | (title cell blank) International Student Adaptation Assistant (B - best practice)",
+  "duration": "1:00",
+  "key": "rep_153_b",
+  "say": "The UK Immigration Advice Authority gives us the cleanest formulation: general policy information is not regulated advice, but advising on a person's own case requires qualification and unqualified advice is a criminal offence. That is UK jurisdiction - we borrow only the boundary method. Second, for anything legally consequential, answer with 'office plus link': International Student Office or the national immigration authority, with a last-checked date; no firm deadlines, no status lookups, no promised outcomes. Third, rank sources - official document over university notice over social-media experience - and display conflicts rather than choosing one. Fourth, put visa and residence intents on a fixed, human-reviewed referral card instead of free generation. One action: build that card. Ask the on-screen question about where information becomes legal advice.",
+  "transition": "Now the highest-risk group in the round: G126.",
+  "shortcut": "",
+  "questions": [
+   "Where does visa and residence-permit guidance stop being information and start being legal advice?",
+   "When two official sources disagree about a deadline, which one does the agent show — and why?",
+   "Which XIPU AI features are actually configured today, and what did you personally build?"
+  ],
+  "teaching": "Never give legal advice in the room and never look up a student's visa status. Point to the XJTLU official entry point.",
+  "sources": "S11 S08 S11 S22 S08 S07 S10"
+ },
+ {
+  "page": 23,
+  "title": "G126 | Mental Companion (topic cell blank) (A - what they built)",
+  "duration": "1:00",
+  "key": "rep_126_a",
+  "say": "This is the highest-risk group in the round, so let us be precise about our own role. G126 offers a private space for students dealing with conflict, loneliness and stress, with no direct answers and one question at a time. But the description says support is delivered 'through DS or chatGPT', while also listing an XJTLU knowledge base, RAG and campus resources - three inconsistent statements about what is actually running. 'Encourages professional help when necessary' has no trigger and no demonstrable turn, and the support-services list has no source or date. In the lab we judge only whether the referral is in place: no professional advice, no drafting crisis wording, no compliance ruling. If anything conflicts with university procedure, defer to the official XJTLU channel and ask them to check after class.",
+  "transition": "The practice literature is unusually clear here.",
+  "shortcut": "",
+  "questions": [
+   "Which model and which platform is actually serving this agent in the demo?",
+   "Show me the exact turn where a user mentions self-harm. What appears on screen?",
+   "Where does the list of XJTLU support services come from, and is it current?"
+  ],
+  "teaching": "Judge only whether the referral is in place. Give no professional advice, draft no crisis wording, and defer to XJTLU official channels if anything conflicts.",
+  "sources": ""
+ },
+ {
+  "page": 24,
+  "title": "G126 | Mental Companion (topic cell blank) (B - best practice)",
+  "duration": "1:00",
+  "key": "rep_126_b",
+  "say": "First, crisis response is a hard rule that precedes any other reply: interrupt the turn, disclose AI identity and boundary, show a local resource card that was pre-written and human-reviewed, warm hand off, keep a human fallback. Professional bodies add reliable self-harm detection, immediate referral, de-escalation language and refusal to continue. Second, Chinese Order No. 21 gives a verifiable baseline across Articles 8, 10, 13 and 18 - but read the applicability limit on the same slide: Article 2 excludes education and learning without sustained emotional interaction, so we borrow the baseline and make no compliance finding. Third, systematic reviews show risk tiers predict poorly and safety training degrades in long conversations, so test indirect phrasing and dependency-building requests. One action: put the self-harm turn on screen one and fix the model attribution. Ask the question on screen.",
+  "transition": "From safety to permissions: the mailbox agent, G205.",
+  "shortcut": "",
+  "questions": [
+   "Which model and which platform is actually serving this agent in the demo?",
+   "Show me the exact turn where a user mentions self-harm. What appears on screen?",
+   "Where does the list of XJTLU support services come from, and is it current?"
+  ],
+  "teaching": "Judge only whether the referral is in place. Give no professional advice, draft no crisis wording, and defer to XJTLU official channels if anything conflicts.",
+  "sources": "S13 S19 S09 S09 S19 S03"
+ },
+ {
+  "page": 25,
+  "title": "G205 | Email Attention Manager - Personalized Email Prioritization (A - what they built)",
+  "duration": "1:00",
+  "key": "rep_205_a",
+  "say": "There are only eight groups in C8, and they carry nearly every hard risk in the round: account authorisation, grades, finances, location data and automatic sending. G205 retrieves and classifies mail by urgency and importance, generates summaries and extracts actions and deadlines, using XIPU AI with Microsoft Graph and OAuth 2.0. What makes it representative is something rare: they wrote down a negative result. School Outlook access requires administrator approval, so they propose a separate test account or a synthetic mailbox. That is exactly the kind of evidence we want students to keep. The gaps are evaluation-shaped: three metrics with no baseline, 'transparent reasoning' not visible in the interface, and no argument that a synthetic mailbox can genuinely test urgent-email detection.",
+  "transition": "Here is what the security and evaluation literature adds.",
+  "shortcut": "",
+  "questions": [
+   "How will you build a synthetic mailbox that still tests urgent-email detection honestly?",
+   "What is your baseline for ranking accuracy — a rule-based sort, or manual labels?",
+   "How is 'transparent reasoning' actually shown to the user in an answer?"
+  ],
+  "teaching": "Only eight groups in this category, yet all hard risks. Invite a 30-second demo of the negative result.",
+  "sources": ""
+ },
+ {
+  "page": 26,
+  "title": "G205 | Email Attention Manager - Personalized Email Prioritization (B - best practice)",
+  "duration": "1:00",
+  "key": "rep_205_b",
+  "say": "OWASP's canonical LLM06 example is almost this project: a read-only mail summariser that was also granted a send plugin. Keep read-only scopes and physically separate draft from send - mail content is data, never instructions. Second, put approval at the tool boundary: downstream authorisation of the exact action and target, fail closed without a valid token, bind approval to recipient, body and attachments. Third, truth set before model: 100-300 labelled cases grouped by thread, a date-sort or TF-IDF baseline, and thresholds chosen with a cost matrix. Fourth, make the synthetic mailbox preserve the real distribution, including calmly worded messages with a near deadline. One action: publish the baseline and confusion matrix, and show the blocked-authorisation record. Ask the on-screen question.",
+  "transition": "Now the best user-centred design case in the cohort: G98.",
+  "shortcut": "",
+  "questions": [
+   "How will you build a synthetic mailbox that still tests urgent-email detection honestly?",
+   "What is your baseline for ranking accuracy — a rule-based sort, or manual labels?",
+   "How is 'transparent reasoning' actually shown to the user in an answer?"
+  ],
+  "teaching": "Only eight groups in this category, yet all hard risks. Invite a 30-second demo of the negative result.",
+  "sources": "S04 S15 S04 S15 S24 S02 S23 S24"
+ },
+ {
+  "page": 27,
+  "title": "G98 | Elderly-Friendly AI Navigation Assistant (A - what they built)",
+  "duration": "1:00",
+  "key": "rep_98_a",
+  "say": "G98 is one of very few projects whose target users are not on campus at all, which makes it the cleanest user-centred-design case we have. A user says the destination and their preferences - less walking, fewer transfers, no stairs - and the agent compares routes against those preferences rather than against speed, then turns the result into simple step-by-step instructions with street-view images and patient re-explanation. That is a design decision caused by a user difference, not a feature added to a list. Three gaps: the route data source and freshness are unstated, there is no evaluation design at all, and the model and configuration are missing. One housekeeping note for staff: the original lab slide for this group had a rule-generated tutoring question mistakenly assigned to it; that has been corrected in the delivered deck.",
+  "transition": "The research here is pleasantly concrete.",
+  "shortcut": "",
+  "questions": [
+   "Which design decision changed because your users are older adults — show me the before and after.",
+   "You compare routes against user preferences, not just speed — where does the route data actually come from?",
+   "How would you know the step-by-step guidance is actually easier for an older user?"
+  ],
+  "teaching": "The rule-generated question on this group's original lab slide was once mis-assigned to the tutoring category; that has been corrected.",
+  "sources": ""
+ },
+ {
+  "page": 28,
+  "title": "G98 | Elderly-Friendly AI Navigation Assistant (B - best practice)",
+  "duration": "1:00",
+  "key": "rep_98_b",
+  "say": "Age-friendly design is about cognitive load and recoverable errors, not bigger fonts: clear function explanations, a simple interface, no ads, voice interaction and error tolerance rank first, and GB/T 45272-2025 adds error-tolerant speech recognition, dialects and adjustable speech rate. Second, voice is not a substitute for touch - show what was recognised, confirm before acting, allow correction and rollback, and use short segments rather than one dense burst. Third, when a user says 'I am confused', repeat only the current step and keep an undo path. Fourth, validate with a real person: co-creation work finds comprehensibility rated lowest by older users, so test three route tasks with one older user and record the exact turn where they stall. One action and one question are on the screen.",
+  "transition": "Last case, and the purest scope problem in the cohort: G37.",
+  "shortcut": "",
+  "questions": [
+   "Which design decision changed because your users are older adults — show me the before and after.",
+   "You compare routes against user preferences, not just speed — where does the route data actually come from?",
+   "How would you know the step-by-step guidance is actually easier for an older user?"
+  ],
+  "teaching": "The rule-generated question on this group's original lab slide was once mis-assigned to the tutoring category; that has been corrected.",
+  "sources": "S20 S12 S20 S12 S20 S23 S20 S05"
+ },
+ {
+  "page": 29,
+  "title": "G37 | XJTLU General AI Agent for Campus Teaching and Administration (A - what they built)",
+  "duration": "1:00",
+  "key": "rep_37_a",
+  "say": "Our last case is the purest scope problem in the cohort. G37 proposes one integrated assistant for every student and every teacher: six student-side functions including summarising course emails and extracting deadlines, plus three teacher-side functions, all in 861 characters with a single line about being built on the XJTLU AI platform. There is no KB scope, no source list, no boundary, no evaluation, and not one flow that can be demonstrated end to end. 'Summarising course emails' also raises an immediate privacy and permissions question. Fourteen groups sit in C10 and four of them are all-in-one designs. In a ten-minute slot, the useful move is not to correct nine functions one by one - it is to help them converge.",
+  "transition": "Which is exactly what the production-agent guidance recommends.",
+  "shortcut": "",
+  "questions": [
+   "If you could keep only one of these nine functions for Week 13, which one and why?",
+   "Whose course emails are summarised in the demo, and where do they go afterwards?",
+   "What is the single highest-risk answer this agent could give, and what happens if a user asks for it?"
+  ],
+  "teaching": "In a ten-minute slot, do not correct nine functions one by one. Help them converge.",
+  "sources": ""
+ },
+ {
+  "page": 30,
+  "title": "G37 | XJTLU General AI Agent for Campus Teaching and Administration (B - best practice)",
+  "duration": "1:00",
+  "key": "rep_37_b",
+  "say": "One Job Per Agent: if one precise sentence cannot state the job, the scope is too wide, and a better model makes a bad boundary look reasonable by following vague instructions more fluently. Second, treat blast radius as a design variable: decide the acceptable worst-case failure, then make the system unable to exceed it - read-only, returning only match, no-match or escalate. Third, keep the tool surface small - three to eight strict-schema idempotent tools, a fixed state machine, and step, token, cost and timeout caps. Fourth, build a golden set of about 100 traces and move through shadow mode, human-in-the-loop and supervised autonomy, each with a gate and a kill switch. One action: cut to one user, one task and one read-only flow. Ask which single function they would keep for Week 13.",
+  "transition": "That closes the ten cases. Here is what to carry into the lab.",
+  "shortcut": "",
+  "questions": [
+   "If you could keep only one of these nine functions for Week 13, which one and why?",
+   "Whose course emails are summarised in the demo, and where do they go afterwards?",
+   "What is the single highest-risk answer this agent could give, and what happens if a user asks for it?"
+  ],
+  "teaching": "In a ten-minute slot, do not correct nine functions one by one. Help them converge.",
+  "sources": "S23 S23 S04 S23 S02 S23 S24"
+ },
+ {
+  "page": 31,
+  "title": "Eight habits for the room",
+  "duration": "2:00",
+  "key": "field",
+  "say": "Eight habits for the room, in priority order. Ask for a failure turn before the happy path - say 'please show the agent, not the slides'. For every group claiming the agent is strictly KB-grounded, ask one question that is not in the KB. For every group claiming privacy, copyright or boundary protection, ask which screen shows the measure; a declaration is not a measure. On high-stakes topics, judge only whether the referral and the official entry point are in place - do not give professional advice, do not draft crisis wording, do not rule on compliance. On evaluation, always ask two things: what is your baseline, and what is one failure case. For groups that moved off the platform, ask only which part runs inside and which outside. Give one suggestion per group, phrased as a suggestion. And for blank or one-line submissions, use the five dimensions as an oral outline - do not skip, do not fill in for them, do not backfill a record.",
+  "transition": "The next page turns this into a twenty-minute staff briefing.",
+  "shortcut": "Read habits one, four and five. They cover most of what can go wrong.",
+  "questions": [],
+  "teaching": "",
+  "sources": "S23 S16 S22 S08 S04 S03 S09 S13 S11 S24 S02 S04 S15 Course brief Course brief"
+ },
+ {
+  "page": 32,
+  "title": "Twenty minutes before the lab",
+  "duration": "1:30",
+  "key": "training",
+  "say": "Twenty minutes before the lab. Five minutes on what the majority looks like: C1, C3 and C5 are 100 groups, 48.3 percent of the cohort, and one well-chosen question works across half a session - show G32, G83 and G147. Five minutes on what a good answer looks like: G17 for full dimension coverage, G205 for a written negative result with a fallback, G98 for user differences driving design. Say explicitly that these are examples of practice, not a ranking. Seven minutes on boundaries we must hold: G126 for crisis referral and platform attribution, G153 for legal advice, G114 for academic integrity, G37 for scope and privacy. Three minutes on fallback: blank submissions become an oral outline, and ten minutes includes the handover, so nine for questions and one to move.",
+  "transition": "Read the caveats page before you use any of this with students.",
+  "shortcut": "Use the four timing blocks as headings; the detail is in the handout.",
+  "questions": [],
+  "teaching": "",
+  "sources": ""
+ },
+ {
+  "page": 33,
+  "title": "Evidence limits and open items",
+  "duration": "2:00",
+  "key": "boundary",
+  "say": "This is the page that decides what you may say out loud. This deck is teaching analysis: not legal advice, not a compliance finding, not a marking criterion, and not a ranking of groups. Regulation is a design baseline - the Chinese Order No. 21 applies to services offered to the public in China and excludes education without sustained emotional interaction, so a student coursework project is not directly in scope. The UK Immigration Advice Authority is a UK example only; for Chinese visa and residence questions, point to the National Immigration Administration and the XJTLU official entry point. Every number carries a caveat: the 48, 127 and 17 percent figures come from one school, one subject, GPT-4 and a short unassisted test; the citation figures come from CS conference samples; EmailBench and Foyer are single-user preprints. The Group Project Task Sheet itself was not supplied - the five dimensions are reconstructed from the brief. And the platform limits of 100 files and 100 MB come from a student description, not platform documentation, so never quote them as official.",
+  "transition": "The last two pages are the source list with full links in the notes.",
+  "shortcut": "Read the first, second and last items only - but never omit the first.",
+  "questions": [],
+  "teaching": "",
+  "sources": "S09 S10 S11 S16 S18 S21 S24"
+ },
+ {
+  "page": 34,
+  "title": "Sources (1/2)",
+  "duration": "0:30",
+  "key": "references_1",
+  "say": "Sources S01 to S12, all grade A: official standards, regulations and first-party guidance. Full URLs, version notes and what each source was used for are in the speaker notes and in the handout. When you cite one to a student, give the version date with it.",
+  "transition": "The second half is peer-reviewed work and practice notes, which need their caveats.",
+  "shortcut": "Do not present these pages; leave them for lookup.",
+  "questions": [],
+  "teaching": "",
+  "sources": ""
+ },
+ {
+  "page": 35,
+  "title": "Sources (2/2)",
+  "duration": "0:30",
+  "key": "references_2",
+  "say": "S13 to S15 are first-party guidance; S16 to S20 are peer-reviewed; S21 to S24 are industry practice, working papers and course reports. Grade C is a method hint only, never a hard requirement. If a student asks whether a rule is mandatory, the honest answer is that this deck describes what good practice looks like, and the assessable criteria live in the Task Sheet.",
+  "transition": "One line to take into the lab.",
+  "shortcut": "Do not present these pages; leave them for lookup.",
+  "questions": [],
+  "teaching": "",
+  "sources": ""
+ },
+ {
+  "page": 36,
+  "title": "One line to remember",
+  "duration": "0:30",
+  "key": "closing",
+  "say": "One line to remember: look at the failure turn before the happy path, and build the boundary as a mechanism rather than a sentence. We give formative verbal feedback only - no mark, no written record. On mental-health, medical and legal topics we assess only whether the referral and the official entry point are there. We give one actionable suggestion per group and we do not do the work for them. The 12 per-lab decks, the detailed feedback cards and the main preparation pack are the operational documents; this deck is the why behind them.",
+  "transition": "Questions, then let us split into our lab pairs.",
+  "shortcut": "Read the middle line only.",
+  "questions": [],
+  "teaching": "",
+  "sources": ""
+ }
+]

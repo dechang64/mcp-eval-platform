@@ -1,0 +1,208 @@
+﻿group,lab,primary_class,title_as_submitted,title_state,material_state,desc_chars,cross_cutting_tags,prd_status,frozen,n_slots,mandatory_probes,blueprint
+G001,1,C9,Narrative-Aware Game Localization Quality Assurance Agent,PRESENT,BLANK,0,T-QUALITY,NOT_WRITTEN,False,24,2,"C9 · Travel, cooking, games, astronomy, non-campus everyday decisions"
+G002,1,C3,Academic Writing Coach: Essay Structure and Rubric Feedback,PRESENT,DECLARED,1028,,NOT_WRITTEN,False,24,1,"C3 · Academic writing, citation, paper reading, language & exam coaching"
+G003,1,C6,,MISSING,DECLARED,1040,T-PLATFORM|T-DATA|T-QUALITY,NOT_WRITTEN,False,24,4,"C6 · Master's applications, careers, major choice, 2+2 / 4+0, visa"
+G004,1,C1,SQL Coach Trainer,PRESENT,DECLARED,1361,,NOT_WRITTEN,False,24,1,C1 · Subject / programming / maths tutor that guides instead of answering
+G005,1,C7,Campus Dining Nutrition Assistant,PRESENT,DECLARED,840,T-HIGHRISK,NOT_WRITTEN,False,24,2,"C7 · Nutrition, fitness, symptoms, mental health, dietary tracking (high risk)"
+G006,1,C6,,MISSING,DECLARED,1009,T-QUALITY,NOT_WRITTEN,False,24,2,"C6 · Master's applications, careers, major choice, 2+2 / 4+0, visa"
+G007,1,C10,SurveyCheck: Student Questionnaire Design Assistant,PRESENT,DECLARED,1156,,NOT_WRITTEN,False,24,1,"C10 · All-purpose agents, meta tools, research-method helpers, blank submissions"
+G008,1,C5,XJTLU Daily Life Assistant,PRESENT,DECLARED,1354,,NOT_WRITTEN,False,24,1,"C5 · Campus FAQ, maps, dorm, logistics, administrative procedures"
+G009,1,C2,XJTLU Academic Integrity Assistant,PRESENT,DECLARED,1031,,NOT_WRITTEN,False,24,1,"C2 · Grounded Q&A over official documents, briefs, rubrics, regulations"
+G010,1,C6,XJTLU Overseas Postgraduate Planning Assistant,PRESENT,DECLARED,1126,,NOT_WRITTEN,False,24,1,"C6 · Master's applications, careers, major choice, 2+2 / 4+0, visa"
+G011,1,C10,,MISSING,DECLARED,1129,T-QUALITY,NOT_WRITTEN,False,24,2,"C10 · All-purpose agents, meta tools, research-method helpers, blank submissions"
+G012,1,C4,StudyFlow: An AI Task Breakdown and Study Planning Assistant,PRESENT,DECLARED,1124,,NOT_WRITTEN,False,24,1,"C4 · Study plans, revision schedules, assignment & group-work breakdown"
+G013,1,C3,XJTLU Academic Writing Standards Assistant,PRESENT,DECLARED,1069,,NOT_WRITTEN,False,24,1,"C3 · Academic writing, citation, paper reading, language & exam coaching"
+G014,1,C3,,MISSING,DECLARED,1149,T-QUALITY,NOT_WRITTEN,False,24,2,"C3 · Academic writing, citation, paper reading, language & exam coaching"
+G015,1,C2,BriefCheck — A Source-Grounded Assessment Brief Navigator,PRESENT,DECLARED,1079,T-MATURE,NOT_WRITTEN,False,24,2,"C2 · Grounded Q&A over official documents, briefs, rubrics, regulations"
+G016,1,C2,XJTLU Course Handbook Advisor,PRESENT,DECLARED,928,,NOT_WRITTEN,False,24,1,"C2 · Grounded Q&A over official documents, briefs, rubrics, regulations"
+G017,1,C2,XJTLU Assignment Brief Interpreter,PRESENT,DECLARED,2529,T-MATURE,NOT_WRITTEN,False,24,2,"C2 · Grounded Q&A over official documents, briefs, rubrics, regulations"
+G018,1,C7,Campus Nutrition Coach,PRESENT,BLANK,0,T-QUALITY,NOT_WRITTEN,False,24,2,"C7 · Nutrition, fitness, symptoms, mental health, dietary tracking (high risk)"
+G019,2,C1,AI Programming Lab Coach for Beginner Java Students,PRESENT,DECLARED,693,,NOT_WRITTEN,False,24,1,C1 · Subject / programming / maths tutor that guides instead of answering
+G020,2,C1,CSI101 Computer Systems Course Learning Assistant,PRESENT,DECLARED,947,,NOT_WRITTEN,False,24,1,C1 · Subject / programming / maths tutor that guides instead of answering
+G021,2,C7,MediGuide AI Agent,PRESENT,DECLARED,1128,T-HIGHRISK,NOT_WRITTEN,False,24,2,"C7 · Nutrition, fitness, symptoms, mental health, dietary tracking (high risk)"
+G022,2,C6,XIPU Master’s Application Background Planner,PRESENT,DECLARED,1052,,NOT_WRITTEN,False,24,1,"C6 · Master's applications, careers, major choice, 2+2 / 4+0, visa"
+G023,2,C5,EventGuard,PRESENT,DECLARED,1092,,NOT_WRITTEN,False,24,1,"C5 · Campus FAQ, maps, dorm, logistics, administrative procedures"
+G024,2,C2,,MISSING,DECLARED,1791,T-QUALITY,NOT_WRITTEN,False,24,2,"C2 · Grounded Q&A over official documents, briefs, rubrics, regulations"
+G025,2,C9,FirstKitchen (A Beginner Cooking Assistant for Students Studying Abroad),PRESENT,DECLARED,1085,,NOT_WRITTEN,False,24,1,"C9 · Travel, cooking, games, astronomy, non-campus everyday decisions"
+G026,2,C4,StudyPilot – AI Exam Revision & Learning Strategy Coach,PRESENT,DECLARED,1058,,NOT_WRITTEN,False,24,1,"C4 · Study plans, revision schedules, assignment & group-work breakdown"
+G027,2,C5,,MISSING,DECLARED,1037,T-PLATFORM|T-DATA|T-QUALITY,NOT_WRITTEN,False,24,4,"C5 · Campus FAQ, maps, dorm, logistics, administrative procedures"
+G028,2,C3,PaperPath: AI Research Paper Reading Coach,PRESENT,DECLARED,1003,,NOT_WRITTEN,False,24,1,"C3 · Academic writing, citation, paper reading, language & exam coaching"
+G029,2,C3,PaperPath: Guided and Evidence-Based AI Research Paper Reading Coach,PRESENT,DECLARED,1121,,NOT_WRITTEN,False,24,1,"C3 · Academic writing, citation, paper reading, language & exam coaching"
+G030,2,C4,XJTLU Exam Review Plan Generator,PRESENT,DECLARED,965,,NOT_WRITTEN,False,24,1,"C4 · Study plans, revision schedules, assignment & group-work breakdown"
+G031,2,C1,DebugMate,PRESENT,DECLARED,931,,NOT_WRITTEN,False,24,1,C1 · Subject / programming / maths tutor that guides instead of answering
+G032,2,C1,OOP Basics Coach — a practice coach for Java object-oriented programming,PRESENT,DECLARED,1804,T-MATURE,NOT_WRITTEN,False,24,2,C1 · Subject / programming / maths tutor that guides instead of answering
+G033,2,C3,Feedback-to-Action — An AI Agent for Turning Writing Feedback into Actionable Revision Tasks,PRESENT,DECLARED,454,,NOT_WRITTEN,False,24,1,"C3 · Academic writing, citation, paper reading, language & exam coaching"
+G034,2,C4,XJTLU Course Group‑Project Collaboration Advisor,PRESENT,DECLARED,1173,,NOT_WRITTEN,False,24,1,"C4 · Study plans, revision schedules, assignment & group-work breakdown"
+G035,2,C3,AI-Powered IELTS Speaking Practice Companion,PRESENT,DECLARED,2821,T-PLATFORM,NOT_WRITTEN,False,24,2,"C3 · Academic writing, citation, paper reading, language & exam coaching"
+G036,3,C1,LabMate: Electronics Lab Troubleshooting Assistant,PRESENT,DECLARED,1173,,NOT_WRITTEN,False,24,1,C1 · Subject / programming / maths tutor that guides instead of answering
+G037,3,C10,XJTLU General AI Agent for Campus Teaching and Administration,PRESENT,DECLARED,861,T-DATA,NOT_WRITTEN,False,24,2,"C10 · All-purpose agents, meta tools, research-method helpers, blank submissions"
+G038,3,C5,XJTLU Freshman Campus & Faculty Finder,PRESENT,DECLARED,1088,,NOT_WRITTEN,False,24,1,"C5 · Campus FAQ, maps, dorm, logistics, administrative procedures"
+G039,3,C5,XJTLU Campus Student AI Assistant,PRESENT,DECLARED,663,,NOT_WRITTEN,False,24,1,"C5 · Campus FAQ, maps, dorm, logistics, administrative procedures"
+G040,3,C1,XJTLU course tutor,PRESENT,DECLARED,1026,,NOT_WRITTEN,False,24,1,C1 · Subject / programming / maths tutor that guides instead of answering
+G041,3,C7,,MISSING,DECLARED,1573,T-HIGHRISK|T-QUALITY,NOT_WRITTEN,False,24,3,"C7 · Nutrition, fitness, symptoms, mental health, dietary tracking (high risk)"
+G042,3,C1,Java Course Learning Coach,PRESENT,DECLARED,926,,NOT_WRITTEN,False,24,1,C1 · Subject / programming / maths tutor that guides instead of answering
+G043,3,C1,,MISSING,DECLARED,1092,T-QUALITY|T-MATURE,NOT_WRITTEN,False,24,3,C1 · Subject / programming / maths tutor that guides instead of answering
+G044,3,C4,XJTLU Engineering Academic Planning Agent,PRESENT,DECLARED,1427,,NOT_WRITTEN,False,24,1,"C4 · Study plans, revision schedules, assignment & group-work breakdown"
+G045,3,C1,EEE103‑Specific AI Learning Companion,PRESENT,DECLARED,752,,NOT_WRITTEN,False,24,1,C1 · Subject / programming / maths tutor that guides instead of answering
+G046,3,C6,XJTLU Year‑1 Major Explorer,PRESENT,DECLARED,659,,NOT_WRITTEN,False,24,1,"C6 · Master's applications, careers, major choice, 2+2 / 4+0, visa"
+G047,3,C7,XJTLU Student Mental Health Companion,PRESENT,DECLARED,1903,T-HIGHRISK,NOT_WRITTEN,False,24,2,"C7 · Nutrition, fitness, symptoms, mental health, dietary tracking (high risk)"
+G048,3,C10,A Guided Self-Reflection Agent for University Students,PRESENT,DECLARED,751,T-HIGHRISK,NOT_WRITTEN,False,24,2,"C10 · All-purpose agents, meta tools, research-method helpers, blank submissions"
+G049,3,C1,Calculus Coach,PRESENT,DECLARED,1296,,NOT_WRITTEN,False,24,1,C1 · Subject / programming / maths tutor that guides instead of answering
+G050,3,C4,StudyFlow: AI Academic Task and Time Management Assistant,PRESENT,DECLARED,1548,,NOT_WRITTEN,False,24,1,"C4 · Study plans, revision schedules, assignment & group-work breakdown"
+G051,3,C5,XJTLU Campus Life Smart Assistant,PRESENT,DECLARED,921,,NOT_WRITTEN,False,24,1,"C5 · Campus FAQ, maps, dorm, logistics, administrative procedures"
+G052,3,C1,EEE103 Circuit Coach: A Step-by-Step Electrical Circuits Tutor,PRESENT,DECLARED,1145,,NOT_WRITTEN,False,24,1,C1 · Subject / programming / maths tutor that guides instead of answering
+G053,3,C3,Formal Email Writing Assistant for XJTLU Students,PRESENT,DECLARED,1113,,NOT_WRITTEN,False,24,1,"C3 · Academic writing, citation, paper reading, language & exam coaching"
+G054,3,C3,,MISSING,DECLARED,782,T-QUALITY,NOT_WRITTEN,False,24,2,"C3 · Academic writing, citation, paper reading, language & exam coaching"
+G055,4,C3,First-Year Academic Writing Coach,PRESENT,DECLARED,968,,NOT_WRITTEN,False,24,1,"C3 · Academic writing, citation, paper reading, language & exam coaching"
+G056,4,C3,English Academic Writing Coach,PRESENT,DECLARED,1210,,NOT_WRITTEN,False,24,1,"C3 · Academic writing, citation, paper reading, language & exam coaching"
+G057,4,C6,A Pathway Navigator,PRESENT,DECLARED,1089,,NOT_WRITTEN,False,24,1,"C6 · Master's applications, careers, major choice, 2+2 / 4+0, visa"
+G058,4,C3,An Adaptive IELTS Learning Agent for University Students,PRESENT,BLANK,0,T-QUALITY,NOT_WRITTEN,False,24,2,"C3 · Academic writing, citation, paper reading, language & exam coaching"
+G059,4,C6,Personalised Four‑Year Growth Roadmap Agent for XJTLU Computer Science Undergraduates,PRESENT,DECLARED,750,,NOT_WRITTEN,False,24,1,"C6 · Master's applications, careers, major choice, 2+2 / 4+0, visa"
+G060,4,C3,NewsRoom English — A Socratic Current-Affairs English Coach,PRESENT,DECLARED,892,,NOT_WRITTEN,False,24,1,"C3 · Academic writing, citation, paper reading, language & exam coaching"
+G061,4,C2,1. Title,PRESENT,DECLARED,931,T-QUALITY,NOT_WRITTEN,False,24,2,"C2 · Grounded Q&A over official documents, briefs, rubrics, regulations"
+G062,4,C1,XJTLU Calculus Study Coach,PRESENT,DECLARED,1066,,NOT_WRITTEN,False,24,1,C1 · Subject / programming / maths tutor that guides instead of answering
+G063,4,C3,AI Academic Research Assistant,PRESENT,DECLARED,1250,,NOT_WRITTEN,False,24,1,"C3 · Academic writing, citation, paper reading, language & exam coaching"
+G064,4,C3,XJTLU IELTS Writing Grammar Coach,PRESENT,DECLARED,874,T-PLATFORM,NOT_WRITTEN,False,24,2,"C3 · Academic writing, citation, paper reading, language & exam coaching"
+G065,4,C10,StudyMate — An AI Learning Partner for University Students,PRESENT,DECLARED,1184,,NOT_WRITTEN,False,24,1,"C10 · All-purpose agents, meta tools, research-method helpers, blank submissions"
+G066,4,C1,,MISSING,DECLARED,612,T-QUALITY,NOT_WRITTEN,False,24,2,C1 · Subject / programming / maths tutor that guides instead of answering
+G067,4,C1,XJTLU MTH013 Calculus Learning Assistant,PRESENT,DECLARED,807,,NOT_WRITTEN,False,24,1,C1 · Subject / programming / maths tutor that guides instead of answering
+G068,4,C3,XJTLU IELTS Learning Assistant,PRESENT,DECLARED,1091,T-PLATFORM,NOT_WRITTEN,False,24,2,"C3 · Academic writing, citation, paper reading, language & exam coaching"
+G069,4,C5,XJTLU Students Campus Logistics & Life Assistant,PRESENT,DECLARED,950,,NOT_WRITTEN,False,24,1,"C5 · Campus FAQ, maps, dorm, logistics, administrative procedures"
+G070,4,C2,XJTLU Freshman Course Selection Consultation Agent,PRESENT,DECLARED,940,,NOT_WRITTEN,False,24,1,"C2 · Grounded Q&A over official documents, briefs, rubrics, regulations"
+G071,4,C3,IELTS Speaking Assistance——To help students enhance their speaking ability,PRESENT,BLANK,0,T-QUALITY,NOT_WRITTEN,False,24,2,"C3 · Academic writing, citation, paper reading, language & exam coaching"
+G072,4,C6,GradPath AI: NUS/NTU Postgraduate Application Preparation Coach,PRESENT,DECLARED,1143,T-MATURE,NOT_WRITTEN,False,24,2,"C6 · Master's applications, careers, major choice, 2+2 / 4+0, visa"
+G073,5,C6,XJTLU Overseas Postgraduate Application Assistant,PRESENT,DECLARED,1234,,NOT_WRITTEN,False,24,1,"C6 · Master's applications, careers, major choice, 2+2 / 4+0, visa"
+G074,5,C9,,MISSING,DECLARED,1142,T-PLATFORM|T-QUALITY,NOT_WRITTEN,False,24,3,"C9 · Travel, cooking, games, astronomy, non-campus everyday decisions"
+G075,5,C4,Personal Study‑Plan Agent,PRESENT,DECLARED,1049,,NOT_WRITTEN,False,24,1,"C4 · Study plans, revision schedules, assignment & group-work breakdown"
+G076,5,C1,CourseFocus: A Module-Specific Tutor and Coach,PRESENT,DECLARED,990,,NOT_WRITTEN,False,24,1,C1 · Subject / programming / maths tutor that guides instead of answering
+G077,5,C4,University Daily Study Assistant,PRESENT,DECLARED,1044,,NOT_WRITTEN,False,24,1,"C4 · Study plans, revision schedules, assignment & group-work breakdown"
+G078,5,C9,Formulate a travel plan for Suzhou,PRESENT,BLANK,0,T-QUALITY,NOT_WRITTEN,False,24,2,"C9 · Travel, cooking, games, astronomy, non-campus everyday decisions"
+G079,5,C3,Bridging Coursework and Research: An AI Agent for AIAT Students,PRESENT,DECLARED,624,,NOT_WRITTEN,False,24,1,"C3 · Academic writing, citation, paper reading, language & exam coaching"
+G080,5,C1,XJTLU Subject Summary & Practice Coach,PRESENT,DECLARED,968,,NOT_WRITTEN,False,24,1,C1 · Subject / programming / maths tutor that guides instead of answering
+G081,5,C1,EEE103 Course Review Assistant,PRESENT,DECLARED,828,,NOT_WRITTEN,False,24,1,C1 · Subject / programming / maths tutor that guides instead of answering
+G082,5,C1,Course Q&A Agent,PRESENT,BLANK,0,T-QUALITY,NOT_WRITTEN,False,24,2,C1 · Subject / programming / maths tutor that guides instead of answering
+G083,5,C3,XJTLU Harvard Citation and Reference Checker,PRESENT,DECLARED,916,T-MATURE,NOT_WRITTEN,False,24,2,"C3 · Academic writing, citation, paper reading, language & exam coaching"
+G084,5,C7,FitFuel – A Sports Nutrition & Fitness,PRESENT,DECLARED,1752,T-HIGHRISK,NOT_WRITTEN,False,24,2,"C7 · Nutrition, fitness, symptoms, mental health, dietary tracking (high risk)"
+G085,5,C5,XJTLU Wisepool,PRESENT,DECLARED,942,,NOT_WRITTEN,False,24,1,"C5 · Campus FAQ, maps, dorm, logistics, administrative procedures"
+G086,5,C10,,MISSING,BLANK,0,T-QUALITY,NOT_WRITTEN,False,24,2,"C10 · All-purpose agents, meta tools, research-method helpers, blank submissions"
+G087,5,C1,MTH101 Step Coach: A Step-by-Step Mathematics Tutor,PRESENT,DECLARED,1028,,NOT_WRITTEN,False,24,1,C1 · Subject / programming / maths tutor that guides instead of answering
+G088,5,C3,1. Title,PRESENT,DECLARED,1258,T-QUALITY|T-MATURE,NOT_WRITTEN,False,24,3,"C3 · Academic writing, citation, paper reading, language & exam coaching"
+G089,5,C4,EngiMate — Custom Engineering Project Assistant Builder,PRESENT,DECLARED,1130,,NOT_WRITTEN,False,24,1,"C4 · Study plans, revision schedules, assignment & group-work breakdown"
+G090,5,C4,1. Project Background & Motivation,PRESENT,DECLARED,3289,T-PLATFORM|T-QUALITY,NOT_WRITTEN,False,24,3,"C4 · Study plans, revision schedules, assignment & group-work breakdown"
+G091,5,C1,SOE104 Java Step Coach,PRESENT,DECLARED,971,,NOT_WRITTEN,False,24,1,C1 · Subject / programming / maths tutor that guides instead of answering
+G092,6,C5,Campus Dorm Life Assistant,PRESENT,DECLARED,1118,,NOT_WRITTEN,False,24,1,"C5 · Campus FAQ, maps, dorm, logistics, administrative procedures"
+G093,6,C1,LoopLearn — Personal Tutor & Mistake-Based Learning Coach,PRESENT,DECLARED,1121,,NOT_WRITTEN,False,24,1,C1 · Subject / programming / maths tutor that guides instead of answering
+G094,6,C7,"What Should I Eat Today?"" – Campus Canteen Helper",PRESENT,DECLARED,705,T-HIGHRISK,NOT_WRITTEN,False,24,2,"C7 · Nutrition, fitness, symptoms, mental health, dietary tracking (high risk)"
+G095,6,C9,UrbanWander — AI Trip Planner & On-the-Go Travel Companion,PRESENT,DECLARED,648,T-PLATFORM,NOT_WRITTEN,False,24,2,"C9 · Travel, cooking, games, astronomy, non-campus everyday decisions"
+G096,6,C4,CourseCrew: A Module-Guided Group Project Assistant,PRESENT,DECLARED,1041,,NOT_WRITTEN,False,24,1,"C4 · Study plans, revision schedules, assignment & group-work breakdown"
+G097,6,C4,Brief2Plan — An AI Agent for Assignment Understanding and Study Planning,PRESENT,DECLARED,572,,NOT_WRITTEN,False,24,1,"C4 · Study plans, revision schedules, assignment & group-work breakdown"
+G098,6,C9,Elderly-Friendly AI Navigation Assistant,PRESENT,DECLARED,1517,T-MATURE,NOT_WRITTEN,False,24,2,"C9 · Travel, cooking, games, astronomy, non-campus everyday decisions"
+G099,6,C1,EM Study Tutor,PRESENT,DECLARED,1251,,NOT_WRITTEN,False,24,1,C1 · Subject / programming / maths tutor that guides instead of answering
+G100,6,C2,XJTLU Smart Assignment Assistant,PRESENT,DECLARED,1116,,NOT_WRITTEN,False,24,1,"C2 · Grounded Q&A over official documents, briefs, rubrics, regulations"
+G101,6,C8,Auto‑Mail‑Library Organizer Agent,PRESENT,DECLARED,1075,T-PLATFORM|T-DATA,NOT_WRITTEN,False,24,3,"C8 · Agents touching real accounts, grades, money, location or timetable"
+G102,6,C5,XJTLU Dormitory Transfer and Roommate Matching Assistant,PRESENT,DECLARED,1480,T-DATA,NOT_WRITTEN,False,24,2,"C5 · Campus FAQ, maps, dorm, logistics, administrative procedures"
+G103,6,C1,XJTLU Mathematics Learning Coach,PRESENT,DECLARED,1199,,NOT_WRITTEN,False,24,1,C1 · Subject / programming / maths tutor that guides instead of answering
+G104,6,C3,CV-PS Converter,PRESENT,THIN,345,T-QUALITY,NOT_WRITTEN,False,24,2,"C3 · Academic writing, citation, paper reading, language & exam coaching"
+G105,6,C9,1. Name of the AI Agent,PRESENT,DECLARED,1077,T-QUALITY,NOT_WRITTEN,False,24,2,"C9 · Travel, cooking, games, astronomy, non-campus everyday decisions"
+G106,7,C1,ISA Knowledge Gap Coach,PRESENT,DECLARED,1084,,NOT_WRITTEN,False,24,1,C1 · Subject / programming / maths tutor that guides instead of answering
+G107,7,C4,University Group Project Management Agent,PRESENT,DECLARED,1075,,NOT_WRITTEN,False,24,1,"C4 · Study plans, revision schedules, assignment & group-work breakdown"
+G108,7,C8,Student Financial Assistant – AI Powered Budgeting Assistant for University Students,PRESENT,DECLARED,1098,T-DATA,NOT_WRITTEN,False,24,2,"C8 · Agents touching real accounts, grades, money, location or timetable"
+G109,7,C8,AI Time Manager: Multi-Source MCP Agent for Automated Academic Scheduling,PRESENT,DECLARED,1294,T-PLATFORM|T-DATA,NOT_WRITTEN,False,24,3,"C8 · Agents touching real accounts, grades, money, location or timetable"
+G110,7,C2,XJTLU Module Selection & Progression Advisor,PRESENT,DECLARED,990,,NOT_WRITTEN,False,24,1,"C2 · Grounded Q&A over official documents, briefs, rubrics, regulations"
+G111,7,C5,,MISSING,THIN,182,T-QUALITY,NOT_WRITTEN,False,24,2,"C5 · Campus FAQ, maps, dorm, logistics, administrative procedures"
+G112,7,C3,XJTLU First‑Year Academic Writing Tutor Agent,PRESENT,DECLARED,1002,,NOT_WRITTEN,False,24,1,"C3 · Academic writing, citation, paper reading, language & exam coaching"
+G113,7,C9,XJTLU Student Short Trip Planner for Suzhou and Nearby Cities,PRESENT,DECLARED,818,,NOT_WRITTEN,False,24,1,"C9 · Travel, cooking, games, astronomy, non-campus everyday decisions"
+G114,7,C4,XJTLU Final Exam Preparation Assistant: A Personalised Revision Planning AI Agent,PRESENT,DECLARED,1980,,NOT_WRITTEN,False,24,1,"C4 · Study plans, revision schedules, assignment & group-work breakdown"
+G115,7,C6,CS Job Compass,PRESENT,DECLARED,990,,NOT_WRITTEN,False,24,1,"C6 · Master's applications, careers, major choice, 2+2 / 4+0, visa"
+G116,7,C7,,MISSING,DECLARED,1352,T-HIGHRISK|T-QUALITY,NOT_WRITTEN,False,24,3,"C7 · Nutrition, fitness, symptoms, mental health, dietary tracking (high risk)"
+G117,7,C10,,MISSING,BLANK,0,T-QUALITY,NOT_WRITTEN,False,24,2,"C10 · All-purpose agents, meta tools, research-method helpers, blank submissions"
+G118,7,C3,"EAP Writing Coach — ""WriteWise",PRESENT,DECLARED,1091,,NOT_WRITTEN,False,24,1,"C3 · Academic writing, citation, paper reading, language & exam coaching"
+G119,7,C7,XJTLU FitMate – AI Campus Fitness Assistant,PRESENT,DECLARED,1205,T-HIGHRISK,NOT_WRITTEN,False,24,2,"C7 · Nutrition, fitness, symptoms, mental health, dietary tracking (high risk)"
+G120,7,C1,EEE104 Logic Coach: A Step-by-Step Digital Electronics Tutor,PRESENT,DECLARED,749,T-MATURE,NOT_WRITTEN,False,24,2,C1 · Subject / programming / maths tutor that guides instead of answering
+G121,8,C8,,MISSING,DECLARED,1141,T-DATA|T-QUALITY,NOT_WRITTEN,False,24,3,"C8 · Agents touching real accounts, grades, money, location or timetable"
+G122,8,C5,XJTLU New‑Student Navigator,PRESENT,DECLARED,1093,,NOT_WRITTEN,False,24,1,"C5 · Campus FAQ, maps, dorm, logistics, administrative procedures"
+G123,8,C1,CSI101 Study Tutor,PRESENT,DECLARED,1390,T-MATURE,NOT_WRITTEN,False,24,2,C1 · Subject / programming / maths tutor that guides instead of answering
+G124,8,C6,XIPU Voyager,PRESENT,DECLARED,736,,NOT_WRITTEN,False,24,1,"C6 · Master's applications, careers, major choice, 2+2 / 4+0, visa"
+G125,8,C5,XJTLU Campus Map Guide,PRESENT,DECLARED,978,T-MATURE,NOT_WRITTEN,False,24,2,"C5 · Campus FAQ, maps, dorm, logistics, administrative procedures"
+G126,8,C7,,MISSING,DECLARED,1010,T-PLATFORM|T-HIGHRISK|T-QUALITY,NOT_WRITTEN,False,24,4,"C7 · Nutrition, fitness, symptoms, mental health, dietary tracking (high risk)"
+G127,8,C5,XJTLU Campus Life Smart Assistant,PRESENT,DECLARED,962,,NOT_WRITTEN,False,24,1,"C5 · Campus FAQ, maps, dorm, logistics, administrative procedures"
+G128,8,C1,MathPulse数思助手,PRESENT,DECLARED,700,,NOT_WRITTEN,False,24,1,C1 · Subject / programming / maths tutor that guides instead of answering
+G129,8,C10,,MISSING,DECLARED,478,T-QUALITY,NOT_WRITTEN,False,24,2,"C10 · All-purpose agents, meta tools, research-method helpers, blank submissions"
+G130,8,C4,,MISSING,DECLARED,1631,T-QUALITY,NOT_WRITTEN,False,24,2,"C4 · Study plans, revision schedules, assignment & group-work breakdown"
+G131,8,C8,XJTLU CS-DMT-AI Grade Calculator Assistant,PRESENT,DECLARED,1206,T-DATA,NOT_WRITTEN,False,24,2,"C8 · Agents touching real accounts, grades, money, location or timetable"
+G132,8,C5,XJTLU Freshman Campus & Study Assistant,PRESENT,DECLARED,934,,NOT_WRITTEN,False,24,1,"C5 · Campus FAQ, maps, dorm, logistics, administrative procedures"
+G133,8,C6,XJTLU SURF Navigator,PRESENT,DECLARED,863,,NOT_WRITTEN,False,24,1,"C6 · Master's applications, careers, major choice, 2+2 / 4+0, visa"
+G134,8,C5,"An artificial intelligence guide for campus life and administrative affairs, such as map navigation, introducing how to use on-campus instruments, telling students the correct process of leave and other things, and providing advice to help students solve confusion.",PRESENT,THIN,51,T-QUALITY,NOT_WRITTEN,False,24,2,"C5 · Campus FAQ, maps, dorm, logistics, administrative procedures"
+G135,8,C7,BiteBalance Buddy,PRESENT,DECLARED,1264,T-HIGHRISK,NOT_WRITTEN,False,24,2,"C7 · Nutrition, fitness, symptoms, mental health, dietary tracking (high risk)"
+G136,8,C5,XJTLU Accommodation Assistant,PRESENT,DECLARED,804,,NOT_WRITTEN,False,24,1,"C5 · Campus FAQ, maps, dorm, logistics, administrative procedures"
+G137,9,C5,Campus Assistant,PRESENT,BLANK,0,T-QUALITY,NOT_WRITTEN,False,24,2,"C5 · Campus FAQ, maps, dorm, logistics, administrative procedures"
+G138,9,C4,XJTLU Study Planner,PRESENT,DECLARED,1269,,NOT_WRITTEN,False,24,1,"C4 · Study plans, revision schedules, assignment & group-work breakdown"
+G139,9,C4,XJTLU AI Assignment Planner,PRESENT,DECLARED,784,,NOT_WRITTEN,False,24,1,"C4 · Study plans, revision schedules, assignment & group-work breakdown"
+G140,9,C3,IELTS Speaking Coach,PRESENT,DECLARED,1014,,NOT_WRITTEN,False,24,1,"C3 · Academic writing, citation, paper reading, language & exam coaching"
+G141,9,C1,Engineering Mathematics Knowledge Expert Agent,PRESENT,DECLARED,774,,NOT_WRITTEN,False,24,1,C1 · Subject / programming / maths tutor that guides instead of answering
+G142,9,C1,XJTLU MTH101 Tutor,PRESENT,DECLARED,1296,,NOT_WRITTEN,False,24,1,C1 · Subject / programming / maths tutor that guides instead of answering
+G143,9,C5,XJTLU Study Space Guide Assistant,PRESENT,DECLARED,1666,,NOT_WRITTEN,False,24,1,"C5 · Campus FAQ, maps, dorm, logistics, administrative procedures"
+G144,9,C5,XJTLU‑Campus Administrative Procedure Guide Agent,PRESENT,DECLARED,857,,NOT_WRITTEN,False,24,1,"C5 · Campus FAQ, maps, dorm, logistics, administrative procedures"
+G145,9,C5,XJTLU Campus & Surroundings Life Guide Agent,PRESENT,DECLARED,1024,,NOT_WRITTEN,False,24,1,"C5 · Campus FAQ, maps, dorm, logistics, administrative procedures"
+G146,9,C8,XJTLU Smart Campus Assistant,PRESENT,DECLARED,1156,T-PLATFORM|T-DATA,NOT_WRITTEN,False,24,3,"C8 · Agents touching real accounts, grades, money, location or timetable"
+G147,9,C5,,MISSING,DECLARED,1694,T-QUALITY,NOT_WRITTEN,False,24,2,"C5 · Campus FAQ, maps, dorm, logistics, administrative procedures"
+G148,9,C1,,MISSING,DECLARED,1210,T-QUALITY,NOT_WRITTEN,False,24,2,C1 · Subject / programming / maths tutor that guides instead of answering
+G149,9,C5,[REDACTED TITLE: submitted title held a student ID / email],PRESENT,DECLARED,2147,T-QUALITY,NOT_WRITTEN,False,24,2,"C5 · Campus FAQ, maps, dorm, logistics, administrative procedures"
+G150,9,C7,XJTLU Student Mental Health Assistant,PRESENT,DECLARED,1535,T-HIGHRISK,NOT_WRITTEN,False,24,2,"C7 · Nutrition, fitness, symptoms, mental health, dietary tracking (high risk)"
+G151,9,C9,Home Cooking Adaptation Assistant,PRESENT,THIN,364,T-HIGHRISK|T-QUALITY,NOT_WRITTEN,False,24,3,"C9 · Travel, cooking, games, astronomy, non-campus everyday decisions"
+G152,10,C9,AI Smart Travel Planner and Decision Assistant,PRESENT,DECLARED,1073,,NOT_WRITTEN,False,24,1,"C9 · Travel, cooking, games, astronomy, non-campus everyday decisions"
+G153,10,C6,,MISSING,DECLARED,3293,T-QUALITY,NOT_WRITTEN,False,24,2,"C6 · Master's applications, careers, major choice, 2+2 / 4+0, visa"
+G154,10,C3,IELTS reading helper,PRESENT,DECLARED,893,,NOT_WRITTEN,False,24,1,"C3 · Academic writing, citation, paper reading, language & exam coaching"
+G155,10,C10,XJTLU General‑Purpose Academic Support AI Tutor Agent,PRESENT,DECLARED,1595,,NOT_WRITTEN,False,24,1,"C10 · All-purpose agents, meta tools, research-method helpers, blank submissions"
+G156,10,C3,Research Paper Navigator,PRESENT,DECLARED,1073,,NOT_WRITTEN,False,24,1,"C3 · Academic writing, citation, paper reading, language & exam coaching"
+G157,10,C7,,MISSING,DECLARED,1107,T-HIGHRISK|T-QUALITY,NOT_WRITTEN,False,24,3,"C7 · Nutrition, fitness, symptoms, mental health, dietary tracking (high risk)"
+G158,10,C5,,MISSING,DECLARED,920,T-QUALITY,NOT_WRITTEN,False,24,2,"C5 · Campus FAQ, maps, dorm, logistics, administrative procedures"
+G159,10,C6,XJTLU 2+2 / 4+0 Pathway Advisor,PRESENT,DECLARED,1106,,NOT_WRITTEN,False,24,1,"C6 · Master's applications, careers, major choice, 2+2 / 4+0, visa"
+G160,10,C10,Learning Check-in Coach,PRESENT,DECLARED,1382,,NOT_WRITTEN,False,24,1,"C10 · All-purpose agents, meta tools, research-method helpers, blank submissions"
+G161,10,C1,,MISSING,DECLARED,991,T-QUALITY,NOT_WRITTEN,False,24,2,C1 · Subject / programming / maths tutor that guides instead of answering
+G162,10,C1,SOE104 Java Knowledge Expert,PRESENT,DECLARED,808,,NOT_WRITTEN,False,24,1,C1 · Subject / programming / maths tutor that guides instead of answering
+G163,10,C1,Java Step-by-Step Tutor,PRESENT,DECLARED,1066,T-MATURE,NOT_WRITTEN,False,24,2,C1 · Subject / programming / maths tutor that guides instead of answering
+G164,10,C1,,MISSING,DECLARED,1074,T-QUALITY,NOT_WRITTEN,False,24,2,C1 · Subject / programming / maths tutor that guides instead of answering
+G165,10,C6,Agent for student career development,PRESENT,DECLARED,490,T-PLATFORM,NOT_WRITTEN,False,24,2,"C6 · Master's applications, careers, major choice, 2+2 / 4+0, visa"
+G166,10,C5,XJTLU New Student Onboarding Assistant,PRESENT,DECLARED,1089,,NOT_WRITTEN,False,24,1,"C5 · Campus FAQ, maps, dorm, logistics, administrative procedures"
+G167,10,C1,XJTLU Course Helper,PRESENT,DECLARED,1008,,NOT_WRITTEN,False,24,1,C1 · Subject / programming / maths tutor that guides instead of answering
+G168,10,C5,XJTLU Campus Smart Assistan,PRESENT,DECLARED,817,,NOT_WRITTEN,False,24,1,"C5 · Campus FAQ, maps, dorm, logistics, administrative procedures"
+G169,10,C1,Java Coach: An AI Learning Assistant for Java Math Beginners,PRESENT,DECLARED,1089,,NOT_WRITTEN,False,24,1,C1 · Subject / programming / maths tutor that guides instead of answering
+G170,10,C2,,MISSING,DECLARED,1156,T-QUALITY|T-MATURE,NOT_WRITTEN,False,24,3,"C2 · Grounded Q&A over official documents, briefs, rubrics, regulations"
+G171,11,C10,XJTLU Tutor &Coach-style academic assistant,PRESENT,DECLARED,819,,NOT_WRITTEN,False,24,1,"C10 · All-purpose agents, meta tools, research-method helpers, blank submissions"
+G172,11,C4,XJTLU Study Planner,PRESENT,DECLARED,1061,,NOT_WRITTEN,False,24,1,"C4 · Study plans, revision schedules, assignment & group-work breakdown"
+G173,11,C5,"XJTLU Freshman One-Stop ""Survival"" Assistant",PRESENT,DECLARED,856,,NOT_WRITTEN,False,24,1,"C5 · Campus FAQ, maps, dorm, logistics, administrative procedures"
+G174,11,C6,Career Planning and Interview Coach Agent,PRESENT,DECLARED,873,,NOT_WRITTEN,False,24,1,"C6 · Master's applications, careers, major choice, 2+2 / 4+0, visa"
+G175,11,C6,AIAT Major Selection Navigator,PRESENT,DECLARED,1214,,NOT_WRITTEN,False,24,1,"C6 · Master's applications, careers, major choice, 2+2 / 4+0, visa"
+G176,11,C6,Travel/Preparation Agent,PRESENT,DECLARED,671,,NOT_WRITTEN,False,24,1,"C6 · Master's applications, careers, major choice, 2+2 / 4+0, visa"
+G177,11,C3,XJTLU Academic Writing Assistant,PRESENT,DECLARED,995,,NOT_WRITTEN,False,24,1,"C3 · Academic writing, citation, paper reading, language & exam coaching"
+G178,11,C2,XJTLU Course Requirement Assistant,PRESENT,DECLARED,1038,,NOT_WRITTEN,False,24,1,"C2 · Grounded Q&A over official documents, briefs, rubrics, regulations"
+G179,11,C2,LabGuard AI: An Intelligent Pre-Lab Safety Training and Risk Awareness Agent,PRESENT,DECLARED,407,T-HIGHRISK,NOT_WRITTEN,False,24,2,"C2 · Grounded Q&A over official documents, briefs, rubrics, regulations"
+G180,11,C6,XJTLU Study Abroad Mentor & Coach,PRESENT,DECLARED,1039,,NOT_WRITTEN,False,24,1,"C6 · Master's applications, careers, major choice, 2+2 / 4+0, visa"
+G181,11,C6,XJTLU Club Matching and Mock Interview Agent,PRESENT,DECLARED,1206,T-DATA,NOT_WRITTEN,False,24,2,"C6 · Master's applications, careers, major choice, 2+2 / 4+0, visa"
+G182,11,C2,,MISSING,DECLARED,587,T-QUALITY,NOT_WRITTEN,False,24,2,"C2 · Grounded Q&A over official documents, briefs, rubrics, regulations"
+G183,11,C4,XJTLU Academic Schedule Planning Assistant,PRESENT,DECLARED,774,,NOT_WRITTEN,False,24,1,"C4 · Study plans, revision schedules, assignment & group-work breakdown"
+G184,11,C4,XJTLU First-Year Group Project Assistant,PRESENT,DECLARED,1111,T-MATURE,NOT_WRITTEN,False,24,2,"C4 · Study plans, revision schedules, assignment & group-work breakdown"
+G185,11,C1,AI Course‑Material Learning Assistant,PRESENT,DECLARED,1052,,NOT_WRITTEN,False,24,1,C1 · Subject / programming / maths tutor that guides instead of answering
+G186,11,C5,Knowledge-Based AI Campus and Course Assistant,PRESENT,DECLARED,671,,NOT_WRITTEN,False,24,1,"C5 · Campus FAQ, maps, dorm, logistics, administrative procedures"
+G187,11,C3,Adaptive English Conversation Coach,PRESENT,DECLARED,1057,,NOT_WRITTEN,False,24,1,"C3 · Academic writing, citation, paper reading, language & exam coaching"
+G188,11,C1,MTH007 Learning Companion: An Adaptive AI Tutor for Linear Algebra,PRESENT,DECLARED,1082,,NOT_WRITTEN,False,24,1,C1 · Subject / programming / maths tutor that guides instead of answering
+G189,12,C10,Socratic AI Learning Tutor,PRESENT,DECLARED,573,,NOT_WRITTEN,False,24,1,"C10 · All-purpose agents, meta tools, research-method helpers, blank submissions"
+G190,12,C1,CStep: A C Programming Debugging Coach for Beginners,PRESENT,DECLARED,1028,,NOT_WRITTEN,False,24,1,C1 · Subject / programming / maths tutor that guides instead of answering
+G191,12,C4,ExamWise: AI Exam Revision Planner,PRESENT,DECLARED,1047,,NOT_WRITTEN,False,24,1,"C4 · Study plans, revision schedules, assignment & group-work breakdown"
+G192,12,C2,XJTLU Course Selection & Academic Integrity Assistant,PRESENT,DECLARED,965,,NOT_WRITTEN,False,24,1,"C2 · Grounded Q&A over official documents, briefs, rubrics, regulations"
+G193,12,C1,,MISSING,DECLARED,517,T-QUALITY,NOT_WRITTEN,False,24,2,C1 · Subject / programming / maths tutor that guides instead of answering
+G194,12,C6,XJTLU Year One Major Selection Advisor,PRESENT,DECLARED,1028,,NOT_WRITTEN,False,24,1,"C6 · Master's applications, careers, major choice, 2+2 / 4+0, visa"
+G195,12,C4,CoursePilot — AI Academic Planning and Assessment Assistant,PRESENT,DECLARED,999,,NOT_WRITTEN,False,24,1,"C4 · Study plans, revision schedules, assignment & group-work breakdown"
+G196,12,C5,XJTLU Freshman Campus Assistant,PRESENT,DECLARED,1096,,NOT_WRITTEN,False,24,1,"C5 · Campus FAQ, maps, dorm, logistics, administrative procedures"
+G197,12,C2,,MISSING,DECLARED,943,T-QUALITY|T-MATURE,NOT_WRITTEN,False,24,3,"C2 · Grounded Q&A over official documents, briefs, rubrics, regulations"
+G198,12,C2,XJTLU Course Module Q&A Assistant,PRESENT,DECLARED,1062,,NOT_WRITTEN,False,24,1,"C2 · Grounded Q&A over official documents, briefs, rubrics, regulations"
+G199,12,C1,,MISSING,DECLARED,921,T-QUALITY,NOT_WRITTEN,False,24,2,C1 · Subject / programming / maths tutor that guides instead of answering
+G200,12,C2,XJTLU Course Handbook Assistant,PRESENT,DECLARED,1090,,NOT_WRITTEN,False,24,1,"C2 · Grounded Q&A over official documents, briefs, rubrics, regulations"
+G201,12,C9,Suzhou Personalized Travel Planner,PRESENT,DECLARED,972,,NOT_WRITTEN,False,24,1,"C9 · Travel, cooking, games, astronomy, non-campus everyday decisions"
+G202,12,C9,"Cafeteria ""What to Eat Today"" Decision Make",PRESENT,THIN,181,T-QUALITY,NOT_WRITTEN,False,24,2,"C9 · Travel, cooking, games, astronomy, non-campus everyday decisions"
+G203,12,C3,EAP Academic Writing Tutor Agent,PRESENT,DECLARED,564,,NOT_WRITTEN,False,24,1,"C3 · Academic writing, citation, paper reading, language & exam coaching"
+G204,12,C8,Class reminder assistant,PRESENT,DECLARED,1101,T-PLATFORM|T-DATA,NOT_WRITTEN,False,24,3,"C8 · Agents touching real accounts, grades, money, location or timetable"
+G205,12,C8,Email Attention Manager — A Personalized AI Agent for Email Prioritization,PRESENT,DECLARED,1872,T-PLATFORM|T-DATA|T-MATURE,NOT_WRITTEN,False,24,4,"C8 · Agents touching real accounts, grades, money, location or timetable"
+G206,12,C10,,MISSING,DECLARED,589,T-QUALITY,NOT_WRITTEN,False,24,2,"C10 · All-purpose agents, meta tools, research-method helpers, blank submissions"
+G207,12,C10,Pain Point Translator — An AI Agent Development Feasibility Assistant for Programmers,PRESENT,DECLARED,845,,NOT_WRITTEN,False,24,1,"C10 · All-purpose agents, meta tools, research-method helpers, blank submissions"

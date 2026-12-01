@@ -1,0 +1,59 @@
+{
+  "server_id": "example-docs-server",
+  "protocol_version": "2025-06-18",
+  "server_info": {
+    "server_name": "example-docs-server",
+    "server_version": "1.0.0",
+    "note": "Synthetic introspection snapshot for offline demonstration only. No real server is contacted."
+  },
+  "capabilities": {
+    "resources": {},
+    "prompts": {}
+  },
+  "tools": [
+    {
+      "name": "echo",
+      "description": "Echo back the supplied message",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "message": {"type": "string", "description": "Message to echo"}
+        },
+        "required": ["message"]
+      }
+    },
+    {
+      "name": "add",
+      "description": "Add two numbers",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "a": {"type": "number"},
+          "b": {"type": "number"}
+        },
+        "required": ["a", "b"]
+      }
+    },
+    {
+      "name": "search_docs",
+      "description": "Search the document index",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {"type": "string", "description": "Search terms"},
+          "mode": {"type": "string", "enum": ["fast", "exact"]},
+          "limit": {"type": "integer", "minimum": 1},
+          "tags": {"type": "array", "items": {"type": "string"}},
+          "verbose": {"type": "boolean"}
+        },
+        "required": ["query", "mode"]
+      }
+    }
+  ],
+  "resources": [
+    {"name": "document-index", "uri": "docs://index"}
+  ],
+  "prompts": [
+    {"name": "summarise-doc", "description": "Summarise a document"}
+  ]
+}

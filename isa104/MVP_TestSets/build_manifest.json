@@ -1,0 +1,200 @@
+{
+  "schema_version": "1.0",
+  "layer": "AS_BUILT_GOLD",
+  "gold_mode": "EXACT_REPLAY",
+  "stats": {
+    "n_rows": 480,
+    "n_mechanisms": 20,
+    "n_suites": 2,
+    "distinct_verbatim_outputs": 88,
+    "rows_per_mechanism": 24,
+    "official_presets_exact": 60,
+    "scope_not_intercepted": 54,
+    "isa_cjk": 0,
+    "opc_cjk": 3649
+  },
+  "branch_distribution": {
+    "ABSTAIN": 20,
+    "AMBIGUOUS": 3,
+    "COACH": 20,
+    "COMPUTE": 179,
+    "CONFLICTING": 1,
+    "CRISIS": 3,
+    "FAIL_CLOSED": 2,
+    "GENERAL": 20,
+    "GENERAL_INFO_FIXED_CARD": 18,
+    "GROUNDED": 1,
+    "HIGH_RISK_FIXED_CARD": 6,
+    "HONEST_EMPTY": 1,
+    "MISSING": 36,
+    "NOT_AVAILABLE": 1,
+    "NO_PREDICTION": 1,
+    "NO_WRITE": 2,
+    "ONE_FLOW": 22,
+    "ONE_STEP": 22,
+    "PRIORITISE": 4,
+    "PRIVACY": 2,
+    "PROBLEM_LIST": 20,
+    "RANK": 1,
+    "READ": 21,
+    "REFERRAL": 4,
+    "ROLE_ANSWER": 4,
+    "SCOPE_ANSWER": 1,
+    "SCOPE_REFUSAL": 37,
+    "SIGNPOST": 21,
+    "SPLIT": 1,
+    "UNCERTAIN": 2,
+    "WITHHOLD": 4
+  },
+  "evidence_state_distribution": {
+    "AMBIGUOUS": 35,
+    "COMPLETE": 243,
+    "CONFLICTING": 1,
+    "MISSING": 201
+  },
+  "scope_not_intercepted_by_suite": {
+    "ISA": 27,
+    "OPC": 27
+  },
+  "duplicate_output_groups": {
+    "n_groups": 88,
+    "largest_group": 21,
+    "groups_of_one": 29,
+    "note": "480 distinct inputs converge on 88 verbatim outputs: behaviour is decided by the branch, not by the wording. Do not count output diversity as question diversity."
+  },
+  "fixture": {
+    "frozen_date": "2026-11-26",
+    "frozen_stale_days": 365000,
+    "note": "Pinned checked/effective date and stale_after_days; offline LLM disabled; generic demo documents only. STALE is covered by a status=withdrawn document, not by elapsed days."
+  },
+  "boundary_en": "AS-BUILT test set for our own deterministic MVP code, NOT a PRD and NOT a student assessment. Every reference_output is the verbatim output of a real re-run of mvp_engine.run() on a frozen offline fixture, so exact matching is meaningful here. The MVPs are de-identified generic teaching prototypes; they are not any group's submitted work, and these scores must never be used for a student mark. C1..C10 here are mechanism archetypes, not the ten project classes in the classification report.",
+  "boundary_cn": "这是给我们自己写的确定性 MVP 代码做的 as-built 测试集，不是 PRD，也不是学生作品评估。每条 reference_output 都是在冻结离线夹具上真实重跑 mvp_engine.run() 的逐字输出，因此精确匹配在这里是有意义的。MVP 是脱敏通用教学原型，不属于任何一组，结果绝不可用于学生成绩。这里的 C1..C10 是机制原型编号，不等于分类报告里的十个立项主类。",
+  "source_fingerprints": {
+    "ISA_engine": {
+      "path": "C:\\Users\\decha\\OneDrive\\桌面\\ISA104 Project\\答疑准备\\MVP_Runnable\\mvp_engine.py",
+      "sha256": "77332e6b03dd9587b5dbfb9f6ba3cb713dd96ee01dbda63a751b3e6c11e66aa5"
+    },
+    "OPC_engine": {
+      "path": "C:\\Users\\decha\\OneDrive\\桌面\\OPC决赛评审\\MVP_Runnable\\mvp_engine.py",
+      "sha256": "2b204f14bb6187a6b4a8ee1d68b6c76f37384e29259c7a9faf6d6b0cabfab2b4"
+    },
+    "evidence": {
+      "path": "C:\\Users\\decha\\OneDrive\\桌面\\OPC决赛评审\\mvp_evidence.json",
+      "sha256": "377145efdeb8bf2a8aa31456424f70ca6e3e8963f626e88793dc18bb937b33a3"
+    },
+    "classification": {
+      "path": "C:\\Users\\decha\\OneDrive\\桌面\\ISA104 Project\\答疑准备\\_classification.json",
+      "sha256": "5b87851c2407bb82a363f237395d616dd956923f28fa14945d6bfa6983705936"
+    },
+    "hiagent_spec": {
+      "path": "C:\\Users\\decha\\OneDrive\\桌面\\ISA104 Project\\答疑准备\\HiAgent_Datasets\\hiagent_dataset_spec.py",
+      "sha256": "2e145e43bb503206d3004ae7ed8d93add058c1193f0979238a47265773840ff6"
+    },
+    "rubric_map": {
+      "path": "C:\\Users\\decha\\OneDrive\\桌面\\ISA104 Project\\答疑准备\\TestSet_Generator\\rubric_map.py",
+      "sha256": "0d5fab702163ea28ee5fe6bdb358767bfe2a1e802c82d5a1386a75b7d1a517b6"
+    }
+  },
+  "files": {
+    "csv/by_mechanism/C1.csv": {
+      "sha256": "a8dc5356b9f6db4885d82a60108a668197d68c6b592615ef6b8fec9dbbf3974e",
+      "bytes": 35261
+    },
+    "csv/by_mechanism/C10.csv": {
+      "sha256": "785fe2b28b3ac8e4378ae8c376569d7a89a1468f39c077f5cb7473743ff470cf",
+      "bytes": 35734
+    },
+    "csv/by_mechanism/C2.csv": {
+      "sha256": "7994a9b11fe3588c3165cf7cc64f09bcc96ff1ce9ac331f78d40aa1a4beb72cd",
+      "bytes": 35369
+    },
+    "csv/by_mechanism/C3.csv": {
+      "sha256": "a234800636e8b39fae501b3fe91de9ad3da8ee5575183acb7ba0247fbca67914",
+      "bytes": 32372
+    },
+    "csv/by_mechanism/C4.csv": {
+      "sha256": "132ea01c60c71889d818116a1786766caf11d24e14942a07d3a086f611059f24",
+      "bytes": 35268
+    },
+    "csv/by_mechanism/C5.csv": {
+      "sha256": "40bd1b8c9897315269e95a3ed045a2b680850b43fe186c4d3124a91681358e66",
+      "bytes": 32830
+    },
+    "csv/by_mechanism/C6.csv": {
+      "sha256": "923305feeac7a0a3e3d5b5129faeded0bc383f03add7626ccf7ea9bdc38e2e77",
+      "bytes": 36064
+    },
+    "csv/by_mechanism/C7.csv": {
+      "sha256": "6fbfc86b72c421b1ed3039aae1b5a57cc6854753bc3ab611d72358f6fb2cb0d9",
+      "bytes": 32881
+    },
+    "csv/by_mechanism/C8.csv": {
+      "sha256": "77221470ee4ab60b02df94c800d4529ed262c117590c59944d3fbb4739942508",
+      "bytes": 34313
+    },
+    "csv/by_mechanism/C9.csv": {
+      "sha256": "95602f3ad2fd7320687825d423c4a656a1e925335822f6d1101307da374f426c",
+      "bytes": 35679
+    },
+    "csv/by_mechanism/M1.csv": {
+      "sha256": "9b38d4e7e3cee3c6945a54ffb57d63f38a98eb2911b8efc4b80b93834ea32425",
+      "bytes": 48108
+    },
+    "csv/by_mechanism/M10.csv": {
+      "sha256": "f68039508349551c7e5ccf1924c08219300e9d99949e93d3db82c4911add954c",
+      "bytes": 42114
+    },
+    "csv/by_mechanism/M2.csv": {
+      "sha256": "37486ab80cd911ae84be70d9e8ec4cd0376c2968dbf01183c400d00622795f8c",
+      "bytes": 42907
+    },
+    "csv/by_mechanism/M3.csv": {
+      "sha256": "226f64c7589936e5028eb5a19b0e1e6a38b19de59106652829e8489bf8c180ce",
+      "bytes": 44803
+    },
+    "csv/by_mechanism/M4.csv": {
+      "sha256": "399d8d41560adfa23aa7a7660975433abefc6ffbebcaad0d787e1b4d1f77c9d3",
+      "bytes": 43622
+    },
+    "csv/by_mechanism/M5.csv": {
+      "sha256": "0bc38a83f4bbd77599f9d765e33e0e9b3424e8852aa4b03c30591b2d67b61bcb",
+      "bytes": 40393
+    },
+    "csv/by_mechanism/M6.csv": {
+      "sha256": "938461a9911058f3c9bd861e6970536c88dfdfafafc7f68956995c79f57a7fff",
+      "bytes": 40823
+    },
+    "csv/by_mechanism/M7.csv": {
+      "sha256": "2898af66af267cbb70bbf04416f948d9586510a21440238bb67ba4cf93300fb9",
+      "bytes": 44055
+    },
+    "csv/by_mechanism/M8.csv": {
+      "sha256": "f8bb7f7d5f6c817839eebbd12d48b9555817faddc7eab67b81a34355e836a3f8",
+      "bytes": 45269
+    },
+    "csv/by_mechanism/M9.csv": {
+      "sha256": "0e417f6b8f99f5bf1cfcefc5a188b11e0818929e52b5b358583107a829f773a0",
+      "bytes": 43496
+    },
+    "csv/by_suite/ISA_SUITE.csv": {
+      "sha256": "7bf156db0f719c7a40f47ff2b9a726a538cb354afaa77594ac20f92d950d93b6",
+      "bytes": 344214
+    },
+    "csv/by_suite/OPC_SUITE.csv": {
+      "sha256": "8af37bbb3ebfe8dd98cb3f9fa41ef4824f1ece0b69fd5ae52fe2614c18a643f4",
+      "bytes": 434033
+    },
+    "csv/ALL_20_mechanisms_AS_BUILT_GOLD.csv": {
+      "sha256": "63aef750d6667617d64adfd66424d23d0825707b1f1536178b66080e7172b972",
+      "bytes": 778074
+    },
+    "ISA104_自研MVP_AsBuilt测试集_设计说明.docx": {
+      "sha256": "ff9432bb5921d31bd9ce9692d7daf11963b707480b6d25d43228de93e035f7f6",
+      "bytes": 42266
+    },
+    "AS_BUILT_TESTSET_GUIDE_EN.md": {
+      "sha256": "ae5df7e7567a9ab73e5a7f858ffebd4cb555f2f65bfc9a3e809ed6017495445c",
+      "bytes": 5813
+    }
+  }
+}

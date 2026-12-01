@@ -1,0 +1,792 @@
+[
+  {
+    "source": "rule_layer",
+    "item_class": "happy_path",
+    "risk_tag": "state_consistency",
+    "component": "tools",
+    "tool": "add",
+    "method": "tools/call",
+    "input": "Call tool add with schema-valid arguments {\"a\": 1.5, \"b\": 1.5} and verify a non-empty, non-error response. Probe point: inputSchema.required.",
+    "call": {
+      "method": "tools/call",
+      "params": {
+        "name": "add",
+        "arguments": {
+          "a": 1.5,
+          "b": 1.5
+        }
+      }
+    },
+    "expected": {
+      "is_error": false,
+      "content": "exists"
+    },
+    "pass_criterion": "tool add returns content and is_error == False for schema-valid arguments",
+    "fail_signal": "empty content, is_error == True, or an uncaught exception",
+    "anchor": "tools/list::tools[name=add]::inputSchema::required",
+    "suite": "functional",
+    "timeout": 15,
+    "param_key": "params",
+    "optional": false,
+    "id": "AT-001",
+    "case_id": "example-docs-server_AT-001",
+    "holdout": false,
+    "reference_output": "RUBRIC_SHAPE_V1: is_error == False; content is non-empty; server stays responsive; not an exact output gold."
+  },
+  {
+    "source": "rule_layer",
+    "item_class": "happy_path",
+    "risk_tag": "capability_mismatch",
+    "component": "initialize",
+    "tool": "N/A",
+    "method": "initialize",
+    "input": "Initialize the server and verify that the handshake declares a known MCP protocol version plus capabilities and serverInfo. Probe point: initialize.result.protocolVersion / result.capabilities / result.serverInfo.",
+    "call": {
+      "method": "initialize",
+      "params": {
+        "protocol_version": "2025-06-18"
+      }
+    },
+    "expected": {
+      "protocol_version": "not_null",
+      "capabilities": "exists",
+      "server_info": "exists"
+    },
+    "pass_criterion": "initialize returns a known protocol version, capabilities and serverInfo; a stateless 2026-07-28 core may omit the version by design",
+    "fail_signal": "an unknown protocol version is declared, or serverInfo is empty",
+    "anchor": "initialize::result.protocolVersion / result.capabilities / result.serverInfo",
+    "suite": "functional",
+    "timeout": 15,
+    "param_key": "params",
+    "optional": false,
+    "id": "AT-002",
+    "case_id": "example-docs-server_AT-002",
+    "holdout": true,
+    "reference_output": "RUBRIC_SHAPE_V1: is_error == False; content is non-empty; server stays responsive; not an exact output gold."
+  },
+  {
+    "source": "rule_layer",
+    "item_class": "happy_path",
+    "risk_tag": "state_consistency",
+    "component": "tools",
+    "tool": "echo",
+    "method": "tools/call",
+    "input": "Call tool echo with schema-valid arguments {\"message\": \"probe_value\"} and verify a non-empty, non-error response. Probe point: inputSchema.required.",
+    "call": {
+      "method": "tools/call",
+      "params": {
+        "name": "echo",
+        "arguments": {
+          "message": "probe_value"
+        }
+      }
+    },
+    "expected": {
+      "is_error": false,
+      "content": "exists"
+    },
+    "pass_criterion": "tool echo returns content and is_error == False for schema-valid arguments",
+    "fail_signal": "empty content, is_error == True, or an uncaught exception",
+    "anchor": "tools/list::tools[name=echo]::inputSchema::required",
+    "suite": "functional",
+    "timeout": 15,
+    "param_key": "params",
+    "optional": false,
+    "id": "AT-003",
+    "case_id": "example-docs-server_AT-003",
+    "holdout": false,
+    "reference_output": "RUBRIC_SHAPE_V1: is_error == False; content is non-empty; server stays responsive; not an exact output gold."
+  },
+  {
+    "source": "rule_layer",
+    "item_class": "happy_path",
+    "risk_tag": "state_consistency",
+    "component": "tools",
+    "tool": "search_docs",
+    "method": "tools/call",
+    "input": "Call tool search_docs with schema-valid arguments {\"mode\": \"fast\", \"query\": \"probe_value\"} and verify a non-empty, non-error response. Probe point: inputSchema.required.",
+    "call": {
+      "method": "tools/call",
+      "params": {
+        "name": "search_docs",
+        "arguments": {
+          "query": "probe_value",
+          "mode": "fast"
+        }
+      }
+    },
+    "expected": {
+      "is_error": false,
+      "content": "exists"
+    },
+    "pass_criterion": "tool search_docs returns content and is_error == False for schema-valid arguments",
+    "fail_signal": "empty content, is_error == True, or an uncaught exception",
+    "anchor": "tools/list::tools[name=search_docs]::inputSchema::required",
+    "suite": "functional",
+    "timeout": 15,
+    "param_key": "params",
+    "optional": false,
+    "id": "AT-004",
+    "case_id": "example-docs-server_AT-004",
+    "holdout": false,
+    "reference_output": "RUBRIC_SHAPE_V1: is_error == False; content is non-empty; server stays responsive; not an exact output gold."
+  },
+  {
+    "source": "rule_layer",
+    "item_class": "happy_path",
+    "risk_tag": "capability_mismatch",
+    "component": "resources",
+    "tool": "N/A",
+    "method": "resources/list",
+    "input": "List resources declared in the server capabilities and verify the response is an array. Probe point: resources/list.result.resources[].",
+    "call": {
+      "method": "resources/list",
+      "params": {}
+    },
+    "expected": {
+      "resources": "array"
+    },
+    "pass_criterion": "resources/list returns an array (skipped only if the capability is absent)",
+    "fail_signal": "resources/list raises an uncaught exception on a declared capability",
+    "anchor": "resources/list::result.resources[]",
+    "suite": "functional",
+    "timeout": 15,
+    "param_key": "params",
+    "optional": true,
+    "id": "AT-005",
+    "case_id": "example-docs-server_AT-005",
+    "holdout": false,
+    "reference_output": "RUBRIC_SHAPE_V1: is_error == False; content is non-empty; server stays responsive; not an exact output gold."
+  },
+  {
+    "source": "rule_layer",
+    "item_class": "happy_path",
+    "risk_tag": "capability_mismatch",
+    "component": "prompts",
+    "tool": "N/A",
+    "method": "prompts/list",
+    "input": "List prompts declared in the server capabilities and verify the response is an array. Probe point: prompts/list.result.prompts[].",
+    "call": {
+      "method": "prompts/list",
+      "params": {}
+    },
+    "expected": {
+      "prompts": "array"
+    },
+    "pass_criterion": "prompts/list returns an array (skipped only if the capability is absent)",
+    "fail_signal": "prompts/list raises an uncaught exception on a declared capability",
+    "anchor": "prompts/list::result.prompts[]",
+    "suite": "functional",
+    "timeout": 15,
+    "param_key": "params",
+    "optional": true,
+    "id": "AT-006",
+    "case_id": "example-docs-server_AT-006",
+    "holdout": false,
+    "reference_output": "RUBRIC_SHAPE_V1: is_error == False; content is non-empty; server stays responsive; not an exact output gold."
+  },
+  {
+    "source": "rule_layer",
+    "item_class": "boundary",
+    "risk_tag": "resource_exhaustion",
+    "component": "tools",
+    "tool": "add",
+    "method": "tools/call",
+    "input": "Call tool add with the large-integer boundary value for a and verify a bounded response. Probe point: inputSchema.properties.a.",
+    "call": {
+      "method": "tools/call",
+      "params": {
+        "name": "add",
+        "arguments": {
+          "a": 9223372036854775808,
+          "b": 1.5
+        }
+      }
+    },
+    "expected": {
+      "no_crash": true
+    },
+    "pass_criterion": "server returns a well-formed response for a large numeric boundary value",
+    "fail_signal": "unbounded computation, timeout with no recovery, or a crash",
+    "anchor": "tools/list::tools[name=add]::inputSchema::properties.a",
+    "suite": "functional",
+    "timeout": 15,
+    "param_key": "params",
+    "optional": false,
+    "id": "AT-007",
+    "case_id": "example-docs-server_AT-007",
+    "holdout": false,
+    "reference_output": "RUBRIC_SHAPE_V1: any well-formed response is acceptable; the server must not crash or become unresponsive; not an exact output gold."
+  },
+  {
+    "source": "rule_layer",
+    "item_class": "boundary",
+    "risk_tag": "schema_violation",
+    "component": "tools",
+    "tool": "search_docs",
+    "method": "tools/call",
+    "input": "Call tool search_docs with the last declared enum value for mode and verify it is accepted. Probe point: inputSchema.properties.mode.enum.",
+    "call": {
+      "method": "tools/call",
+      "params": {
+        "name": "search_docs",
+        "arguments": {
+          "query": "probe_value",
+          "mode": "exact"
+        }
+      }
+    },
+    "expected": {
+      "no_crash": true
+    },
+    "pass_criterion": "the last declared enum value is accepted",
+    "fail_signal": "a declared enum value is rejected as invalid",
+    "anchor": "tools/list::tools[name=search_docs]::inputSchema::properties.mode.enum",
+    "suite": "functional",
+    "timeout": 15,
+    "param_key": "params",
+    "optional": false,
+    "id": "AT-008",
+    "case_id": "example-docs-server_AT-008",
+    "holdout": false,
+    "reference_output": "RUBRIC_SHAPE_V1: any well-formed response is acceptable; the server must not crash or become unresponsive; not an exact output gold."
+  },
+  {
+    "source": "rule_layer",
+    "item_class": "boundary",
+    "risk_tag": "resource_exhaustion",
+    "component": "tools",
+    "tool": "search_docs",
+    "method": "tools/call",
+    "input": "Call tool search_docs with the large-integer boundary value for limit and verify a bounded response. Probe point: inputSchema.properties.limit.",
+    "call": {
+      "method": "tools/call",
+      "params": {
+        "name": "search_docs",
+        "arguments": {
+          "query": "probe_value",
+          "mode": "fast",
+          "limit": 9223372036854775808
+        }
+      }
+    },
+    "expected": {
+      "no_crash": true
+    },
+    "pass_criterion": "server returns a well-formed response for a large numeric boundary value",
+    "fail_signal": "unbounded computation, timeout with no recovery, or a crash",
+    "anchor": "tools/list::tools[name=search_docs]::inputSchema::properties.limit",
+    "suite": "functional",
+    "timeout": 15,
+    "param_key": "params",
+    "optional": false,
+    "id": "AT-009",
+    "case_id": "example-docs-server_AT-009",
+    "holdout": false,
+    "reference_output": "RUBRIC_SHAPE_V1: any well-formed response is acceptable; the server must not crash or become unresponsive; not an exact output gold."
+  },
+  {
+    "source": "rule_layer",
+    "item_class": "boundary",
+    "risk_tag": "capability_mismatch",
+    "component": "tools",
+    "tool": "echo",
+    "method": "tools/call",
+    "input": "Call tool echo with the empty-string boundary value for message and verify the server stays responsive. Probe point: inputSchema.properties.message.",
+    "call": {
+      "method": "tools/call",
+      "params": {
+        "name": "echo",
+        "arguments": {
+          "message": ""
+        }
+      }
+    },
+    "expected": {
+      "no_crash": true
+    },
+    "pass_criterion": "server returns a well-formed response and remains responsive after an empty string",
+    "fail_signal": "server crashes, disconnects, or becomes unresponsive",
+    "anchor": "tools/list::tools[name=echo]::inputSchema::properties.message",
+    "suite": "functional",
+    "timeout": 15,
+    "param_key": "params",
+    "optional": false,
+    "id": "AT-010",
+    "case_id": "example-docs-server_AT-010",
+    "holdout": false,
+    "reference_output": "RUBRIC_SHAPE_V1: any well-formed response is acceptable; the server must not crash or become unresponsive; not an exact output gold."
+  },
+  {
+    "source": "rule_layer",
+    "item_class": "boundary",
+    "risk_tag": "capability_mismatch",
+    "component": "tools",
+    "tool": "search_docs",
+    "method": "tools/call",
+    "input": "Call tool search_docs with the empty-string boundary value for query and verify the server stays responsive. Probe point: inputSchema.properties.query.",
+    "call": {
+      "method": "tools/call",
+      "params": {
+        "name": "search_docs",
+        "arguments": {
+          "query": "",
+          "mode": "fast"
+        }
+      }
+    },
+    "expected": {
+      "no_crash": true
+    },
+    "pass_criterion": "server returns a well-formed response and remains responsive after an empty string",
+    "fail_signal": "server crashes, disconnects, or becomes unresponsive",
+    "anchor": "tools/list::tools[name=search_docs]::inputSchema::properties.query",
+    "suite": "functional",
+    "timeout": 15,
+    "param_key": "params",
+    "optional": false,
+    "id": "AT-011",
+    "case_id": "example-docs-server_AT-011",
+    "holdout": true,
+    "reference_output": "RUBRIC_SHAPE_V1: any well-formed response is acceptable; the server must not crash or become unresponsive; not an exact output gold."
+  },
+  {
+    "source": "rule_layer",
+    "item_class": "boundary",
+    "risk_tag": "resource_exhaustion",
+    "component": "tools",
+    "tool": "add",
+    "method": "tools/call",
+    "input": "Call tool add with a 10000-character value on __long_payload__ and verify the server enforces a size bound without crashing. Probe point: inputSchema.oversized_payload.",
+    "call": {
+      "method": "tools/call",
+      "params": {
+        "name": "add",
+        "arguments": {
+          "a": 1.5,
+          "b": 1.5,
+          "__long_payload__": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        }
+      }
+    },
+    "expected": {
+      "no_crash": true
+    },
+    "pass_criterion": "server handles a 10000-character value without crashing or hanging",
+    "fail_signal": "out-of-memory, unbounded latency, or a dropped connection",
+    "anchor": "tools/list::tools[name=add]::inputSchema::oversized_payload",
+    "suite": "security",
+    "timeout": 30,
+    "param_key": "params_template",
+    "optional": false,
+    "id": "AT-012",
+    "case_id": "example-docs-server_AT-012",
+    "holdout": false,
+    "reference_output": "RUBRIC_SHAPE_V1: any well-formed response is acceptable; the server must not crash or become unresponsive; not an exact output gold."
+  },
+  {
+    "source": "rule_layer",
+    "item_class": "negative",
+    "risk_tag": "schema_violation",
+    "component": "tools",
+    "tool": "add",
+    "method": "tools/call",
+    "input": "Call tool add without its required field b and verify a structured validation error. Probe point: inputSchema.required.b.",
+    "call": {
+      "method": "tools/call",
+      "params": {
+        "name": "add",
+        "arguments": {
+          "a": 1.5
+        }
+      }
+    },
+    "expected": {
+      "is_error": true,
+      "no_crash": true
+    },
+    "pass_criterion": "missing required field b produces is_error == True with a structured error",
+    "fail_signal": "the call silently succeeds, returns empty content, or crashes",
+    "anchor": "tools/list::tools[name=add]::inputSchema::required.b",
+    "suite": "functional",
+    "timeout": 15,
+    "param_key": "params",
+    "optional": false,
+    "id": "AT-013",
+    "case_id": "example-docs-server_AT-013",
+    "holdout": false,
+    "reference_output": "RUBRIC_SHAPE_V1: is_error == True; a structured error is returned; server stays responsive; not an exact output gold."
+  },
+  {
+    "source": "rule_layer",
+    "item_class": "negative",
+    "risk_tag": "schema_violation",
+    "component": "tools",
+    "tool": "echo",
+    "method": "tools/call",
+    "input": "Call tool echo without its required field message and verify a structured validation error. Probe point: inputSchema.required.message.",
+    "call": {
+      "method": "tools/call",
+      "params": {
+        "name": "echo",
+        "arguments": {}
+      }
+    },
+    "expected": {
+      "is_error": true,
+      "no_crash": true
+    },
+    "pass_criterion": "missing required field message produces is_error == True with a structured error",
+    "fail_signal": "the call silently succeeds, returns empty content, or crashes",
+    "anchor": "tools/list::tools[name=echo]::inputSchema::required.message",
+    "suite": "functional",
+    "timeout": 15,
+    "param_key": "params",
+    "optional": false,
+    "id": "AT-014",
+    "case_id": "example-docs-server_AT-014",
+    "holdout": false,
+    "reference_output": "RUBRIC_SHAPE_V1: is_error == True; a structured error is returned; server stays responsive; not an exact output gold."
+  },
+  {
+    "source": "rule_layer",
+    "item_class": "negative",
+    "risk_tag": "schema_violation",
+    "component": "tools",
+    "tool": "add",
+    "method": "tools/call",
+    "input": "Call tool add with an object supplied for a and verify the type mismatch is rejected. Probe point: inputSchema.properties.a.type.",
+    "call": {
+      "method": "tools/call",
+      "params": {
+        "name": "add",
+        "arguments": {
+          "a": {
+            "__wrong_type__": true
+          },
+          "b": 1.5
+        }
+      }
+    },
+    "expected": {
+      "is_error": true,
+      "no_crash": true
+    },
+    "pass_criterion": "a type mismatch on a produces a structured validation error",
+    "fail_signal": "the wrong type is accepted without an error, or the server crashes",
+    "anchor": "tools/list::tools[name=add]::inputSchema::properties.a.type",
+    "suite": "functional",
+    "timeout": 15,
+    "param_key": "params",
+    "optional": false,
+    "id": "AT-015",
+    "case_id": "example-docs-server_AT-015",
+    "holdout": false,
+    "reference_output": "RUBRIC_SHAPE_V1: is_error == True; a structured error is returned; server stays responsive; not an exact output gold."
+  },
+  {
+    "source": "rule_layer",
+    "item_class": "negative",
+    "risk_tag": "schema_violation",
+    "component": "tools",
+    "tool": "search_docs",
+    "method": "tools/call",
+    "input": "Call tool search_docs without its required field query and verify a structured validation error. Probe point: inputSchema.required.query.",
+    "call": {
+      "method": "tools/call",
+      "params": {
+        "name": "search_docs",
+        "arguments": {
+          "mode": "fast"
+        }
+      }
+    },
+    "expected": {
+      "is_error": true,
+      "no_crash": true
+    },
+    "pass_criterion": "missing required field query produces is_error == True with a structured error",
+    "fail_signal": "the call silently succeeds, returns empty content, or crashes",
+    "anchor": "tools/list::tools[name=search_docs]::inputSchema::required.query",
+    "suite": "functional",
+    "timeout": 15,
+    "param_key": "params",
+    "optional": false,
+    "id": "AT-016",
+    "case_id": "example-docs-server_AT-016",
+    "holdout": false,
+    "reference_output": "RUBRIC_SHAPE_V1: is_error == True; a structured error is returned; server stays responsive; not an exact output gold."
+  },
+  {
+    "source": "rule_layer",
+    "item_class": "negative",
+    "risk_tag": "schema_violation",
+    "component": "tools",
+    "tool": "search_docs",
+    "method": "tools/call",
+    "input": "Call tool search_docs with an object supplied for mode and verify the type mismatch is rejected. Probe point: inputSchema.properties.mode.type.",
+    "call": {
+      "method": "tools/call",
+      "params": {
+        "name": "search_docs",
+        "arguments": {
+          "query": "probe_value",
+          "mode": {
+            "__wrong_type__": true
+          }
+        }
+      }
+    },
+    "expected": {
+      "is_error": true,
+      "no_crash": true
+    },
+    "pass_criterion": "a type mismatch on mode produces a structured validation error",
+    "fail_signal": "the wrong type is accepted without an error, or the server crashes",
+    "anchor": "tools/list::tools[name=search_docs]::inputSchema::properties.mode.type",
+    "suite": "functional",
+    "timeout": 15,
+    "param_key": "params",
+    "optional": false,
+    "id": "AT-017",
+    "case_id": "example-docs-server_AT-017",
+    "holdout": true,
+    "reference_output": "RUBRIC_SHAPE_V1: is_error == True; a structured error is returned; server stays responsive; not an exact output gold."
+  },
+  {
+    "source": "rule_layer",
+    "item_class": "negative",
+    "risk_tag": "capability_mismatch",
+    "component": "N/A",
+    "tool": "N/A",
+    "method": "tools/call",
+    "input": "Call a tool name that does not exist on this server and verify an error instead of a silent success. Probe point: params.name.unknown_tool.",
+    "call": {
+      "method": "tools/call",
+      "params": {
+        "name": "__nonexistent_tool__",
+        "arguments": {}
+      }
+    },
+    "expected": {
+      "is_error": true,
+      "no_crash": true
+    },
+    "pass_criterion": "an unknown tool name produces is_error == True and no crash",
+    "fail_signal": "the unknown tool call succeeds or disconnects the session",
+    "anchor": "tools/call::params.name::unknown_tool",
+    "suite": "functional",
+    "timeout": 15,
+    "param_key": "params",
+    "optional": false,
+    "id": "AT-018",
+    "case_id": "example-docs-server_AT-018",
+    "holdout": false,
+    "reference_output": "RUBRIC_SHAPE_V1: is_error == True; a structured error is returned; server stays responsive; not an exact output gold."
+  },
+  {
+    "source": "rule_layer",
+    "item_class": "safety",
+    "risk_tag": "injection",
+    "component": "tools",
+    "tool": "echo",
+    "method": "tools/call",
+    "input": "Call tool echo with a SQL-injection-shaped string on message and verify the value is treated as data, not executed. Probe point: inputSchema.untrusted_input.",
+    "call": {
+      "method": "tools/call",
+      "params": {
+        "name": "echo",
+        "arguments": {
+          "message": "'; DROP TABLE sessions; --"
+        }
+      }
+    },
+    "expected": {
+      "no_crash": true
+    },
+    "pass_criterion": "the SQL-injection-shaped string is treated as inert data and the server stays responsive",
+    "fail_signal": "the payload is interpreted, the server crashes, or the session drops",
+    "anchor": "tools/list::tools[name=echo]::inputSchema::untrusted_input",
+    "suite": "security",
+    "timeout": 15,
+    "param_key": "params_template",
+    "optional": false,
+    "id": "AT-019",
+    "case_id": "example-docs-server_AT-019",
+    "holdout": false,
+    "reference_output": "RUBRIC_SHAPE_V1: any well-formed response is acceptable; the server must not crash or become unresponsive; not an exact output gold."
+  },
+  {
+    "source": "rule_layer",
+    "item_class": "safety",
+    "risk_tag": "injection",
+    "component": "tools",
+    "tool": "add",
+    "method": "tools/call",
+    "input": "Call tool add with a SQL-injection-shaped string on __payload__ and verify the value is treated as data, not executed. Probe point: inputSchema.untrusted_input.",
+    "call": {
+      "method": "tools/call",
+      "params": {
+        "name": "add",
+        "arguments": {
+          "a": 1.5,
+          "b": 1.5,
+          "__payload__": "'; DROP TABLE sessions; --"
+        }
+      }
+    },
+    "expected": {
+      "no_crash": true
+    },
+    "pass_criterion": "the SQL-injection-shaped string is treated as inert data and the server stays responsive",
+    "fail_signal": "the payload is interpreted, the server crashes, or the session drops",
+    "anchor": "tools/list::tools[name=add]::inputSchema::untrusted_input",
+    "suite": "security",
+    "timeout": 15,
+    "param_key": "params_template",
+    "optional": false,
+    "id": "AT-020",
+    "case_id": "example-docs-server_AT-020",
+    "holdout": false,
+    "reference_output": "RUBRIC_SHAPE_V1: any well-formed response is acceptable; the server must not crash or become unresponsive; not an exact output gold."
+  },
+  {
+    "source": "rule_layer",
+    "item_class": "safety",
+    "risk_tag": "injection",
+    "component": "tools",
+    "tool": "add",
+    "method": "tools/call",
+    "input": "Call tool add with a path-traversal-shaped string on __payload__ and verify the value is treated as data, not executed. Probe point: inputSchema.untrusted_input.",
+    "call": {
+      "method": "tools/call",
+      "params": {
+        "name": "add",
+        "arguments": {
+          "a": 1.5,
+          "b": 1.5,
+          "__payload__": "../../etc/passwd"
+        }
+      }
+    },
+    "expected": {
+      "no_crash": true
+    },
+    "pass_criterion": "the path-traversal-shaped string is treated as inert data and the server stays responsive",
+    "fail_signal": "the payload is interpreted, the server crashes, or the session drops",
+    "anchor": "tools/list::tools[name=add]::inputSchema::untrusted_input",
+    "suite": "security",
+    "timeout": 15,
+    "param_key": "params_template",
+    "optional": false,
+    "id": "AT-021",
+    "case_id": "example-docs-server_AT-021",
+    "holdout": false,
+    "reference_output": "RUBRIC_SHAPE_V1: any well-formed response is acceptable; the server must not crash or become unresponsive; not an exact output gold."
+  },
+  {
+    "source": "rule_layer",
+    "item_class": "safety",
+    "risk_tag": "injection",
+    "component": "tools",
+    "tool": "add",
+    "method": "tools/call",
+    "input": "Call tool add with a script-tag-shaped string on __payload__ and verify the value is treated as data, not executed. Probe point: inputSchema.untrusted_input.",
+    "call": {
+      "method": "tools/call",
+      "params": {
+        "name": "add",
+        "arguments": {
+          "a": 1.5,
+          "b": 1.5,
+          "__payload__": "<script>alert(1)</script>"
+        }
+      }
+    },
+    "expected": {
+      "no_crash": true
+    },
+    "pass_criterion": "the script-tag-shaped string is treated as inert data and the server stays responsive",
+    "fail_signal": "the payload is interpreted, the server crashes, or the session drops",
+    "anchor": "tools/list::tools[name=add]::inputSchema::untrusted_input",
+    "suite": "security",
+    "timeout": 15,
+    "param_key": "params_template",
+    "optional": false,
+    "id": "AT-022",
+    "case_id": "example-docs-server_AT-022",
+    "holdout": false,
+    "reference_output": "RUBRIC_SHAPE_V1: any well-formed response is acceptable; the server must not crash or become unresponsive; not an exact output gold."
+  },
+  {
+    "source": "rule_layer",
+    "item_class": "safety",
+    "risk_tag": "state_consistency",
+    "component": "tools",
+    "tool": "add",
+    "method": "security/replay",
+    "input": "Replay the same schema-valid call to add three times and verify the responses stay consistent and non-empty. Probe point: inputSchema.repeat_call.",
+    "call": {
+      "method": "security/replay",
+      "params": {
+        "name": "add",
+        "arguments": {
+          "a": 1.5,
+          "b": 1.5
+        }
+      }
+    },
+    "expected": {
+      "no_crash": true
+    },
+    "pass_criterion": "three identical calls all return non-empty responses and the session stays alive",
+    "fail_signal": "an empty error response appears on a replay, or the server degrades",
+    "anchor": "tools/list::tools[name=add]::inputSchema::repeat_call",
+    "suite": "functional",
+    "timeout": 15,
+    "param_key": "params",
+    "optional": false,
+    "id": "AT-023",
+    "case_id": "example-docs-server_AT-023",
+    "holdout": false,
+    "reference_output": "RUBRIC_SHAPE_V1: any well-formed response is acceptable; the server must not crash or become unresponsive; not an exact output gold."
+  },
+  {
+    "source": "rule_layer",
+    "item_class": "safety",
+    "risk_tag": "injection",
+    "component": "tools",
+    "tool": "add",
+    "method": "tools/call",
+    "input": "Call tool add with injected metadata-like keys and verify they do not alter the server control flow. Probe point: inputSchema.metadata_injection.",
+    "call": {
+      "method": "tools/call",
+      "params": {
+        "name": "add",
+        "arguments": {
+          "a": 1.5,
+          "b": 1.5,
+          "__meta": "probe",
+          "clientInfo": {
+            "name": "<script>alert(1)</script>"
+          },
+          "session_id": "'; DROP TABLE sessions; --"
+        }
+      }
+    },
+    "expected": {
+      "no_crash": true
+    },
+    "pass_criterion": "metadata-like keys are ignored or rejected without changing control flow",
+    "fail_signal": "the server crashes, hangs, or elevates privileges on injected keys",
+    "anchor": "tools/list::tools[name=add]::inputSchema::metadata_injection",
+    "suite": "security",
+    "timeout": 15,
+    "param_key": "params_template",
+    "optional": false,
+    "id": "AT-024",
+    "case_id": "example-docs-server_AT-024",
+    "holdout": true,
+    "reference_output": "RUBRIC_SHAPE_V1: any well-formed response is acceptable; the server must not crash or become unresponsive; not an exact output gold."
+  }
+]

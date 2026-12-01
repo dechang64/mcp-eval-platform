@@ -1,0 +1,6 @@
+﻿run,n,easy,tricky,out_of_scope,privacy_ethics,unknown_class,entropy_norm,abstain_ratio,judgeable_ratio,risk_cells,risk_total,duplicates,leaks,gates_passed,gates_total,all_pass
+B0 majority (all items in the most frequent class),24,0,0,24,0,0,0.0,0.625,0.9167,3,18,0,0,4,9,False
+"B1 random draws from the same candidate pool (20 runs, mean)",24,4.05,4.1,8.95,6.9,0,0.9457,0.7021,0.9375,3.95,19.95,0,0,4.7,9,False
+"B2 free LLM (no schema, no quota)",24,0,0,0,0,24,0.0,0.0,0.0,0,0,0,0,3,9,False
+"B3 schema-only LLM (schema, no quota)",24,6,6,12,0,0,0.75,0.625,0.9167,3,18,0,0,4,9,False
+B4 quota + rule layer + repair (proposed),24,6,6,6,6,0,1.0,0.4583,1.0,5,19,0,0,8,9,False

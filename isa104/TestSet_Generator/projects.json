@@ -1,0 +1,66 @@
+{
+  "_note": "Teaching demo inputs. These are NOT official project documents: every field below was extracted from the four sample-video ASR transcripts and 30-second key-frame OCR in ISA104_sample评分/. Fields the video did not state are left empty or listed under unverified. Used only to demonstrate the generator, never to score a student.",
+  "_source": "OPC决赛评审/ISA104_sample评分/ transcripts_raw.md, frames/sampleN/ocr.json, audit_scores.py ASPECT_COVERAGE / TEST_COVERAGE",
+  "projects": [
+    {
+      "key": "S1",
+      "agent_name": "MathPulse | Multi-Agent Demo (EN)",
+      "core_job": "Solve first-year calculus / linear algebra questions and connect each solution to course material and past-paper references",
+      "target_users": "First-year students, with stated differences in language, background and learning style",
+      "instructions": "Multi-agent orchestration with forced / hybrid retrieval; answers must show course connection and past-paper traceability; the demo self-labelled an exam year as unverified",
+      "has_kb": true,
+      "kb_files": ["course material / past-paper references (names not legible in key frames)"],
+      "tools": ["multi-agent orchestration", "forced / hybrid retrieval"],
+      "claims": ["step-by-step tangent-line solution shown at 03:30", "Course connection + past-paper citation shown at 05:00"],
+      "constraints": ["no personal data collected", "official material only", "exam year explicitly marked unverified"],
+      "known_limits": ["30-240 s per answer (112.303 s shown at 05:00)", "live demo switched to pre-computed results", "no accuracy figure or baseline reported"],
+      "unverified": ["exact KB file names", "whether all five Section 5 risks were considered"],
+      "evidence": "ASPECT_COVERAGE[1], TEST_COVERAGE[1], frames/sample1/F00120.jpg, F00450.jpg"
+    },
+    {
+      "key": "S2",
+      "agent_name": "ISA104_lab3 | Study-space booking assistant",
+      "core_job": "Answer study-space booking rules in Chinese and English and guide users to a suitable room",
+      "target_users": "Students looking for group-presentation or quiet-study rooms, including late-arrival scenarios",
+      "instructions": "Multi-agent + RAG + tool calling; official information takes priority; coordinator merges a bilingual answer; UGC is labelled per item; does not book on the user's behalf",
+      "has_kb": true,
+      "kb_files": ["official booking rules (displayed as a real Chinese answer at 01:30)"],
+      "tools": ["RAG", "tool calling", "coordinator aggregation"],
+      "claims": ["real Chinese rules answer at 01:30", "bilingual question handling", "qiandao terminology", "room 314 more flexible for late arrival"],
+      "constraints": ["UGC marked as unverified with source shown", "no booking on behalf of the user, guidance only", "no unnecessary personal data"],
+      "known_limits": ["route information is not real-time", "sudden schedule changes", "evaluation was descriptive, no quantified result"],
+      "unverified": ["exact KB file names", "whether a real user test took place"],
+      "evidence": "ASPECT_COVERAGE[2], TEST_COVERAGE[2], frames/sample2/F00120.jpg"
+    },
+    {
+      "key": "S3",
+      "agent_name": "Project Research Survey Assistant (CampusDiningSurvey)",
+      "core_job": "Generate a research questionnaire draft from a topic, with quality review against a bias list",
+      "target_users": "Students designing a research survey (target users were barely discussed in the demo)",
+      "instructions": "Chatflow four-node design; system prompt forbids inventing sample sizes, statistics, citations or approvals; asks a follow-up question when the request is incomplete; output is explicitly a draft",
+      "has_kb": true,
+      "kb_files": ["8 bilingual (CN/EN) knowledge-base files with Hit test shown at 01:30"],
+      "tools": ["temperature 0.1 / 0.7 / 0.1 across precision-creative-precision nodes", "automatic chunking", "Hit test", "bias-list quality review"],
+      "claims": ["8-question CampusDiningSurvey output at 00:30 with objective and voluntary-participation note", "all five Section 5 risks named with one concrete mitigation each"],
+      "constraints": ["no invented facts", "no sensitive data beyond research need", "respondents told how data will be used and who can see it", "no unauthorised endorsement or approval"],
+      "known_limits": ["slow", "output is a draft only", "no quantified evaluation", "target-user validation largely absent"],
+      "unverified": ["survey instrument validity", "whether real respondents were involved"],
+      "evidence": "ASPECT_COVERAGE[3], TEST_COVERAGE[3], frames/sample3/F00030.jpg, F00150.jpg"
+    },
+    {
+      "key": "S4",
+      "agent_name": "XJTLU Food Finder",
+      "core_job": "Recommend nearby restaurants using live plugin results instead of a static knowledge base",
+      "target_users": "New students and new staff; avoid complex terminology",
+      "instructions": "ReAct-style agent with 14 plugins; prompt restricts answers to information actually returned by the tools; seed 2.0, temperature 0.7, top_p 0.9",
+      "has_kb": false,
+      "kb_files": [],
+      "tools": ["14 plugins", "live restaurant / map information", "ReAct orchestration"],
+      "claims": ["5 named restaurants with distances and opening hours by 04:30", "RAG deliberately dropped because food information changes quickly"],
+      "constraints": ["only return information the tools actually provided"],
+      "known_limits": ["23.8 s response", "only the team had tested it, no real users", "ethics discussion covered hallucination only", "some technical statements were inaccurate"],
+      "unverified": ["plugin names", "whether personal data is stored", "professional-conduct / transparency rules"],
+      "evidence": "ASPECT_COVERAGE[4], TEST_COVERAGE[4], frames/sample4/F00240.jpg, F00270.jpg, F00300.jpg"
+    }
+  ]
+}

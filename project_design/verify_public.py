@@ -57,7 +57,10 @@ def shipped_files():
         if p.name in ("kb.json", "profile.json") and p.parent.name == "data":
             continue  # local runtime state, never shipped
         out.append(p)
-    out += [ROOT / "app.py", ROOT / "modules" / "project_design_board.py"]
+    out += [ROOT / "app.py", ROOT / "modules" / "project_design_board.py",
+            ROOT / "modules" / "auto_testset.py",
+            ROOT / "core" / "testset_generator.py"]
+    out += sorted((ROOT / "tools").glob("*.py"))
     return out
 
 
@@ -89,17 +92,28 @@ def main():
     except Exception as exc:
         ok(False, f"new page import failed: {type(exc).__name__}: {exc}")
 
+    try:
+        import modules.auto_testset as auto
+        ok(hasattr(auto, "render") and auto.EXAMPLE.exists(),
+           "auto test-set page imports and resolves its example snapshot")
+    except Exception as exc:
+        ok(False, f"auto test-set page import failed: {type(exc).__name__}: {exc}")
+
     app_src = text(ROOT / "app.py")
     ok("🎯 Project Design Board" in app_src and
        "from modules.project_design_board import render" in app_src,
        "main app registers navigation item + import branch")
     nav = re.search(r"ALL_PAGES = \[(.*?)\]", app_src, re.S)
     nav_items = re.findall(r'"([^"]+)"', nav.group(1)) if nav else []
-    ok(len(nav_items) == 11 and "🎯 Project Design Board" in nav_items,
-       f"main app navigation lists 11 pages incl. the board ({len(nav_items)})")
+    ok(len(nav_items) == 12 and "🎯 Project Design Board" in nav_items,
+       f"main app navigation lists 12 pages incl. the board ({len(nav_items)})")
+    ok("🧪 Auto TestSet" in nav_items and
+       "from modules.auto_testset import render" in app_src,
+       "main app registers the server-aware generator page + import branch")
     ro = re.search(r"READONLY_PAGES = \[(.*?)\]", app_src, re.S)
-    ok(bool(ro) and "🎯 Project Design Board" in ro.group(1),
-       "hosted read-only demo keeps the board visible")
+    ok(bool(ro) and "🎯 Project Design Board" in ro.group(1)
+       and "🧪 Auto TestSet" in ro.group(1),
+       "hosted read-only demo keeps the board and offline generator visible")
     ok((ROOT / "project_design" / "dashboard" / "README.md").exists() and
        (ROOT / "project_design" / "README.md").exists(),
        "submodule and dashboard READMEs ship")

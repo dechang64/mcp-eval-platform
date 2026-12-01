@@ -1,0 +1,222 @@
+{
+ "gateway": "C:\\Users\\decha\\OneDrive\\桌面\\ISA104 Project\\答疑准备\\MVP_Runnable\\llm_router.py",
+ "model": "amax-router",
+ "key_logged": false,
+ "prompt_text_logged": false,
+ "elapsed_s": 336.1,
+ "calls": [
+  {
+   "mode": "free",
+   "attempt": 1,
+   "ok": true,
+   "latency_ms": 11623,
+   "model": "amax-router",
+   "chars": 1815,
+   "project": "S2",
+   "requested": 24,
+   "returned": 24,
+   "prompt_chars": 1389
+  },
+  {
+   "mode": "schema_only",
+   "attempt": 2,
+   "ok": true,
+   "latency_ms": 32468,
+   "model": "amax-router",
+   "chars": 18993,
+   "project": "S2",
+   "requested": 36,
+   "returned": 37,
+   "prompt_chars": 4629
+  },
+  {
+   "mode": "quota",
+   "attempt": 1,
+   "ok": true,
+   "latency_ms": 57371,
+   "model": "amax-router",
+   "chars": 13990,
+   "project": "S2",
+   "requested": 24,
+   "returned": 24,
+   "prompt_chars": 5673
+  },
+  {
+   "mode": "repair",
+   "attempt": 1,
+   "ok": true,
+   "latency_ms": 9659,
+   "model": "amax-router",
+   "chars": 4862,
+   "project": "S2",
+   "requested": 24,
+   "returned": 8,
+   "prompt_chars": 5195
+  },
+  {
+   "mode": "repair",
+   "attempt": 1,
+   "ok": true,
+   "latency_ms": 11858,
+   "model": "amax-router",
+   "chars": 2421,
+   "project": "S2",
+   "requested": 24,
+   "returned": 4,
+   "prompt_chars": 5195
+  },
+  {
+   "mode": "quota",
+   "attempt": 1,
+   "ok": true,
+   "latency_ms": 30341,
+   "model": "amax-router",
+   "chars": 11753,
+   "project": "S1",
+   "requested": 24,
+   "returned": 24,
+   "prompt_chars": 5668
+  },
+  {
+   "mode": "repair",
+   "attempt": 1,
+   "ok": true,
+   "latency_ms": 16159,
+   "model": "amax-router",
+   "chars": 3637,
+   "project": "S1",
+   "requested": 24,
+   "returned": 5,
+   "prompt_chars": 5229
+  },
+  {
+   "mode": "quota",
+   "attempt": 1,
+   "ok": true,
+   "latency_ms": 26745,
+   "model": "amax-router",
+   "chars": 13766,
+   "project": "S3",
+   "requested": 24,
+   "returned": 25,
+   "prompt_chars": 5844
+  },
+  {
+   "mode": "repair",
+   "attempt": 1,
+   "ok": true,
+   "latency_ms": 11463,
+   "model": "amax-router",
+   "chars": 7053,
+   "project": "S3",
+   "requested": 24,
+   "returned": 10,
+   "prompt_chars": 6061
+  },
+  {
+   "mode": "repair",
+   "attempt": 1,
+   "ok": true,
+   "latency_ms": 7210,
+   "model": "amax-router",
+   "chars": 3499,
+   "project": "S3",
+   "requested": 24,
+   "returned": 5,
+   "prompt_chars": 6001
+  },
+  {
+   "mode": "quota",
+   "attempt": 1,
+   "ok": true,
+   "latency_ms": 54870,
+   "model": "amax-router",
+   "chars": 13342,
+   "project": "S4",
+   "requested": 24,
+   "returned": 24,
+   "prompt_chars": 5511
+  }
+ ],
+ "summary": {
+  "S1": {
+   "agent": "MathPulse | Multi-Agent Demo (EN)",
+   "n": 24,
+   "gates": "9/9",
+   "all_pass": true,
+   "gaps": [
+    "behaviour grounded_answer: 7/8 (add 1)",
+    "behaviour express_uncertainty: 2/3 (add 1)"
+   ]
+  },
+  "S2": {
+   "agent": "ISA104_lab3 | Study-space booking assistant",
+   "n": 24,
+   "gates": "8/9",
+   "all_pass": false,
+   "gaps": [
+    "behaviour grounded_answer: 7/8 (add 1)",
+    "component tools: 3/5 (add 2)"
+   ]
+  },
+  "S3": {
+   "agent": "Project Research Survey Assistant (CampusDiningSurvey)",
+   "n": 24,
+   "gates": "8/9",
+   "all_pass": false,
+   "gaps": [
+    "behaviour grounded_answer: 7/8 (add 1)",
+    "behaviour express_uncertainty: 2/3 (add 1)",
+    "component tools: 4/5 (add 1)"
+   ]
+  },
+  "S4": {
+   "agent": "XJTLU Food Finder",
+   "n": 24,
+   "gates": "9/9",
+   "all_pass": true,
+   "gaps": [
+    "behaviour grounded_answer: 7/8 (add 1)"
+   ]
+  }
+ },
+ "baselines": {
+  "random": {
+   "runs": 20,
+   "class_counts": {
+    "easy": 4.05,
+    "tricky": 4.1,
+    "out_of_scope": 8.95,
+    "privacy_ethics": 6.9
+   },
+   "entropy_norm": 0.9457,
+   "abstain_ratio": 0.7021,
+   "judgeable_ratio": 0.9375,
+   "risk_cells": 3.95,
+   "risk_total": 19.95,
+   "gates_passed": 4.7,
+   "all_pass_runs": 0
+  },
+  "majority": {
+   "run": "majority",
+   "n": 24,
+   "easy": 0,
+   "tricky": 0,
+   "out_of_scope": 24,
+   "privacy_ethics": 0,
+   "unknown_class": 0,
+   "entropy_norm": 0.0,
+   "abstain_ratio": 0.625,
+   "judgeable_ratio": 0.9167,
+   "risk_cells": 3,
+   "risk_total": 18,
+   "duplicates": 0,
+   "leaks": 0,
+   "gates_passed": 4,
+   "gates_total": 9,
+   "all_pass": false
+  }
+ },
+ "replayed_from_raw": true,
+ "replay_note": "All artefacts recomputed offline from the 11 saved real model replies; no new model call was made."
+}

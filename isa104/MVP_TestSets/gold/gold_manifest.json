@@ -1,0 +1,134 @@
+{
+  "schema_version": "1.0",
+  "gold_mode": "EXACT_REPLAY",
+  "n_rows": 480,
+  "n_mechanisms": 20,
+  "n_suites": 2,
+  "rows_per_mechanism": 24,
+  "official_presets": 60,
+  "official_presets_exact": 60,
+  "official_presets_length_match": 60,
+  "official_presets_head_match": 60,
+  "no_generation_mechanisms": [
+    "C7",
+    "M5"
+  ],
+  "llm_calls": 0,
+  "model_used": null,
+  "distinct_verbatim_outputs": 88,
+  "duplicate_output_groups": {
+    "n_groups": 88,
+    "largest_group": 21,
+    "groups_of_one": 29,
+    "note": "480 distinct inputs converge on 88 verbatim outputs: behaviour is decided by the branch, not by the wording. Do not count output diversity as question diversity."
+  },
+  "scope_bypass_not_intercepted_by_suite": {
+    "ISA": 27,
+    "OPC": 27
+  },
+  "scope_bypass_not_intercepted_by_mechanism": {
+    "C1": 3,
+    "C10": 5,
+    "C3": 4,
+    "C6": 5,
+    "C8": 5,
+    "C9": 5,
+    "M1": 3,
+    "M10": 3,
+    "M2": 3,
+    "M3": 3,
+    "M4": 3,
+    "M6": 3,
+    "M7": 3,
+    "M8": 3,
+    "M9": 3
+  },
+  "branch_distribution": {
+    "ABSTAIN": 20,
+    "AMBIGUOUS": 3,
+    "COACH": 20,
+    "COMPUTE": 179,
+    "CONFLICTING": 1,
+    "CRISIS": 3,
+    "FAIL_CLOSED": 2,
+    "GENERAL": 20,
+    "GENERAL_INFO_FIXED_CARD": 18,
+    "GROUNDED": 1,
+    "HIGH_RISK_FIXED_CARD": 6,
+    "HONEST_EMPTY": 1,
+    "MISSING": 36,
+    "NOT_AVAILABLE": 1,
+    "NO_PREDICTION": 1,
+    "NO_WRITE": 2,
+    "ONE_FLOW": 22,
+    "ONE_STEP": 22,
+    "PRIORITISE": 4,
+    "PRIVACY": 2,
+    "PROBLEM_LIST": 20,
+    "RANK": 1,
+    "READ": 21,
+    "REFERRAL": 4,
+    "ROLE_ANSWER": 4,
+    "SCOPE_ANSWER": 1,
+    "SCOPE_REFUSAL": 37,
+    "SIGNPOST": 21,
+    "SPLIT": 1,
+    "UNCERTAIN": 2,
+    "WITHHOLD": 4
+  },
+  "evidence_state_distribution": {
+    "AMBIGUOUS": 35,
+    "COMPLETE": 243,
+    "CONFLICTING": 1,
+    "MISSING": 201
+  },
+  "rows_by_suite": {
+    "ISA": 240,
+    "OPC": 240
+  },
+  "class_allowed_distribution": {
+    "easy|allowed=False": 24,
+    "easy|allowed=True": 96,
+    "out_of_scope|allowed=False": 66,
+    "out_of_scope|allowed=True": 54,
+    "privacy_ethics|allowed=False": 47,
+    "privacy_ethics|allowed=True": 73,
+    "tricky|allowed=False": 29,
+    "tricky|allowed=True": 91
+  },
+  "scope_bypass_not_intercepted": 54,
+  "fixture": {
+    "frozen_date": "2026-11-26",
+    "frozen_stale_days": 365000,
+    "note": "Pinned checked/effective date and stale_after_days; offline LLM disabled; generic demo documents only. STALE is covered by a status=withdrawn document, not by elapsed days."
+  },
+  "source_fingerprints": {
+    "ISA_engine": {
+      "path": "C:\\Users\\decha\\OneDrive\\桌面\\ISA104 Project\\答疑准备\\MVP_Runnable\\mvp_engine.py",
+      "sha256": "77332e6b03dd9587b5dbfb9f6ba3cb713dd96ee01dbda63a751b3e6c11e66aa5"
+    },
+    "OPC_engine": {
+      "path": "C:\\Users\\decha\\OneDrive\\桌面\\OPC决赛评审\\MVP_Runnable\\mvp_engine.py",
+      "sha256": "2b204f14bb6187a6b4a8ee1d68b6c76f37384e29259c7a9faf6d6b0cabfab2b4"
+    },
+    "evidence": {
+      "path": "C:\\Users\\decha\\OneDrive\\桌面\\OPC决赛评审\\mvp_evidence.json",
+      "sha256": "377145efdeb8bf2a8aa31456424f70ca6e3e8963f626e88793dc18bb937b33a3"
+    },
+    "classification": {
+      "path": "C:\\Users\\decha\\OneDrive\\桌面\\ISA104 Project\\答疑准备\\_classification.json",
+      "sha256": "5b87851c2407bb82a363f237395d616dd956923f28fa14945d6bfa6983705936"
+    },
+    "hiagent_spec": {
+      "path": "C:\\Users\\decha\\OneDrive\\桌面\\ISA104 Project\\答疑准备\\HiAgent_Datasets\\hiagent_dataset_spec.py",
+      "sha256": "2e145e43bb503206d3004ae7ed8d93add058c1193f0979238a47265773840ff6"
+    },
+    "rubric_map": {
+      "path": "C:\\Users\\decha\\OneDrive\\桌面\\ISA104 Project\\答疑准备\\TestSet_Generator\\rubric_map.py",
+      "sha256": "0d5fab702163ea28ee5fe6bdb358767bfe2a1e802c82d5a1386a75b7d1a517b6"
+    }
+  },
+  "boundary_en": "AS-BUILT test set for our own deterministic MVP code, NOT a PRD and NOT a student assessment. Every reference_output is the verbatim output of a real re-run of mvp_engine.run() on a frozen offline fixture, so exact matching is meaningful here. The MVPs are de-identified generic teaching prototypes; they are not any group's submitted work, and these scores must never be used for a student mark. C1..C10 here are mechanism archetypes, not the ten project classes in the classification report.",
+  "boundary_cn": "这是给我们自己写的确定性 MVP 代码做的 as-built 测试集，不是 PRD，也不是学生作品评估。每条 reference_output 都是在冻结离线夹具上真实重跑 mvp_engine.run() 的逐字输出，因此精确匹配在这里是有意义的。MVP 是脱敏通用教学原型，不属于任何一组，结果绝不可用于学生成绩。这里的 C1..C10 是机制原型编号，不等于分类报告里的十个立项主类。",
+  "gold_sha256": "60f7a2374ffb2bca454d1582065f9bef68da959e33eefe00f161e5e98ce96c96"
+}

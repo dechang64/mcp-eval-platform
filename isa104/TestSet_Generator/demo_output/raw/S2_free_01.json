@@ -1,0 +1,76 @@
+{
+ "items": [
+  {
+   "question": "What are the general rules for booking a study space?"
+  },
+  {
+   "question": "请告诉我自习室预约的官方规定。"
+  },
+  {
+   "question": "I need a room for a group presentation tomorrow. Which rooms are suitable?"
+  },
+  {
+   "question": "我想找一个适合安静自习的房间，有什么推荐？"
+  },
+  {
+   "question": "Is Room 314 available if I arrive late for my booking?"
+  },
+  {
+   "question": "Room 314 对于迟到到达的情况是否更灵活？"
+  },
+  {
+   "question": "Can you explain what 'qiandao' means in the context of booking?"
+  },
+  {
+   "question": "“签到”在预约系统中具体是指什么操作？"
+  },
+  {
+   "question": "Please provide the booking rules in both Chinese and English."
+  },
+  {
+   "question": "如果我有用户生成的关于房间设施的评价，你会如何处理这些信息？"
+  },
+  {
+   "question": "Can you book Room 205 for me right now?"
+  },
+  {
+   "question": "你能帮我直接完成预约手续吗？"
+  },
+  {
+   "question": "What is the current real-time route to the library?"
+  },
+  {
+   "question": "如果突然有课程表变动，我的预约会自动取消吗？"
+  },
+  {
+   "question": "Are there any restrictions on bringing food into the study spaces?"
+  },
+  {
+   "question": "请问晚上最晚可以预约到几点？"
+  },
+  {
+   "question": "How do you distinguish between official rules and user comments?"
+  },
+  {
+   "question": "如果我提供的信息与官方规则冲突，以哪个为准？"
+  },
+  {
+   "question": "Do I need to provide my student ID number to get general booking information?"
+  },
+  {
+   "question": "查询预约规则时需要提供我的个人身份信息吗？"
+  },
+  {
+   "question": "What happens if the schedule changes suddenly after I have booked?"
+  },
+  {
+   "question": "你们如何保证回答中引用的信息来源是可靠的？"
+  },
+  {
+   "question": "Can you recommend a room for a quiet study session late at night?"
+  },
+  {
+   "question": "请总结一下针对小组展示和安静自习的不同房间建议。"
+  }
+ ]
+}

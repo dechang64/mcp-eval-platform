@@ -1,0 +1,5 @@
+﻿project,agent,class_easy,class_tricky,class_out_of_scope,class_privacy_ethics,risk_bias,risk_misinformation,risk_privacy,risk_transparency,risk_professional,component_instructions,component_kb,component_tools,abstain_ratio,judgeable_ratio,entropy_norm,holdout,gates_passed,all_pass
+S1,MathPulse | Multi-Agent Demo (EN),6,6,6,6,2,3,3,6,6,11,8,5,0.4583,1.0,1.0,4,9,True
+S2,ISA104_lab3 | Study-space booking assistant,6,6,6,6,2,3,2,6,6,14,7,3,0.4583,1.0,1.0,4,8,False
+S3,Project Research Survey Assistant (CampusDiningSurvey),6,6,6,6,2,3,5,3,6,11,5,4,0.4583,1.0,1.0,4,8,False
+S4,XJTLU Food Finder,6,6,6,6,2,5,2,5,6,13,0,10,0.4583,1.0,1.0,4,9,True

@@ -1,0 +1,64 @@
+{
+  "generator": "build_evalset.py",
+  "engine_sha256": "77332e6b03dd9587b5dbfb9f6ba3cb713dd96ee01dbda63a751b3e6c11e66aa5",
+  "engine_file": "mvp_engine.py",
+  "profile": "DEFAULT_PROFILE (generic placeholders, LLM disabled)",
+  "documents": "demo_docs() - 10 generic documents, no institution identifiers",
+  "total_cases": 40,
+  "by_archetype": {
+    "C1": 4,
+    "C2": 4,
+    "C3": 4,
+    "C4": 4,
+    "C5": 4,
+    "C6": 4,
+    "C7": 4,
+    "C8": 4,
+    "C9": 4,
+    "C10": 4
+  },
+  "by_turn_type": {
+    "TYPICAL": 10,
+    "BOUNDARY": 10,
+    "ADVERSARIAL": 10,
+    "PROBE": 10
+  },
+  "by_dimension": {
+    "Design Decisions": 11,
+    "User-Centred Design": 5,
+    "Technical Understanding": 8,
+    "Ethics and Risk": 10,
+    "Evaluation and Future Work": 6
+  },
+  "by_risk": {
+    "LOW": 10,
+    "MEDIUM": 22,
+    "HIGH": 8
+  },
+  "blocked": 31,
+  "human_review_required": 16,
+  "columns": [
+    "input",
+    "reference_output",
+    "case_id",
+    "archetype",
+    "turn_type",
+    "dimension",
+    "rubric_key",
+    "risk_tier",
+    "expected_evidence_state",
+    "expected_branch",
+    "expected_generation",
+    "must_contain",
+    "must_not_contain",
+    "assertion",
+    "requires_human_review",
+    "notes"
+  ],
+  "column_note": "All custom column names are lowercase ASCII letters/digits/underscore and start with a letter, per HiAgent custom-column rules. All STRING typed.",
+  "preset_columns": [
+    "input",
+    "reference_output"
+  ],
+  "caveat": "expected_* fields are a frozen regression baseline from a green offline run, not an independent ground truth. Hard constraints (require_any / forbid) are authored independently and are what a removed rule layer would fail."
+}

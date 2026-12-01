@@ -1,0 +1,140 @@
+BANNER: Lab 7  ·  Fri 11:00-12:50  ·  SIP-EB441
+BANNER2: 15 groups  ·  77 students  ·  topic submissions: 14 of 15  ·  NOT submitted: Group 117
+
+==========================================================================================
+G106  members=5  direction=Not stated
+TITLE: 'ISA Knowledge Gap Coach'
+MEMBERS: [REDACTED] | [REDACTED] | [REDACTED] | [REDACTED] | [REDACTED]
+DESCRIPTION (1084 chars):
+ISA Knowledge Gap Coach is a Tutor and Coach agent for the students who are taking ISA course in XJTLU. Students attend lectures and read slides without knowing what they misunderstood or what they need to go back and review. The agent creates short quizzes from official ISA materials, analyzes the answers of the student, finds potential knowledge gaps and explains the relevant concepts with references to the original course sources. It then creates a personalized revision checklist and follow-up questions for the student to determine if their understanding has improved. The agent's purpose is to learn and not to complete assessed work or predict grades. Our plan is to use a system prompt to restrict answers to the ISA course and maintain academic integrity, a RAG knowledge base with official lecture slides, tutorial materials, readings and FAQs, and tools to generate quizzes, evaluate answers, track knowledge gaps and plan revisions. If the answer cannot be found in the course material available, the agent will clearly say this and recommend you to ask your lecturer.
+
+==========================================================================================
+G107  members=5  direction=Not stated
+TITLE: 'University Group Project Management Agent'
+MEMBERS: [REDACTED] | [REDACTED] | [REDACTED] | [REDACTED] | [REDACTED]
+DESCRIPTION (1075 chars):
+The University Group Project Management Agent is a Smart Assistant designed for university students working on small group projects. Student teams often face problems such as unclear task allocation, uneven workload, missed deadlines, and difficulty responding to unexpected changes. The agent helps teams organise their projects by collecting information about project requirements, deadlines, team members, skills, and availability. It then breaks the project into smaller tasks, assigns responsibilities, creates a timeline, and tracks progress. Its key function is dynamic replanning: if a task is delayed or a team member becomes unavailable, the agent analyses the impact and generates an updated task allocation and schedule. We plan to use a carefully designed system prompt to control its workflow and boundaries, with platform tools to organise project information and update plans. A knowledge base may also be used when project briefs or task requirements need to be referenced. The agent supports team decision-making rather than replacing human project leaders.
+
+==========================================================================================
+G108  members=5  direction=Not stated
+TITLE: 'Student Financial Assistant – AI Powered Budgeting Assistant for University Students'
+MEMBERS: [REDACTED] | [REDACTED] | [REDACTED] | [REDACTED] | [REDACTED]
+DESCRIPTION (1098 chars):
+The Student Financial AI is an AI assistant designed to help university students manage their money, especially those with limited budgets, part-time jobs, fixed monthly allowances, or unexpected expenses. Many students keep track of what they spend but still struggle to make their money last until their next allowance or paycheck. This agent helps students understand their spending habits, plan their budgets, and make better financial decisions. Its main functions include sorting expenses into categories, calculating how much money is left, creating monthly financial reports, and giving spending suggestions based on each student's needs and priorities. The agent will use a system prompt to define its role, how it should respond, and what it should avoid. It will also include tools such as a budget calculator for accurate calculations, an expense tracker to record income and spending, and a spending simulator to help students compare different purchasing choices. Overall, the agent aims to provide useful and clear financial advice while keeping users' financial information private.
+
+==========================================================================================
+G109  members=5  direction=Not stated
+TITLE: 'AI Time Manager: Multi-Source MCP Agent for Automated Academic Scheduling'
+MEMBERS: [REDACTED] | [REDACTED] | [REDACTED] | [REDACTED] | [REDACTED]
+DESCRIPTION (1294 chars):
+Target Users: XJTLU students who use eBridge, Outlook, MS ToDo, and receive many course, event, and deadline emails.
+User Needs: To automatically consolidate schedule information from multiple sources, extract important details from emails, and eliminate the mental effort of routine scheduling such as booking office hours.
+Constraints: Schedule data is scattered across eBridge, email, calendar, and to-do apps; students lack time to manually check and enter events; arranging meetings like office hours demands unnecessary attention.
+Agent Functions:
+1. Multi-Source MCP Integration: Connects eBridge, Outlook Calendar, MS ToDo, and email systems via MCP tools for unified data access.
+2. Email Important Information Extraction to RAG: LLM extracts key information (events, deadlines, office hours) from emails, then stores structured summaries into a RAG knowledge base for later retrieval and Q&A
+3. Automatic Email Schedule Extraction: Converts email content into structured calendar events automatically.
+5. Office Hour One-Liner: Users can say “Book office hour with Prof. Li next Tuesday afternoon”; the agent checks availability, sends the request, adds the event, and confirms—no extra attention needed.
+6. Other Planned Tools: Voice input, screen OCR, and a React Native mobile app.
+
+==========================================================================================
+G110  members=5  direction=Not stated
+TITLE: 'XJTLU Module Selection & Progression Advisor'
+MEMBERS: [REDACTED] | [REDACTED] | [REDACTED] | [REDACTED] | [REDACTED]
+DESCRIPTION (990 chars):
+(~150 words):
+The agent is a Knowledge Expert for Year 1 and Year 2 XJTLU students who are planning their module choices. Students frequently worry about prerequisites, credit load and progression rules, and rely on rumour or outdated posts on social media, which leads to wrong choices and delayed graduation. The agent answers questions such as which modules are compulsory for a programme, whether a student may take a module without its prerequisite, and how many credits are required to progress. Answers come strictly from the official programme handbooks and module specifications uploaded as a knowledge base, so every reply is grounded in current regulations rather than guesswork. It does not guarantee grades or predict outcomes, and it directs personal cases to the student's academic advisor. It states that it is an AI assistant and not a substitute for staff advice. We plan to use a system prompt to protect the agent against attacks such as prompt injection and jailbreaks.
+
+==========================================================================================
+G111  members=4  direction=Not stated
+TITLE: ''
+MEMBERS: [REDACTED] | [REDACTED] | [REDACTED] | [REDACTED]
+DESCRIPTION (182 chars):
+Provides XJTLU undergraduate students with step-by-step guidance and assistance on campus life, academic resources, and administrative procedures based on official knowledge sources.
+
+==========================================================================================
+G112  members=6  direction=Not stated
+TITLE: 'XJTLU First‑Year Academic Writing Tutor Agent'
+MEMBERS: [REDACTED] | [REDACTED] | [REDACTED] | [REDACTED] | [REDACTED] | [REDACTED]
+DESCRIPTION (1002 chars):
+This agent works as a Tutor & Coach for first‑year XJTLU undergraduates who are newly exposed to British‑style academic writing. Many freshmen transferring from high‑school‑level writing frequently struggle with constructing persuasive formal arguments, organising coherent paragraph structure, and telling the difference between purely descriptive summary and rigorous critical analysis. When users upload short writing snippets, the agent provides step‑by‑step guiding questions and targeted constructive feedback to help students improve their work, rather than generating complete essays or finished assignment texts directly. We will adopt carefully‑designed system prompts with safety guardrails, optional RAG populated with academic‑writing module teaching materials, and document‑reading tools for snippet analysis. It firmly refuses to produce any complete assignments to avoid academic misconduct, and consistently reminds users to seek authoritative academic advice from their module tutors.
+
+==========================================================================================
+G113  members=6  direction=Not stated
+TITLE: 'XJTLU Student Short Trip Planner for Suzhou and Nearby Cities'
+MEMBERS: [REDACTED] | [REDACTED] | [REDACTED] | [REDACTED] | [REDACTED] | [REDACTED]  [no lab in ICT list]
+DESCRIPTION (818 chars):
+This smart assistant helps XJTLU students plan short trips around Suzhou and nearby cities. Balancing days, budget, transport and opening hours across many websites is tiring and plans may often end up rushed or over budget. This agent asks for trip length, budget, and interests, then builds a day-by-day itinerary with transport times and estimated cost, and users can revise it when plans change. Its planned platform features are a prompt defining a friendly planner persona that states uncertainty rather than inventing fake information; a knowledge base of attractions, opening hours, and transport for Suzhou and nearby cities; and budget rules in the prompt, with a travel-time estimator as an optional tool. It provides plans and recommendations instead of booking tickets or offering live weather or traffic.
+
+==========================================================================================
+G114  members=5  direction=Not stated
+TITLE: 'XJTLU Final Exam Preparation Assistant: A Personalised Revision Planning AI Agent'
+MEMBERS: [REDACTED] | [REDACTED] | [REDACTED] | [REDACTED] | [REDACTED]
+DESCRIPTION (1980 chars):
+Target Users:
+XJTLU undergraduate students preparing for final examinations.
+Problem Statement:
+Many XJTLU students face difficulties when preparing for final examinations because they need to manage multiple modules, different exam schedules, and scattered learning materials such as module books, lecture slides, and tutorial notes. Students often struggle to identify important topics and create an effective revision plan within limited preparation time.
+Proposed AI Agent Solution:
+We propose an AI-powered revision planning assistant that helps XJTLU students prepare for final examinations. Students can upload their exam timetable and module learning materials, including module books and lecture slides. The AI agent will analyse the provided information and generate a personalised revision plan based on exam dates, module content, and available preparation time.
+The agent will also provide course-related explanations and answer questions based on the uploaded learning materials using a knowledge base and retrieval-augmented generation (RAG) approach.
+Main Features:
+Personalised revision schedule generation based on exam timetable and available study time.
+Analysis of uploaded module materials to identify important topics and learning objectives.
+Question answering based on uploaded course documents.
+Study recommendations to help students organise their revision priorities.
+Technology Approach:
+The AI agent will use:
+System prompts to define its role as a revision planning assistant.
+Knowledge Base with uploaded module materials.
+Retrieval-Augmented Generation (RAG) to provide answers based on relevant course information.
+Limitations and Responsible AI Considerations:
+The agent will not provide direct exam answers or replace lecturers. It will only provide recommendations and explanations based on the materials provided by users. The system should clearly indicate uncertainty when information is unavailable and protect users' personal information.
+
+==========================================================================================
+G115  members=5  direction=Not stated
+TITLE: 'CS Job Compass'
+MEMBERS: [REDACTED] | [REDACTED] | [REDACTED] | [REDACTED] | [REDACTED]
+DESCRIPTION (990 chars):
+The agent is a career planning assistant for Computer Science and Technology students. Many students struggle to map their academic skills and personal interests to specific job roles in a rapidly evolving industry, and lack clear guidance on the qualifications required for their target positions. The agent intelligently filters job positions that match a student's current skill level and interests, lists the specific recruitment requirements for those roles, and provides targeted advice on skill improvement and job hunting strategies. The answers are strictly grounded in an uploaded knowledge base containing real job descriptions from major tech companies, industry trend reports, and university curriculum guidelines. It clarifies that it is an AI assistant, not a substitute for official career counselors or university staff, and does not guarantee job offers. We plan to use system prompt-based measures to protect the agent from attacks such as prompt injection or jailbreaks.
+
+==========================================================================================
+G116  members=5  direction=Not stated
+TITLE: ''
+MEMBERS: [REDACTED] | [REDACTED] | [REDACTED] | [REDACTED] | [REDACTED]
+DESCRIPTION (1352 chars):
+Chronic Disease Nutrition Coach: An Evidence-Based AI Agent
+Brief Introduction: This agent is a Tutor & Coach designed for adults living with common chronic diseases, including hypertension, hyperlipidemia, and type 2 diabetes. These individuals often encounter misleading dietary information online and struggle to find reliable guidance for everyday food choices. The agent aims to address this challenge by providing accessible, evidence-based nutrition education grounded in authoritative dietary guidelines.
+Its core functions include explaining healthy eating principles, recommending suitable food choices and cooking methods, and correcting common dietary misconceptions. The agent uses a customized Retrieval-Augmented Generation (RAG) knowledge base containing official nutrition guidelines and trusted dietary resources. Carefully designed system prompts help ensure that responses remain relevant, consistent, and within the agent’s intended scope. External web search is disabled to reduce exposure to unverified information. The agent does not provide medical diagnoses or treatment recommendations and clearly communicates that it is an educational tool rather than a substitute for professional healthcare advice. When questions require individualized medical guidance, it encourages users to consult qualified healthcare professionals.
+
+==========================================================================================
+G117  members=5  direction=
+TITLE: ''
+MEMBERS: [REDACTED] | [REDACTED] | [REDACTED] | [REDACTED] | [REDACTED]
+DESCRIPTION (0 chars):
+(EMPTY)
+
+==========================================================================================
+G118  members=6  direction=Not stated
+TITLE: 'EAP Writing Coach — "WriteWise'
+MEMBERS: [REDACTED] | [REDACTED] | [REDACTED] | [REDACTED] | [REDACTED] | [REDACTED]
+DESCRIPTION (1091 chars):
+The agent is a Tutor & Coach for first-year XJTLU students taking EAP (English for Academic Purposes) modules. Many students can follow a model essay but struggle to produce their own: writing often suffers from unclear thesis statements, weak paragraph structure, and informal or copied language, while teacher feedback arrives only after submission — too late to revise. The agent mainly does one thing: it coaches students through the writing process — understanding the prompt, outlining, drafting, and revising — instead of writing for them. It asks one focused question at a time (e.g., "What is your main argument in one sentence?") and gives feedback on structure, cohesion, and academic tone, grounded in the EAP syllabus, model essays, and marking rubrics uploaded as a knowledge base, so its advice matches real course standards. We plan to use a system prompt that enforces this step-by-step, question-first pedagogy and firmly refuses to generate full essays, plus a document-analysis tool that reviews student drafts against the rubric, and guardrails against prompt injection.
+
+==========================================================================================
+G119  members=5  direction=Not stated
+TITLE: 'XJTLU FitMate – AI Campus Fitness Assistant'
+MEMBERS: [REDACTED] | [REDACTED] | [REDACTED] | [REDACTED] | [REDACTED]
+DESCRIPTION (1205 chars):
+XJTLU FitMate is an AI-powered fitness assistant designed for students at Xi'an Jiaotong-Liverpool University (XJTLU). It aims to help students develop healthy exercise habits while balancing their academic responsibilities.
+Many students struggle to exercise regularly due to busy class schedules, assignments, and limited knowledge of campus sports resources. Our agent provides personalised exercise plans based on students' timetables, fitness goals, and preferences. It also recommends suitable sports facilities and activities at XJTLU. Students can provide feedback on their progress, allowing the agent to adjust their plans when their schedules change.
+We plan to use prompt engineering to generate personalised recommendations and a Retrieval-Augmented Generation (RAG) knowledge base containing verified information about XJTLU sports facilities and activities. Additional tools may support timetable analysis and progress tracking.
+For safety and ethical considerations, the agent will avoid recommending potentially harmful exercises, minimise personal data collection, and refuse medical diagnoses. System prompts will also help reduce prompt injection risks and reinforce safety guidelines.
+
+==========================================================================================
+G120  members=5  direction=Tutors & Coaches
+TITLE: 'EEE104 Logic Coach: A Step-by-Step Digital Electronics Tutor'
+MEMBERS: [REDACTED] | [REDACTED] | [REDACTED] | [REDACTED] | [REDACTED]
+DESCRIPTION (749 chars):
+We propose EEE104 Logic Coach, an AI tutor for students studying EEE104 Digital Electronics I. It focuses on Boolean algebra, Karnaugh maps, and basic combinational and sequential logic. Rather than simply providing answers, it guides students through a learning cycle: attempt a solution, receive a targeted hint, revise the answer, complete a related practice question, and receive feedback.
+The prototype is built on the XIPU AI platform using a DeepSeek model and a course knowledge base (RAG). It provides course-grounded explanations, distinguishes generated exercises from original materials, and acknowledges missing evidence. We will evaluate its accuracy, hint quality, feedback, and usability through sample questions and student testing.

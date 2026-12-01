@@ -51,6 +51,7 @@ ALL_PAGES = [
     "📊 Dashboard",
     "🖥️ Server Manager",
     "📋 Test Suites",
+    "🧪 Auto TestSet",
     "▶️ Test Runs",
     "🤖 LLM Compatibility",
     "🎬 Scenario Testing",
@@ -63,9 +64,13 @@ ALL_PAGES = [
 # server, start a subprocess, call an LLM or write to the database is hidden.
 # The Project Design Board is read-only by construction: it renders a checked-in
 # JSON file and makes no model call, no network request and no database write.
+# The Auto TestSet page is also read-only by construction: it computes a test
+# set in memory from a pasted/uploaded tools/list snapshot - no server
+# connection, no model call, no file write and no database write.
 READONLY_PAGES = [
     "📚 ISA104 Course",
     "📊 Dashboard",
+    "🧪 Auto TestSet",
     "📐 Spec Conformance",
     "📝 Reports",
     "🔄 Comparison",
@@ -103,6 +108,8 @@ elif page == "🖥️ Server Manager":
     from modules.server_manager import render
 elif page == "📋 Test Suites":
     from modules.test_suites import render
+elif page == "🧪 Auto TestSet":
+    from modules.auto_testset import render
 elif page == "▶️ Test Runs":
     from modules.test_runs import render
 elif page == "🤖 LLM Compatibility":

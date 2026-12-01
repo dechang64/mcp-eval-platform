@@ -1,0 +1,15 @@
+# secrets - never commit
+.streamlit/secrets.toml
+.env
+*.key
+*_token.txt
+
+# uploaded knowledge base / local state (the Streamlit app keeps state in memory)
+data/kb.json
+data/profile.json
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/

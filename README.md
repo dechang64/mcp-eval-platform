@@ -70,11 +70,14 @@ Official entry points: https://www.iso.org/standard/84127.html , https://www.iso
 
 ## Architecture
 
-- **Streamlit web UI** (11 pages) + Python evaluation engine, SQLite persistence
+- **Streamlit web UI** (12 pages) + Python evaluation engine, SQLite persistence
 - **Dual transport**: stdio (local subprocess) and SSE (remote HTTP) server connections
 - **LLM integration** via one OpenAI-compatible gateway (`core/llm_client.py`) to the AMAX Token Router, with 429/5xx backoff; no CLI subprocess, no vendor-specific code
 - **Protocol-version awareness**: FN-001 adapts to stateless-core (2026-07-28) servers; Spec Conformance matrix page tracks version/capabilities per server
 - **Markdown report export** for every test run
+- **Server-aware test-set generation** (`🧪 Auto TestSet`): a `tools/list`
+  snapshot becomes a distributed, judgeable test set with nine coverage gates,
+  a fixed-seed holdout and HiAgent-importable CSV — offline, 0 model calls
 
 > **Version-table note.** `core/mcp_client.py` ships `KNOWN_PROTOCOL_VERSIONS` with five implementation entries: `2024-11-05`, `2025-03-26`, `2025-06-18`, `2025-11-25`, `2026-07-28`. The ISA104 Lecture 10 five-revision **teaching** timeline lists `2024-11-05 -> 2025-03-26 -> 2025-06-18 -> 2025-08-26 -> 2026-07-28`. The fourth entry differs between the code and the slide; both are implementation / teaching data, not a standard, and should be checked against the [official MCP changelog](https://modelcontextprotocol.io/specification/2026-07-28/changelog) before reuse. There is no `2026-03-26` release.
 
@@ -132,6 +135,48 @@ The platform found two real defects in the self-developed Rust server (FedCtx), 
 1. **stdio log pollution** — tracing logs (with ANSI codes) were written to stdout, violating the MCP spec's requirement that stdout carry only JSON-RPC messages. Fixed by redirecting the tracing writer to stderr (`e291186`); retest: 0 parse errors.
 2. **Audit chain bypass** — MCP-path write operations (`insert_vector` / `add_graph_node` / `add_graph_edge`) skipped `audit.append` while the REST/gRPC paths audited, breaking the audit completeness contract. Caught by the SC-004 audit-consistency scenario; fixed in `a52aa74`; retest: 5/5 scenarios pass, audit entries grow on writes.
 
+## Server-aware test-set generation (`🧪 Auto TestSet`)
+
+The 18-case standard suite is server-agnostic: `{first_tool}` proves that *a*
+tool answered, but cannot tell whether `add` rejects a missing `b` or whether
+`search_docs` honours its declared enum. The generator turns the **server
+under test's own `tools/list` snapshot** into a test set with four item
+classes (`happy_path` / `boundary` / `negative` / `safety`), five risk tags,
+coverage-driven quotas, nine gates, class entropy >= 1.95 bits and one
+fixed-seed holdout per class.
+
+```bash
+# 1. Capture a real server (optional; the built-in example needs no server)
+python tools/snapshot_mcp.py --name test-echo --command python \
+    --args test_server.py --out test_cases/generated/test-echo.snapshot.json
+
+# 2. Generate (offline, 0 model calls)
+python tools/generate_testset.py --snapshot \
+    test_cases/generated/test-echo.snapshot.json --merge --fail-on-gate
+
+# 3. Verify
+python tools/verify_testset_generator.py
+```
+
+Outputs: `<id>.suite.json` (consumable by `core/test_runner.py`),
+`<id>.merged.json` (shipped 18 cases + generated cases),
+`<id>.hiagent.csv` (UTF-8 BOM, 2 preset + 14 custom STRING columns),
+`<id>.items.json` and `<id>.manifest.json`. A model may contribute
+**candidates only** via `--extra`; the rule layer owns distribution, dedup,
+repair, gates and holdout. Default and hosted-demo runs make **zero model
+calls**.
+
+`reference_output` is a `RUBRIC_SHAPE_V1` shape contract, **not** a literal
+gold answer. Generated sets are `FROZEN=NO` and `FOR_STUDENT_GRADING=NO`;
+freezing and exact-gold replay are separate steps. Full design, boundaries
+and recorded negative results: [`docs/Auto_TestSet_Generation.md`](docs/Auto_TestSet_Generation.md).
+
+The web page is read-only by construction (in-memory computation from a
+pasted/uploaded snapshot; no server connection, no model call, no writes), so
+it stays available on the hosted demo. To actually execute the generated
+cases, run the platform locally — a cloud instance cannot reach your
+`localhost` MCP servers.
+
 ## Hosted demo (Streamlit Cloud)
 
 Streamlit Cloud redeploys automatically on a push to `main`. In **App settings ->
@@ -146,9 +191,9 @@ AMAX_MODEL = "gpt-4o"                   # override with a reachable model
 
 Read-only mode hides every page that can register a server, launch a
 subprocess, call an LLM or write to the results database. The **ISA104 Course**
-page is documentation-only and stays available; the **Project Design Board** is
-read-only by construction and stays available too. On the public demo no LLM
-call is made at all. Full details: [`docs/AMAX_Router_Setup.md`](docs/AMAX_Router_Setup.md).
+page is documentation-only and stays available; the **Project Design Board**
+and **🧪 Auto TestSet** are read-only by construction and stay available too.
+On the public demo no LLM call is made at all. Full details: [`docs/AMAX_Router_Setup.md`](docs/AMAX_Router_Setup.md).
 
 ## Project Design Board (proposal-stage design guidance)
 

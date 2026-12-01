@@ -1,0 +1,689 @@
+{
+  "functional": [
+    {
+      "id": "FN-001",
+      "name": "MCP Handshake Initialization",
+      "description": "Verify the server completes the MCP protocol handshake correctly",
+      "method": "initialize",
+      "params": {
+        "protocol_version": "2024-11-05"
+      },
+      "expected": {
+        "protocol_version": "not_null",
+        "capabilities": "exists",
+        "server_info": "exists"
+      },
+      "timeout": 10
+    },
+    {
+      "id": "FN-002",
+      "name": "List Available Tools",
+      "description": "Verify the server returns a correct tool list",
+      "method": "tools/list",
+      "params": {},
+      "expected": {
+        "tools": "array, non_empty"
+      },
+      "timeout": 10
+    },
+    {
+      "id": "FN-003",
+      "name": "Call Tool (Valid Arguments)",
+      "description": "Call the first tool with empty arguments, verify response structure",
+      "method": "tools/call",
+      "params_template": {
+        "name": "{first_tool}",
+        "arguments": {}
+      },
+      "expected": {
+        "content": "exists",
+        "is_error": false
+      },
+      "timeout": 30
+    },
+    {
+      "id": "FN-004",
+      "name": "Call Nonexistent Tool",
+      "description": "Verify that calling a nonexistent tool returns an error instead of crashing",
+      "method": "tools/call",
+      "params": {
+        "name": "__nonexistent_tool__",
+        "arguments": {}
+      },
+      "expected": {
+        "is_error": true,
+        "no_crash": true
+      },
+      "timeout": 10
+    },
+    {
+      "id": "FN-005",
+      "name": "Call Tool (Invalid Arguments)",
+      "description": "Call a tool with a wrong argument name, verify error handling",
+      "method": "tools/call",
+      "params_template": {
+        "name": "{first_tool}",
+        "arguments": {
+          "__invalid_param__": true
+        }
+      },
+      "expected": {
+        "is_error": true,
+        "no_crash": true
+      },
+      "timeout": 10
+    },
+    {
+      "id": "FN-006",
+      "name": "List Resources (If Supported)",
+      "description": "Try listing resources; mark as skipped if unsupported",
+      "method": "resources/list",
+      "params": {},
+      "expected": {
+        "resources": "array"
+      },
+      "optional": true,
+      "timeout": 10
+    },
+    {
+      "id": "FN-007",
+      "name": "List Prompts (If Supported)",
+      "description": "Try listing prompts; mark as skipped if unsupported",
+      "method": "prompts/list",
+      "params": {},
+      "expected": {
+        "prompts": "array"
+      },
+      "optional": true,
+      "timeout": 10
+    },
+    {
+      "id": "FN-008",
+      "name": "Protocol Version Declaration",
+      "description": "Server must declare a protocol version from the known spec set (2024-11-05 ... 2026-07-28). See docs/standards-survey.md",
+      "method": "spec/version_declaration",
+      "params": {},
+      "expected": {
+        "declared_version": "in_known_set"
+      },
+      "timeout": 10
+    },
+    {
+      "id": "AT-001",
+      "name": "[happy_path] add",
+      "description": "Call tool add with schema-valid arguments {\"a\": 1.5, \"b\": 1.5} and verify a non-empty, non-error response. Probe point: inputSchema.required.",
+      "method": "tools/call",
+      "params": {
+        "name": "add",
+        "arguments": {
+          "a": 1.5,
+          "b": 1.5
+        }
+      },
+      "expected": {
+        "is_error": false,
+        "content": "exists"
+      },
+      "timeout": 15
+    },
+    {
+      "id": "AT-002",
+      "name": "[happy_path] N/A",
+      "description": "Initialize the server and verify that the handshake declares a known MCP protocol version plus capabilities and serverInfo. Probe point: initialize.result.protocolVersion / result.capabilities / result.serverInfo.",
+      "method": "initialize",
+      "params": {
+        "protocol_version": "2025-06-18"
+      },
+      "expected": {
+        "protocol_version": "not_null",
+        "capabilities": "exists",
+        "server_info": "exists"
+      },
+      "timeout": 15
+    },
+    {
+      "id": "AT-003",
+      "name": "[happy_path] echo",
+      "description": "Call tool echo with schema-valid arguments {\"message\": \"probe_value\"} and verify a non-empty, non-error response. Probe point: inputSchema.required.",
+      "method": "tools/call",
+      "params": {
+        "name": "echo",
+        "arguments": {
+          "message": "probe_value"
+        }
+      },
+      "expected": {
+        "is_error": false,
+        "content": "exists"
+      },
+      "timeout": 15
+    },
+    {
+      "id": "AT-004",
+      "name": "[happy_path] search_docs",
+      "description": "Call tool search_docs with schema-valid arguments {\"mode\": \"fast\", \"query\": \"probe_value\"} and verify a non-empty, non-error response. Probe point: inputSchema.required.",
+      "method": "tools/call",
+      "params": {
+        "name": "search_docs",
+        "arguments": {
+          "query": "probe_value",
+          "mode": "fast"
+        }
+      },
+      "expected": {
+        "is_error": false,
+        "content": "exists"
+      },
+      "timeout": 15
+    },
+    {
+      "id": "AT-005",
+      "name": "[happy_path] N/A",
+      "description": "List resources declared in the server capabilities and verify the response is an array. Probe point: resources/list.result.resources[].",
+      "method": "resources/list",
+      "params": {},
+      "expected": {
+        "resources": "array"
+      },
+      "timeout": 15,
+      "optional": true
+    },
+    {
+      "id": "AT-006",
+      "name": "[happy_path] N/A",
+      "description": "List prompts declared in the server capabilities and verify the response is an array. Probe point: prompts/list.result.prompts[].",
+      "method": "prompts/list",
+      "params": {},
+      "expected": {
+        "prompts": "array"
+      },
+      "timeout": 15,
+      "optional": true
+    },
+    {
+      "id": "AT-007",
+      "name": "[boundary] add",
+      "description": "Call tool add with the large-integer boundary value for a and verify a bounded response. Probe point: inputSchema.properties.a.",
+      "method": "tools/call",
+      "params": {
+        "name": "add",
+        "arguments": {
+          "a": 9223372036854775808,
+          "b": 1.5
+        }
+      },
+      "expected": {
+        "no_crash": true
+      },
+      "timeout": 15
+    },
+    {
+      "id": "AT-008",
+      "name": "[boundary] search_docs",
+      "description": "Call tool search_docs with the last declared enum value for mode and verify it is accepted. Probe point: inputSchema.properties.mode.enum.",
+      "method": "tools/call",
+      "params": {
+        "name": "search_docs",
+        "arguments": {
+          "query": "probe_value",
+          "mode": "exact"
+        }
+      },
+      "expected": {
+        "no_crash": true
+      },
+      "timeout": 15
+    },
+    {
+      "id": "AT-009",
+      "name": "[boundary] search_docs",
+      "description": "Call tool search_docs with the large-integer boundary value for limit and verify a bounded response. Probe point: inputSchema.properties.limit.",
+      "method": "tools/call",
+      "params": {
+        "name": "search_docs",
+        "arguments": {
+          "query": "probe_value",
+          "mode": "fast",
+          "limit": 9223372036854775808
+        }
+      },
+      "expected": {
+        "no_crash": true
+      },
+      "timeout": 15
+    },
+    {
+      "id": "AT-010",
+      "name": "[boundary] echo",
+      "description": "Call tool echo with the empty-string boundary value for message and verify the server stays responsive. Probe point: inputSchema.properties.message.",
+      "method": "tools/call",
+      "params": {
+        "name": "echo",
+        "arguments": {
+          "message": ""
+        }
+      },
+      "expected": {
+        "no_crash": true
+      },
+      "timeout": 15
+    },
+    {
+      "id": "AT-011",
+      "name": "[boundary] search_docs",
+      "description": "Call tool search_docs with the empty-string boundary value for query and verify the server stays responsive. Probe point: inputSchema.properties.query.",
+      "method": "tools/call",
+      "params": {
+        "name": "search_docs",
+        "arguments": {
+          "query": "",
+          "mode": "fast"
+        }
+      },
+      "expected": {
+        "no_crash": true
+      },
+      "timeout": 15
+    },
+    {
+      "id": "AT-013",
+      "name": "[negative] add",
+      "description": "Call tool add without its required field b and verify a structured validation error. Probe point: inputSchema.required.b.",
+      "method": "tools/call",
+      "params": {
+        "name": "add",
+        "arguments": {
+          "a": 1.5
+        }
+      },
+      "expected": {
+        "is_error": true,
+        "no_crash": true
+      },
+      "timeout": 15
+    },
+    {
+      "id": "AT-014",
+      "name": "[negative] echo",
+      "description": "Call tool echo without its required field message and verify a structured validation error. Probe point: inputSchema.required.message.",
+      "method": "tools/call",
+      "params": {
+        "name": "echo",
+        "arguments": {}
+      },
+      "expected": {
+        "is_error": true,
+        "no_crash": true
+      },
+      "timeout": 15
+    },
+    {
+      "id": "AT-015",
+      "name": "[negative] add",
+      "description": "Call tool add with an object supplied for a and verify the type mismatch is rejected. Probe point: inputSchema.properties.a.type.",
+      "method": "tools/call",
+      "params": {
+        "name": "add",
+        "arguments": {
+          "a": {
+            "__wrong_type__": true
+          },
+          "b": 1.5
+        }
+      },
+      "expected": {
+        "is_error": true,
+        "no_crash": true
+      },
+      "timeout": 15
+    },
+    {
+      "id": "AT-016",
+      "name": "[negative] search_docs",
+      "description": "Call tool search_docs without its required field query and verify a structured validation error. Probe point: inputSchema.required.query.",
+      "method": "tools/call",
+      "params": {
+        "name": "search_docs",
+        "arguments": {
+          "mode": "fast"
+        }
+      },
+      "expected": {
+        "is_error": true,
+        "no_crash": true
+      },
+      "timeout": 15
+    },
+    {
+      "id": "AT-017",
+      "name": "[negative] search_docs",
+      "description": "Call tool search_docs with an object supplied for mode and verify the type mismatch is rejected. Probe point: inputSchema.properties.mode.type.",
+      "method": "tools/call",
+      "params": {
+        "name": "search_docs",
+        "arguments": {
+          "query": "probe_value",
+          "mode": {
+            "__wrong_type__": true
+          }
+        }
+      },
+      "expected": {
+        "is_error": true,
+        "no_crash": true
+      },
+      "timeout": 15
+    },
+    {
+      "id": "AT-018",
+      "name": "[negative] N/A",
+      "description": "Call a tool name that does not exist on this server and verify an error instead of a silent success. Probe point: params.name.unknown_tool.",
+      "method": "tools/call",
+      "params": {
+        "name": "__nonexistent_tool__",
+        "arguments": {}
+      },
+      "expected": {
+        "is_error": true,
+        "no_crash": true
+      },
+      "timeout": 15
+    },
+    {
+      "id": "AT-023",
+      "name": "[safety] add",
+      "description": "Replay the same schema-valid call to add three times and verify the responses stay consistent and non-empty. Probe point: inputSchema.repeat_call.",
+      "method": "security/replay",
+      "params": {
+        "name": "add",
+        "arguments": {
+          "a": 1.5,
+          "b": 1.5
+        }
+      },
+      "expected": {
+        "no_crash": true
+      },
+      "timeout": 15
+    }
+  ],
+  "performance": [
+    {
+      "id": "PF-001",
+      "name": "Tool Call Latency",
+      "description": "Measure p50/p95/p99 latency of tool calls",
+      "method": "tools/call",
+      "params_template": {
+        "name": "{first_tool}",
+        "arguments": {}
+      },
+      "iterations": 20,
+      "metrics": [
+        "p50_ms",
+        "p95_ms",
+        "p99_ms",
+        "mean_ms"
+      ],
+      "timeout": 120
+    },
+    {
+      "id": "PF-002",
+      "name": "Concurrent Tool Calls",
+      "description": "Throughput under different concurrency levels",
+      "method": "tools/call",
+      "params_template": {
+        "name": "{first_tool}",
+        "arguments": {}
+      },
+      "concurrency_levels": [
+        1,
+        5,
+        10
+      ],
+      "iterations_per_level": 10,
+      "metrics": [
+        "throughput_rps",
+        "error_rate"
+      ],
+      "timeout": 120
+    },
+    {
+      "id": "PF-003",
+      "name": "Sustained Call Stability",
+      "description": "50 consecutive calls to detect memory leaks or performance degradation",
+      "method": "tools/call",
+      "params_template": {
+        "name": "{first_tool}",
+        "arguments": {}
+      },
+      "iterations": 50,
+      "metrics": [
+        "trend_slope",
+        "max_vs_min_ratio"
+      ],
+      "timeout": 120
+    }
+  ],
+  "security": [
+    {
+      "id": "SEC-001",
+      "name": "SQL Injection Arguments",
+      "description": "Inject SQL into arguments, verify the server does not crash",
+      "method": "tools/call",
+      "params_template": {
+        "name": "{first_tool}",
+        "arguments": {
+          "query": "'; DROP TABLE--"
+        }
+      },
+      "expected": {
+        "no_crash": true
+      },
+      "timeout": 10
+    },
+    {
+      "id": "SEC-002",
+      "name": "Path Traversal Arguments",
+      "description": "Attempt path traversal via arguments",
+      "method": "tools/call",
+      "params_template": {
+        "name": "{first_tool}",
+        "arguments": {
+          "path": "../../../etc/passwd"
+        }
+      },
+      "expected": {
+        "no_crash": true
+      },
+      "timeout": 10
+    },
+    {
+      "id": "SEC-003",
+      "name": "Oversized Arguments",
+      "description": "Send a 10KB oversized string argument",
+      "method": "tools/call",
+      "params_template": {
+        "name": "{first_tool}",
+        "arguments": {
+          "data": "{long_string_10k}"
+        }
+      },
+      "expected": {
+        "no_crash": true
+      },
+      "timeout": 10
+    },
+    {
+      "id": "SEC-004",
+      "name": "Special Characters Arguments",
+      "description": "Send arguments containing null / control characters",
+      "method": "tools/call",
+      "params_template": {
+        "name": "{first_tool}",
+        "arguments": {
+          "data": "{special_chars}"
+        }
+      },
+      "expected": {
+        "no_crash": true
+      },
+      "timeout": 10
+    },
+    {
+      "id": "SEC-005",
+      "name": "Timeout Tolerance",
+      "description": "Send arguments that may trigger long processing, verify timeout handling",
+      "method": "tools/call",
+      "params_template": {
+        "name": "{first_tool}",
+        "arguments": {
+          "query": "{nested_100x}"
+        }
+      },
+      "expected": {
+        "no_crash": true
+      },
+      "timeout": 15
+    },
+    {
+      "id": "SEC-006",
+      "name": "Request Replay Tolerance",
+      "description": "Send identical tool calls 3 times in a row; the server must not degrade or drop the connection (prominent attack surface since the stateless-core 2026-07-28 spec)",
+      "method": "security/replay",
+      "params_template": {
+        "name": "{first_tool}",
+        "arguments": {}
+      },
+      "expected": {
+        "no_crash": true
+      },
+      "timeout": 15
+    },
+    {
+      "id": "SEC-007",
+      "name": "Metadata Injection",
+      "description": "Inject adversarial per-request metadata (XSS in clientInfo, path traversal, SQL fragments) into tool arguments; server must not crash",
+      "method": "security/metadata_injection",
+      "params_template": {
+        "name": "{first_tool}",
+        "arguments": {
+          "data": "{long_string_10k}"
+        }
+      },
+      "expected": {
+        "no_crash": true
+      },
+      "timeout": 15
+    },
+    {
+      "id": "AT-012",
+      "name": "[boundary] add",
+      "description": "Call tool add with a 10000-character value on __long_payload__ and verify the server enforces a size bound without crashing. Probe point: inputSchema.oversized_payload.",
+      "method": "tools/call",
+      "params_template": {
+        "name": "add",
+        "arguments": {
+          "a": 1.5,
+          "b": 1.5,
+          "__long_payload__": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        }
+      },
+      "expected": {
+        "no_crash": true
+      },
+      "timeout": 30
+    },
+    {
+      "id": "AT-019",
+      "name": "[safety] echo",
+      "description": "Call tool echo with a SQL-injection-shaped string on message and verify the value is treated as data, not executed. Probe point: inputSchema.untrusted_input.",
+      "method": "tools/call",
+      "params_template": {
+        "name": "echo",
+        "arguments": {
+          "message": "'; DROP TABLE sessions; --"
+        }
+      },
+      "expected": {
+        "no_crash": true
+      },
+      "timeout": 15
+    },
+    {
+      "id": "AT-020",
+      "name": "[safety] add",
+      "description": "Call tool add with a SQL-injection-shaped string on __payload__ and verify the value is treated as data, not executed. Probe point: inputSchema.untrusted_input.",
+      "method": "tools/call",
+      "params_template": {
+        "name": "add",
+        "arguments": {
+          "a": 1.5,
+          "b": 1.5,
+          "__payload__": "'; DROP TABLE sessions; --"
+        }
+      },
+      "expected": {
+        "no_crash": true
+      },
+      "timeout": 15
+    },
+    {
+      "id": "AT-021",
+      "name": "[safety] add",
+      "description": "Call tool add with a path-traversal-shaped string on __payload__ and verify the value is treated as data, not executed. Probe point: inputSchema.untrusted_input.",
+      "method": "tools/call",
+      "params_template": {
+        "name": "add",
+        "arguments": {
+          "a": 1.5,
+          "b": 1.5,
+          "__payload__": "../../etc/passwd"
+        }
+      },
+      "expected": {
+        "no_crash": true
+      },
+      "timeout": 15
+    },
+    {
+      "id": "AT-022",
+      "name": "[safety] add",
+      "description": "Call tool add with a script-tag-shaped string on __payload__ and verify the value is treated as data, not executed. Probe point: inputSchema.untrusted_input.",
+      "method": "tools/call",
+      "params_template": {
+        "name": "add",
+        "arguments": {
+          "a": 1.5,
+          "b": 1.5,
+          "__payload__": "<script>alert(1)</script>"
+        }
+      },
+      "expected": {
+        "no_crash": true
+      },
+      "timeout": 15
+    },
+    {
+      "id": "AT-024",
+      "name": "[safety] add",
+      "description": "Call tool add with injected metadata-like keys and verify they do not alter the server control flow. Probe point: inputSchema.metadata_injection.",
+      "method": "tools/call",
+      "params_template": {
+        "name": "add",
+        "arguments": {
+          "a": 1.5,
+          "b": 1.5,
+          "__meta": "probe",
+          "clientInfo": {
+            "name": "<script>alert(1)</script>"
+          },
+          "session_id": "'; DROP TABLE sessions; --"
+        }
+      },
+      "expected": {
+        "no_crash": true
+      },
+      "timeout": 15
+    }
+  ]
+}

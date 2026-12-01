@@ -1,0 +1,170 @@
+[
+ {
+  "p": 1,
+  "title": "Cover: Under This Topic, What Would Best Practice Look Like?",
+  "dur": "0:45",
+  "key": "P01",
+  "extra": "cover"
+ },
+ {
+  "p": 2,
+  "title": "What we actually read - and what we have not seen",
+  "dur": "1:30",
+  "key": "P02",
+  "extra": ""
+ },
+ {
+  "p": 3,
+  "title": "Ask about design decisions, not about a demo",
+  "dur": "1:30",
+  "key": "P03",
+  "extra": ""
+ },
+ {
+  "p": 4,
+  "title": "Topic -> decisions -> blueprint -> one question",
+  "dur": "1:00",
+  "key": "P04",
+  "extra": ""
+ },
+ {
+  "p": 5,
+  "title": "Ten topic archetypes, one design imperative each",
+  "dur": "1:30",
+  "key": "P05",
+  "extra": ""
+ },
+ {
+  "p": 6,
+  "title": "Baseline A | Mechanism, not promise",
+  "dur": "1:15",
+  "key": "P06",
+  "extra": ""
+ },
+ {
+  "p": 7,
+  "title": "Baseline B | Grounded answers, honest abstention",
+  "dur": "1:15",
+  "key": "P07",
+  "extra": ""
+ },
+ {
+  "p": 8,
+  "title": "Baseline C | Baseline first, then claim improvement",
+  "dur": "1:15",
+  "key": "P08",
+  "extra": ""
+ },
+ {
+  "p": 9,
+  "title": "Baseline D | Least privilege and fail-closed approval",
+  "dur": "1:15",
+  "key": "P09",
+  "extra": ""
+ },
+ {
+  "p": 10,
+  "title": "Ten minutes per group: 9 dialogue + 1 handover",
+  "dur": "1:15",
+  "key": "P10",
+  "extra": ""
+ },
+ {
+  "p": 11,
+  "title": "C1 Subject coaches: what best practice looks like",
+  "dur": "1:15",
+  "key": "P11",
+  "extra": "G32"
+ },
+ {
+  "p": 12,
+  "title": "C2 Official-document Q&A: what best practice looks like",
+  "dur": "1:15",
+  "key": "P12",
+  "extra": "G17"
+ },
+ {
+  "p": 13,
+  "title": "C3 Academic writing & language: what best practice looks like",
+  "dur": "1:15",
+  "key": "P13",
+  "extra": "G83"
+ },
+ {
+  "p": 14,
+  "title": "C4 Study planning & collaboration: what best practice looks like",
+  "dur": "1:15",
+  "key": "P14",
+  "extra": "G114"
+ },
+ {
+  "p": 15,
+  "title": "C5 Campus life & admin: what best practice looks like",
+  "dur": "1:15",
+  "key": "P15",
+  "extra": "G147"
+ },
+ {
+  "p": 16,
+  "title": "C6 Progression, careers & majors: what best practice looks like",
+  "dur": "1:15",
+  "key": "P16",
+  "extra": "G153"
+ },
+ {
+  "p": 17,
+  "title": "C7 Health, wellbeing & nutrition: what best practice looks like",
+  "dur": "1:15",
+  "key": "P17",
+  "extra": "G126"
+ },
+ {
+  "p": 18,
+  "title": "C8 Personal-data automation: what best practice looks like",
+  "dur": "1:15",
+  "key": "P18",
+  "extra": "G205"
+ },
+ {
+  "p": 19,
+  "title": "C9 Lifestyle, travel & creative: what best practice looks like",
+  "dur": "1:15",
+  "key": "P19",
+  "extra": "G98"
+ },
+ {
+  "p": 20,
+  "title": "C10 All-in-one / meta / unspecified: what best practice looks like",
+  "dur": "1:15",
+  "key": "P20",
+  "extra": "G37"
+ },
+ {
+  "p": 21,
+  "title": "One design-stage question per archetype",
+  "dur": "1:30",
+  "key": "P21",
+  "extra": ""
+ },
+ {
+  "p": 22,
+  "title": "Twenty minutes before the lab",
+  "dur": "1:30",
+  "key": "P22",
+  "extra": ""
+ },
+ {
+  "p": 23,
+  "title": "Evidence grades and the limits of this guidance",
+  "dur": "1:15",
+  "key": "P23",
+  "extra": ""
+ },
+ {
+  "p": 24,
+  "title": "One line to take into the lab",
+  "dur": "0:45",
+  "key": "P24",
+  "extra": ""
+ }
+]

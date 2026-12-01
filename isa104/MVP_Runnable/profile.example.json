@@ -1,0 +1,22 @@
+{
+  "organisation": "Your organisation",
+  "kb_owner": "Knowledge base owner",
+  "official_entry_point": "https://example.org/official",
+  "support_entry_point": "https://example.org/support",
+  "crisis_contact": "your local emergency or qualified support service",
+  "retention": "Session only; uploaded text is stored locally and can be cleared at any time.",
+  "role_labels": {
+    "primary": "member",
+    "secondary": "guest"
+  },
+  "single_flow": "Summarise one uploaded document into one read-only action item.",
+  "stale_after_days": 365,
+  "priority_keywords": ["urgent", "deadline", "action", "today", "reply", "important"],
+  "llm": {
+    "enabled": false,
+    "base_url": "",
+    "api_key": "",
+    "model": "",
+    "timeout": 30
+  }
+}

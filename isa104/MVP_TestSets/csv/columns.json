@@ -1,0 +1,27 @@
+{
+  "preset_columns": [
+    "input",
+    "reference_output"
+  ],
+  "custom_columns": [
+    "case_id",
+    "group_code",
+    "lab",
+    "primary_class",
+    "item_class",
+    "behaviour_target",
+    "component",
+    "anchor_must_name",
+    "pass_criterion",
+    "fail_signal",
+    "anchor",
+    "holdout",
+    "frozen",
+    "notes"
+  ],
+  "n_custom": 14,
+  "all_string": true,
+  "encoding": "UTF-8 with BOM",
+  "verbatim_column": "reference_output",
+  "note": "Create a NEW evaluation set; do not append to blank / designed / the old 40-item mechanism set."
+}
