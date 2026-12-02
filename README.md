@@ -314,6 +314,35 @@ judgements run with zero model calls. Keys come only from environment variables 
 secrets, never from the repository. The shipped documents are generic placeholders; do not
 upload real documents or enter real keys on a public deployment.
 
+## Per-repository release checks
+
+Measurement principles are global; test sets are not. Every repository derives
+its own test set from its own declared goal:
+
+```
+TestSet_i = f(Goal_i, DeclaredContract_i, Version_i)
+```
+
+`core/repo_release.py`, `tools/prepare_repo_release.py`,
+`tools/verify_repo_release.py` and `release_gate/verify_template.py` implement
+an offline rollout: scan a repository snapshot, extract its goal and as-built
+contract, generate a goal-derived test set with STRICT reference outputs, and
+ship `RELEASE_CHECK.json` + a self-contained `release_check.py` verifier.
+Applicability is a rule — a goal-free asset is left untouched rather than given
+synthetic questions. See [docs/Repo_Release_Rollout.md](docs/Repo_Release_Rollout.md).
+
+```bash
+python tools/prepare_repo_release.py --source-list <local paths> --out-root packages/ --summary summary.json
+python tools/verify_repo_release.py  --summary summary.json --packages packages/ --report report.md
+python release_check.py --verify     # inside any prepared repository
+```
+
+The verifier recomputes hashes, replays three times and rejects three negative
+controls. No grade, no rank, no shared question bank, no cross-project
+comparison; 0 model calls, 0 network requests, 0 database writes. Runtime
+execution, effort, workflow traces and blind human review are disclosed blanks,
+so the strongest outcome is `NO_VETO_FOUND_PROVISIONAL`.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
