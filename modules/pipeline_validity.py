@@ -81,7 +81,6 @@ def render():
     per_server = {}
     for r in runs:
         per_server.setdefault(r["server_name"], []).append(r)
-    b_names = [s for s in per_server if "B" in s.split() or "defect" in s.lower()]
     # discriminating power: spread between the best and worst server pass rates
     rates = {s: (sum(x["passed"] for x in rs) /
                  max(1, sum(x["total_cases"] for x in rs)))
