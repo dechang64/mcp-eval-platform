@@ -56,6 +56,7 @@ ALL_PAGES = [
     "🤖 LLM Compatibility",
     "🎬 Scenario Testing",
     "📐 Spec Conformance",
+    "🔬 Pipeline Validity",
     "📝 Reports",
     "🔄 Comparison",
     "🎯 Project Design Board",
@@ -118,6 +119,8 @@ elif page == "🎬 Scenario Testing":
     from modules.scenarios_page import render
 elif page == "📐 Spec Conformance":
     from modules.conformance import render
+elif page == "🔬 Pipeline Validity":
+    from modules.pipeline_validity import render
 elif page == "📝 Reports":
     from modules.reports import render
 elif page == "🔄 Comparison":
